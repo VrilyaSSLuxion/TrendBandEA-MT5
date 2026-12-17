@@ -39,7 +39,9 @@ var V={
  bz:['Beide Zeiträume','4 Jahre, strengste Ansicht','11/2022 bis 10/2026, beide Zwei-Jahres-Tests aneinandergehängt. Als Score zählt immer der schwächere der beiden Zeiträume. '+OHLC,ALT,35064,2022],
  neu:['2024–2026','neuer Zeitraum','11/2024 bis 10/2026, starke Trendphase bei Gold. '+OHLC,NEU,17520,2024],
  alt:['2022–2024','Gegentest','11/2022 bis 10/2024, schwierigerer Zeitraum. '+OHLC,ALT,17544,2022],
- rt:['Echte Ticks','Nachprüfung','11/2024 bis 10/2026, Methode „Jeder Tick anhand realer Ticks“. Bei Gold liefert der Broker echte Ticks erst ab Februar 2026, davor bildet MetaTrader sie nach.',NEU,17520,2024]};
+ rt:['Echte Ticks','Nachprüfung','11/2024 bis 10/2026, Methode „Jeder Tick anhand realer Ticks“. Bei Gold liefert der Broker echte Ticks erst ab Februar 2026, davor bildet MetaTrader sie nach.',NEU,17520,2024],
+ hr:['⚠️ Hohes Risiko','ab 5 % je Trade','11/2024 bis 10/2026, Risiko ab 5 % je Trade oder Martingale, Konto läuft mit Zinseszins durch. Nur zur Anschauung: Im Gegentest 2022–2024 war Gold M5 im Minus. '+OHLC,NEU,17520,2024],
+ ka:['🔥 Kamikaze','nur Demo, getrennt','Jeder Monat (K5: jeder Tag) startet mit frischem Spielkapital von 10.000. Gewinne gelten als abgehoben. Fällt das Spielkapital unter 20 %, ist Pause bis zur nächsten Periode. Alle Werte in <b>Prozent vom Spielkapital</b>, aufsummiert, ohne Zinseszins. Das sind keine Empfehlungen. '+OHLC,ALT,35064,2022]};
 var cur='bz',T0,H1,J0,D=window.BL,by={},sel={},sort={},auf={},log=true;
 try{cur=localStorage.getItem('tb_ansicht')||'bz'}catch(x){}
 function f(v,n){return v==null?'–':Number(v).toLocaleString('de-DE',{minimumFractionDigits:n||0,maximumFractionDigits:n||0})}
@@ -49,15 +51,17 @@ function dat(h){var d=new Date((T0+h*3600)*1000);return ('0'+d.getUTCDate()).sli
 function nam(t){return 'Nr. '+t.n+' '+t.s+' '+t.t}
 function col(v,txt){return '<span class="'+(v>0?'pos':v<0?'neg':'')+'">'+(txt||pc(v))+'</span>'}
 function emp(t){
+ if(cur=='hr')return '<span class=neg><b>nur Demo</b></span><br><span class=klein>'+(t.w>=40?'Rückgang zu hoch':t.cl+' Verluste in Folge')+'</span>';
+ if(cur=='ka'){var a=t.z1==null||t.z2==null?['emp2','Gegentest läuft']:Math.min(t.z1,t.z2)<=0?['emp3','ein Zeitraum im Minus']:t.ob<=0?['emp3','nur dank bestem Monat']:['emp2','beide im Plus'];return '<span class='+a[0]+'>'+a[1]+'</span>'}
  var minus=t.z1!=null&&Math.min(t.z1,t.z2)<=0,wenig=t.x/(H1/8766)<30,r;
  if(t.g<=0||minus||t.q<(cur=='bz'?35:50))r=['emp3','nicht empfohlen'];else if(cur=='bz'&&t.q>=55&&t.w<40&&!wenig)r=['emp1','Demo-Test lohnt'];else r=['emp2','weiter prüfen'];
  return '<span class='+r[0]+'>'+r[1]+'</span><br><span class=klein>'+(minus?'ein Zeitraum im Minus':t.w>=40?'Rückgang zu hoch':wenig?'wenige Trades':t.cl+' Verluste in Folge')+'</span>'}
 function spark(t){
- var l=t.c.map(function(p){return Math.log(Math.max(p[1],1))}),lo=Math.min.apply(0,l),hi=Math.max.apply(0,l),k=hi-lo||1;
+ var l=t.c.map(function(p){return cur=='ka'?p[1]:Math.log(Math.max(p[1],1))}),lo=Math.min.apply(0,l),hi=Math.max.apply(0,l),k=hi-lo||1;
  return '<svg class=spark width=120 height=26 viewBox="0 0 120 26"><polyline points="'+t.c.map(function(p,i){return (1+118*p[0]/H1).toFixed(1)+','+(25-24*(l[i]-lo)/k).toFixed(1)}).join(' ')+'" fill=none stroke="var(--'+(t.g>0?'up':'neg')+')" stroke-width=1.3 /></svg>'}
 function monate(t){
  var W=t.m.length*7+6,o='<svg class=mb width='+W+' height=34 viewBox="0 0 '+W+' 34"><line x1=0 x2='+W+' y1=14 y2=14 stroke="var(--mut)" stroke-width=.6 />';
- t.m.forEach(function(v,i){var h=Math.max(.6,Math.min(13,Math.abs(v)/20*13)),m=(10+i)%12,J=J0+Math.floor((10+i)/12);
+ t.m.forEach(function(v,i){var h=Math.max(.6,Math.min(13,Math.abs(v)/(cur=='ka'?100:20)*13)),m=(10+i)%12,J=J0+Math.floor((10+i)/12);
   o+='<rect x='+(1+i*7)+' width=5.6 y='+(v>0?14-h:14).toFixed(1)+' height='+h.toFixed(1)+' fill="var(--'+(v>0?'up':'neg')+')"><title>'+MON[m]+' '+J+': '+pc(v)+'</title></rect>';
   if(m==0||m==6)o+='<text x='+(4+i*7)+' y=33 font-size=7 fill="var(--mut)" text-anchor=middle>'+MON[m]+(m==0?' '+J%100:'')+'</text>'});
  return o+'</svg>'}
@@ -87,41 +91,60 @@ var SP=[
  [0,'Verlauf','sp gr',spark],
  [0,'Monat für Monat<br><span class=zr>Skala −20 bis +20 %</span>','mi gr',monate],
  [0,'Set','',function(t){return t.f?'<a href="/TrendBandEA-MT5/Backtests/'+encodeURI(t.f)+'" download>⬇ Set</a>':'<span class=klein>folgt</span>'}]];
+// Kamikaze: eigene Spalten, alles in Prozent vom Spielkapital
+var KA=[SP[0],SP[1],[0,'Einschätzung','',emp],
+ ['g','Summe','n gr',function(t){return col(t.g,pc(t.g,0))}],
+ ['z1','2022–24','n',function(t){return t.z1==null?'folgt':col(t.z1,pc(t.z1,0))}],
+ ['z2','2024–26','n',function(t){return t.z2==null?'folgt':col(t.z2,pc(t.z2,0))}],
+ ['ob','Ohne besten<br>Monat','n',function(t){return col(t.ob,pc(t.ob,0))}],
+ ['w','Größter<br>Rückgang','n',function(t){return f(t.w)+' %'}],
+ ['gm','Ø Gewinn-<br>monat','n gr',function(t){return col(t.gm,pc(t.gm,0))}],
+ ['vm','Ø Verlust-<br>monat','n',function(t){return col(t.vm,pc(t.vm,0))}],
+ ['bm','Bester<br>Monat','n',function(t){return pc(t.bm,0)}],
+ ['sm','Schlechtester<br>Monat','n',function(t){return pc(t.sm,0)}],
+ ['mn','Monate<br>im Minus','n',function(t){return t.mn+' von '+t.mz}],
+ ['cr','Crash-Monate<br><span class=zr>ab −75 %</span>','n',function(t){return t.cr}],
+ ['cl','Minusmonate<br>in Folge','n',function(t){return t.cl}],
+ ['x','Trades','n gr',function(t){return f(t.x)}],
+ ['h','Treffer','n',function(t){return f(t.h,1)+' %'}],
+ [0,'Verlauf','sp gr',spark],
+ [0,'Monat für Monat<br><span class=zr>Skala −100 bis +100 %</span>','mi gr',monate],SP[SP.length-1]];
+var SEKKA=[['ka5','Gold M5','Kamikaze auf Gold M5, Grundlage Nr. 4010',function(t){return t.t=='M5'},9],['ka15','Gold M15','Kamikaze auf Gold M15, Grundlage Nr. 15078',function(t){return t.t=='M15'},9]],SEKHR=[['hr','Hohes Risiko','Ab 5 % Risiko je Trade, Konto läuft durch',function(){return true},25]];
 var SEK=[['top','Bestenliste','Die 15 besten Einstellungen – Gold und BTC',function(){return true},15],['gold','Gold','Die besten Gold-Einstellungen',function(t){return t.s=='Gold'},10],['btc','BTC','Die besten BTC-Einstellungen',function(t){return t.s=='BTC'},10],['alle','Alle','Alle fertigen Tests',function(){return true},25]];
 
 function chart(box){
  var sec=box.closest('section'),key=sec.dataset.s,ids=box.dataset.ids.split(','),s=sel[key];
  if(!s||!by[s])s=sel[key]=ids[0];if(ids.indexOf(s)<0)ids.push(s);
- var n=8,klein=innerWidth<700,W=klein?460:1100,H=klein?300:340,L=62,R=12,T=14,B=30,lo=9e9,hi=0;
- ids.forEach(function(k){by[k].c.forEach(function(p){lo=Math.min(lo,p[1]);hi=Math.max(hi,p[1])})});lo=Math.max(lo,50);
- var F=log?Math.log:function(v){return v},a=F(lo),b=F(hi),pad=(b-a)*.04||.1;a-=pad;b+=pad;
- function Y(v){return T+(b-F(Math.max(v,50)))/(b-a)*(H-T-B)}
+ var n=8,lg=log&&cur!='ka',klein=innerWidth<700,W=klein?460:1100,H=klein?300:340,L=62,R=12,T=14,B=30,lo=9e9,hi=0;
+ ids.forEach(function(k){by[k].c.forEach(function(p){lo=Math.min(lo,p[1]);hi=Math.max(hi,p[1])})});if(lg)lo=Math.max(lo,50);
+ var F=lg?Math.log:function(v){return v},a=F(lo),b=F(hi),pad=(b-a)*.04||.1;a-=pad;b+=pad;
+ function Y(v){return T+(b-F(lg?Math.max(v,50):v))/(b-a)*(H-T-B)}
  function X(h){return L+h/H1*(W-L-R)}
  var o='<svg viewBox="0 0 '+W+' '+H+'" class=ovk>',tk=[];
- if(log)[10,25,50,75,100,150,200,300,500,750,1000,2000,3000,5000,10000,20000,50000,100000,200000].forEach(function(p){var v=p*100;if(v>=lo*.97&&v<=hi*1.03&&(!tk.length||Y(tk[tk.length-1])-Y(v)>18))tk.push(v)});
+ if(lg)[10,25,50,75,100,150,200,300,500,750,1000,2000,3000,5000,10000,20000,50000,100000,200000].forEach(function(p){var v=p*100;if(v>=lo*.97&&v<=hi*1.03&&(!tk.length||Y(tk[tk.length-1])-Y(v)>18))tk.push(v)});
  else{var st=Math.pow(10,Math.floor(Math.log10((hi-lo)/4)));[1,2,5,10].some(function(q){if((hi-lo)/(st*q)<=6){st*=q;return true}});for(var g=Math.ceil(lo/st)*st;g<=hi;g+=st)tk.push(g)}
  tk.forEach(function(v){o+='<line x1='+L+' x2='+(W-R)+' y1='+Y(v)+' y2='+Y(v)+' stroke="var(--grid)" stroke-width=.7 stroke-dasharray="2 3"/><text x='+(L-6)+' y='+(Y(v)+3.5)+' font-size=11 fill="var(--mut)" text-anchor=end>'+pc(v/100-100,0)+'</text>'});
  o+='<line x1='+L+' x2='+(W-R)+' y1='+Y(10000)+' y2='+Y(10000)+' stroke="var(--mut)" stroke-width=1.2 />';
  var jede=(H1>20000?6:3)*(klein?2:1);
  for(var i=0;i<50;i++){var mm=11+i,h=(Date.UTC(J0,mm,1)/1000-T0)/3600;if(h>H1)break;if((mm%12)%jede==0)o+='<line x1='+X(h)+' x2='+X(h)+' y1='+T+' y2='+(H-B+5)+' stroke="var(--grid)" stroke-width=.4 /><text x='+X(h)+' y='+(H-B+18)+' font-size=11 fill="var(--fg)" text-anchor=middle>'+MON[mm%12]+(mm%12==0?' '+(J0+mm/12):'')+'</text>'}
- if(cur=='bz'){var g2=X((NEU-ALT)/3600);o+='<line x1='+g2+' x2='+g2+' y1='+T+' y2='+(H-B)+' stroke="var(--gelb)" stroke-dasharray="5 4"/><text x='+(g2-6)+' y='+(H-B-6)+' font-size=10 fill="var(--gelb)" text-anchor=end>◂ 2022–2024</text><text x='+(g2+6)+' y='+(H-B-6)+' font-size=10 fill="var(--gelb)">2024–2026 ▸</text>'}
+ if(cur=='bz'||cur=='ka'){var g2=X((NEU-ALT)/3600);o+='<line x1='+g2+' x2='+g2+' y1='+T+' y2='+(H-B)+' stroke="var(--gelb)" stroke-dasharray="5 4"/><text x='+(g2-6)+' y='+(H-B-6)+' font-size=10 fill="var(--gelb)" text-anchor=end>◂ 2022–2024</text><text x='+(g2+6)+' y='+(H-B-6)+' font-size=10 fill="var(--gelb)">2024–2026 ▸</text>'}
  ids.slice().reverse().filter(function(k){return k!=s}).concat([s]).forEach(function(k){var i=ids.indexOf(k),on=k==s;
   o+='<polyline data-k="'+k+'" points="'+by[k].c.map(function(p){return X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)}).join(' ')+'" fill=none stroke="'+(i<n?COL[i]:on?'#ffffff':'#8a857c')+'" stroke-width='+(on?3.4:i<n?1.5:1)+' stroke-opacity='+(on?1:i<n?.4:.25)+' stroke-linejoin=round style="cursor:pointer"><title>'+e(nam(by[k])+' · '+by[k].l)+'</title></polyline>'});
  o+='<line class=hv y1='+T+' y2='+(H-B)+' stroke="var(--fg)" stroke-width=.8 stroke-dasharray="3 3" visibility=hidden /><text class=ht y='+(T+4)+' font-size=12 font-weight=700 fill="var(--gelb)" visibility=hidden></text></svg>';
  var leg=ids.slice(0,n);if(leg.indexOf(s)<0)leg.push(s);
- box.innerHTML='<div class=hint><button class=zbt type=button data-z=1>🔍 groß</button><button class=zbt type=button data-l=1 style="margin-right:6px">Skala: '+(log?'logarithmisch':'normal')+'</button>Klick auf eine Zeile, eine Kurve oder die Legende hebt den Test hervor (graue Kurven = weitere Tests).</div><div class=lg>'+leg.map(function(k){var i=ids.indexOf(k);return '<span data-k="'+k+'" class="'+(k==s?'sel':'off')+'"><i style="background:'+(i<n?COL[i]:'#fff')+'"></i>'+e(nam(by[k]))+' ('+pc(by[k].g,0)+')</span>'}).join('')+'</div>'+o;
+ box.innerHTML='<div class=hint><button class=zbt type=button data-z=1>🔍 groß</button>'+(cur=='ka'?'':'<button class=zbt type=button data-l=1 style="margin-right:6px">Skala: '+(log?'logarithmisch':'normal')+'</button>')+'Klick auf eine Zeile, eine Kurve oder die Legende hebt den Test hervor (graue Kurven = weitere Tests).</div><div class=lg>'+leg.map(function(k){var i=ids.indexOf(k);return '<span data-k="'+k+'" class="'+(k==s?'sel':'off')+'"><i style="background:'+(i<n?COL[i]:'#fff')+'"></i>'+e(nam(by[k]))+' ('+pc(by[k].g,0)+')</span>'}).join('')+'</div>'+o;
  var svg=box.querySelector('svg'),hv=svg.querySelector('.hv'),ht=svg.querySelector('.ht'),c=by[s].c;
  svg.onmousemove=function(ev){
   var r=svg.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*W,v=x<L||x>W-R?'hidden':'visible';hv.setAttribute('visibility',v);ht.setAttribute('visibility',v);if(v=='hidden')return;
   var h=(x-L)/(W-L-R)*H1,p=c[0];c.forEach(function(q){if(q[0]<=h)p=q});hv.setAttribute('x1',x);hv.setAttribute('x2',x);
-  ht.textContent='Nr. '+by[s].n+' · '+dat(h)+' · '+f(p[1])+' ('+pc(p[1]/100-100)+')';ht.setAttribute('x',x>W/2?x-8:x+8);ht.setAttribute('text-anchor',x>W/2?'end':'start')};
+  ht.textContent='Nr. '+by[s].n+' · '+dat(h)+' · '+(cur=='ka'?pc(p[1]/100-100,0)+' vom Spielkapital':f(p[1])+' ('+pc(p[1]/100-100)+')');ht.setAttribute('x',x>W/2?x-8:x+8);ht.setAttribute('text-anchor',x>W/2?'end':'start')};
  svg.onmouseleave=function(){hv.setAttribute('visibility','hidden');ht.setAttribute('visibility','hidden')};
  sec.querySelectorAll('tr[data-k]').forEach(function(tr){tr.classList.toggle('hl',tr.dataset.k==s)})}
 function charts(){document.querySelectorAll('.wbc').forEach(chart)}
 
 function sektion(S,A){
  var l=A.filter(S[3]);if(!l.length)return '<section class=wait><div class=kopf><span class=badge>'+S[1]+'</span><b>'+S[2]+'</b><span class=wo>noch keine Ergebnisse</span></div></section>';
- var so=sort[S[0]]||['q',-1],C=SP.filter(function(c){return !c[4]||cur=='bz'});
+ var so=sort[S[0]]||[cur=='ka'?'n':'q',cur=='ka'?1:-1],C=cur=='ka'?KA:SP.filter(function(c){return !c[4]||cur=='bz'});
  l.sort(function(a,b){var x=a[so[0]],y=b[so[0]];return x<y?-so[1]:x>y?so[1]:b.g-a.g});
  var z=l.slice(0,auf[S[0]]?9999:S[4]);
  return '<section class="done'+(S[0]=='top'?' mark':'')+'" data-s="'+S[0]+'"><div class=kopf><span class=badge>'+S[1]+'</span><b>'+S[2]+'</b><span class=wo>'+l.length+' Tests · '+l.filter(function(t){return t.g>0}).length+' im Plus</span></div><div class=wbc data-ids="'+z.slice(0,15).map(function(t){return t.id})+'"></div><div class=tw><table><tr class=kopfz>'
@@ -135,7 +158,7 @@ function zeig(){
  var an=D.fertig<D.laeufe,st=document.getElementById('status'),pl=A.filter(function(t){return cur=='bz'?Math.min(t.z1,t.z2)>0:t.g>0}).length;
  st.className=an?'run':'done';
  st.innerHTML='<div class=kopf><span class=badge><i class="live'+(an?'':' aus')+'"></i>'+(an?'LIVE – Tests laufen':'Testreihe fertig')+'</span><b>'+A.length+' Einstellungen, '+pl+(cur=='bz'?' in beiden Zeiträumen im Plus':' im Plus')+'</b><span class=wo>'+D.fertig+' von '+D.laeufe+' Läufen fertig · Stand '+D.stand+' Uhr</span></div>'+(an&&D.run.length?'<p class=note>Läuft gerade: '+D.run.map(function(r){return e(r[0])+' ('+r[1]+' Tests fertig)'}).join(' | ')+'</p>':'');
- document.getElementById('inhalt').innerHTML=SEK.map(function(S){return sektion(S,A)}).join('');charts()}
+ document.getElementById('inhalt').innerHTML=(cur=='ka'?SEKKA:cur=='hr'?SEKHR:SEK).map(function(S){return sektion(S,A)}).join('');charts()}
 function halten(){var y=scrollY,x=[].map.call(document.querySelectorAll('.tw'),function(t){return t.scrollLeft});zeig();document.querySelectorAll('.tw').forEach(function(t,i){t.scrollLeft=x[i]||0});scrollTo(0,y)}
 
 document.addEventListener('click',function(ev){
@@ -145,7 +168,7 @@ document.addEventListener('click',function(ev){
  var k=sec.dataset.s,th=q.closest('th[data-c]'),b=sec.querySelector('.wbc');
  if(q.closest('[data-l]')){log=!log;charts();return}
  if(q.closest('[data-z]')){if(window.wbZoom)window.wbZoom(b.querySelector('svg'));return}
- if(th){var c=th.dataset.c,o=sort[k]||['q',-1];if(c){sort[k]=[c,o[0]==c?-o[1]:/^(n|l|w|cl|mn|ut)$/.test(c)?1:-1];delete sel[k];halten()}return}
+ if(th){var c=th.dataset.c,o=sort[k]||[cur=='ka'?'n':'q',cur=='ka'?1:-1];if(c){sort[k]=[c,o[0]==c?-o[1]:/^(n|l|w|cl|mn|ut)$/.test(c)?1:-1];delete sel[k];halten()}return}
  if(q.closest('.mehr')){auf[k]=!auf[k];halten();return}
  var el=q.closest('[data-k]');if(!el)return;sel[k]=el.dataset.k;chart(b);
  var r=b.getBoundingClientRect();if(r.bottom<60||r.top>innerHeight-80)b.scrollIntoView({behavior:'smooth',block:'center'})});

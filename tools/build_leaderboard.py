@@ -40,7 +40,7 @@ def parse_time(s):
 def jobs():
     """Alle Läufe der Reihe als (Tag, Symbol, Zeitrahmen)."""
     text = open(os.path.join(SERIE, 'run.ps1'), encoding='utf-8-sig').read()
-    found = re.findall(r"@\('((?:L|RT)[^']+)',[^\n]*?,'(XAUUSD|BTCUSD)','(\w+)',\$[AB]", text)
+    found = re.findall(r"@\('((?:L|RT|KA)[^']+)',[^\n]*?,'(XAUUSD|BTCUSD)','(\w+)',\$[AB]", text)
     return [('RT_4010', 'XAUUSD', 'M5')] + found
 
 
@@ -51,6 +51,8 @@ def is_done(tag):
 def make_reports():
     """Baut für jeden fertigen Lauf ohne Bericht den Bericht samt Set-Dateien."""
     for tag, sym, tf in jobs():
+        if tag.startswith('KA_'):
+            continue
         n = RT.get(tag) or int(tag[1:3])
         if not is_done(tag) or glob.glob(os.path.join(BT, f'*_Lauf{n}_*', 'Bericht_*.html')):
             continue
@@ -134,9 +136,62 @@ def metrics(pts, months):
                 c=[[round((t - t0).total_seconds() / 3600), round(b / start * 10000)] for t, b in curve])
 
 
+KAMI = {'K1': '2 % Risiko + Martingale (bis 3 Stufen) · neues Spielkapital je Monat', 'K2': '5 % Risiko + Martingale (bis 3 Stufen) · neues Spielkapital je Monat',
+        'K3': '10 % Risiko · neues Spielkapital je Monat', 'K4': '20 % Risiko · neues Spielkapital je Monat', 'K5': '10 % Risiko · neues Spielkapital je Tag'}
+KAMI_BASE = {'M5': 'Nr. 4010', 'M15': 'Nr. 15078'}
+
+
+def kami_trades(tag, tf, code, part):
+    """Trades eines Kamikaze-Laufs als [(Zeit, Ergebnis in % vom Spielkapital)], None = noch nicht getestet."""
+    files = glob.glob(os.path.join(EXP, tag, '*.csv')) if os.path.exists(os.path.join(SERIE, 'fertig_' + tag)) else []
+    if not files and tf == 'M5' and part == 'neu':       # erster Test vom 14.11. gilt, bis der neue Lauf fertig ist
+        files = glob.glob(os.path.join(BT, '2026-11-14_Kamikaze_XAUUSD_M5', 'Export', code + '_*.csv'))
+    if not files:
+        return None
+    _, settings, trades = rep.read_export(files[0])
+    capital = float(dict(settings)['InpKamiCapital'])
+    return [(t['close'], t['net'] / capital * 100) for t in trades]
+
+
+def load_kamikaze():
+    """Kamikaze-Tests: jeder Monat zählt nur in % vom Spielkapital, kein Zinseszins."""
+    out, t0 = [], datetime(2022, 11, 1)
+    for tf in ('M5', 'M15'):
+        for code, text in KAMI.items():
+            alt, neu = (kami_trades(f'KA_{code}_{tf}_{p}', tf, code, p) for p in ('alt', 'neu'))
+            if alt is None and neu is None:
+                continue
+            trades, months = (alt or []) + (neu or []), [0.0] * 48
+            for when, v in trades:
+                months[(when.year - 2022) * 12 + when.month - 11] += v
+            used = months[0 if alt is not None else 24:48 if neu is not None else 24]
+            pos, neg = [v for v in used if v > 0], [v for v in used if v < 0]
+            total = peak = need = 0.0
+            row = streak = 0
+            curve = [[0 if alt is not None else 17544, 10000]]
+            for when, v in trades:
+                total += v
+                peak = max(peak, total)
+                need = max(need, peak - total)
+                curve.append([round((when - t0).total_seconds() / 3600), round(10000 + total * 100)])
+            for v in used:
+                streak = streak + 1 if v < 0 else 0
+                row = max(row, streak)
+            step = max(1, len(curve) // 110)
+            sets = glob.glob(os.path.join(CLONE, 'Backtests', '*Kamikaze*', 'Set-Dateien', f'{code}_*_{tf}_*.set'))
+            out.append(dict(id=f'ka{code}{tf}', n=f'{code} {tf}', s='Gold', t=tf, l=f'{text} · Grundlage {KAMI_BASE[tf]}', g=round(total, 1),
+                            z1=round(sum(months[:24]), 1) if alt is not None else None, z2=round(sum(months[24:]), 1) if neu is not None else None,
+                            ob=round(total - max(used), 1), w=round(need, 1), gm=round(sum(pos) / len(pos), 1) if pos else 0, vm=round(sum(neg) / len(neg), 1) if neg else 0,
+                            bm=round(max(used), 1), sm=round(min(used), 1), mn=len(neg), mz=len(used), cr=sum(v <= -75 for v in used), cl=row, x=len(trades),
+                            h=round(sum(v >= 0 for _, v in trades) / len(trades) * 100, 1) if trades else 0, m=[round(v, 1) for v in months],
+                            f=os.path.relpath(sets[0], os.path.join(CLONE, 'Backtests')).replace('\\', '/') if sets else '',
+                            c=curve[::step] + ([curve[-1]] if (len(curve) - 1) % step else [])))
+    return out
+
+
 def load():
     """Liest alle Berichte. Ansichten: bz = beide Zeiträume, neu, alt, rt = echte Ticks."""
-    views = {'bz': [], 'neu': [], 'alt': [], 'rt': []}
+    views = {'bz': [], 'neu': [], 'alt': [], 'rt': [], 'hr': [], 'ka': load_kamikaze()}
     seen, raw, files = {}, {}, {}
     for f in glob.glob(os.path.join(BT, '*', 'Bericht_*.html')):
         m = re.search(r'Lauf(\d+)', os.path.basename(os.path.dirname(f)))
@@ -156,6 +211,9 @@ def load():
             months = [m['ret'] for m in r['months']]
             t = dict(id=f"{view}{r['nr']}", n=r['nr'], s=MARKET[d['symbol']], t=d['tf'], l=describe(s),
                      f=rel if os.path.exists(os.path.join(CLONE, 'Backtests', rel)) else '', **metrics(pts, months))
+            if float(s['InpRiskPercent']) >= 5 or s.get('InpMartingale') == 'true':   # hohes Risiko nie in der normalen Liste
+                views['hr'].append(t)
+                continue
             seen[view, key], raw[view, key] = t, (pts, months)
             views[view].append(t)
     for (view, key), a in list(seen.items()):      # beide Zeiträume aneinanderhängen, der Zinseszins läuft weiter

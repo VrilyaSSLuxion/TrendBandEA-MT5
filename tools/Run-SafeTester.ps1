@@ -19,7 +19,8 @@ param(
     [string] $To     = "2026.11.01",
     [int]    $Model  = 1,          # 1 = 1-Minute-OHLC, 4 = echte Ticks
     [switch] $Optimize,
-    [int]    $TimeoutMinutes = 180
+    [int]    $TimeoutMinutes = 180,
+    [int]$Deposit = 10000
 )
 $ErrorActionPreference = "Stop"
 $terminal = "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe"
@@ -61,7 +62,7 @@ OptimizationCriterion=0
 FromDate=$From
 ToDate=$To
 ForwardMode=0
-Deposit=10000
+Deposit=$Deposit
 Currency=EUR
 Leverage=1:100
 Visual=0
@@ -75,9 +76,21 @@ $saved  = [IO.File]::ReadAllBytes($common)
 $t0 = Get-Date
 try {
     $p = Start-Process $terminal -ArgumentList "/profile:TrendBandTest", "/config:`"$ini`"" -WindowStyle Minimized -PassThru
-    if (-not $p.WaitForExit($TimeoutMinutes * 60000)) {
-        Write-Output "Zeitlimit erreicht, Terminal wird geschlossen."
-        $null = $p.CloseMainWindow(); $null = $p.WaitForExit(60000)
+    # Alle 10 s prüfen: Startet der Tester massenhaft Hilfsprozesse (MT5-Fehler), nur die eigenen beenden.
+    while (-not $p.WaitForExit(10000)) {
+        $kids = @(Get-CimInstance Win32_Process -Filter "Name='metatester64.exe' and ParentProcessId=$($p.Id)")
+        $late = ((Get-Date) - $t0).TotalMinutes -gt $TimeoutMinutes
+        if ($kids.Count -le 40 -and -not $late) { continue }
+        Write-Output ("{0}: abgebrochen, {1}" -f $Tag, $(if ($late) { "Zeitlimit" } else { "$($kids.Count) Hilfsprozesse" }))
+        Stop-Process -Id $p.Id -Force -Confirm:$false
+        $null = $p.WaitForExit(30000)
+        foreach ($i in 1..5) {
+            $kids = @(Get-CimInstance Win32_Process -Filter "Name='metatester64.exe' and ParentProcessId=$($p.Id)")
+            if (-not $kids.Count) { break }
+            $kids | ForEach-Object { try { Stop-Process -Id $_.ProcessId -Force -Confirm:$false -ErrorAction Stop } catch {} }
+            Start-Sleep 2
+        }
+        break
     }
 } finally {
     if ($p.HasExited) { [IO.File]::WriteAllBytes($common, $saved) } else { Write-Output "ACHTUNG: Terminal läuft noch, common.ini nicht zurückgesetzt." }
