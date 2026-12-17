@@ -126,8 +126,8 @@ index = head('Trend-Band EA · MT5 · VrilyaSS', f'Trend-Band EA – Expert Advi
       <h1>🌊 Trend-Band <span>EA</span></h1>
       <div class="ov-tags"><span>MetaTrader 5</span><span>Expert Advisor</span><span>Gold + BTC</span><span>Version 1.04</span><span>{N} Backtests</span></div>
       <p>Zwei Linien bilden ein <b>Trend-Band</b> (EMA 20 und EMA 50). Läuft der Kurs im Trend an das Band zurück und dreht dort wieder, steigt der EA in Trendrichtung ein. Vorher prüft er, ob auch die höheren Zeitrahmen in dieselbe Richtung zeigen.</p>
-      <p>Am besten lief er auf <b>Gold im 5-Minuten-Chart</b>.</p>
-      <div class="ov-btns"><a class="ov-btn primary" href="liste.html">📈 Alle {N} Backtests<small>sortieren, filtern, Kurven</small></a><a class="ov-btn" href="#sets">Empfohlene Sets<small>Gold und BTC</small></a><a class="ov-btn" href="{REPO}">GitHub<small>Code und Set-Dateien</small></a></div>
+      <p>Von 2024 bis 2026 lief er auf <b>Gold im 5-Minuten-Chart</b> am besten. Über beide geprüften Zeiträume (2022–2026) ist <b>Gold M15</b> bisher stabiler, siehe Bestenliste.</p>
+      <div class="ov-btns"><a class="ov-btn primary" href="bestenliste.html">🔴 Live-Bestenliste mit Kontokurven<small>alle Einstellungen, beide Zeiträume</small></a><a class="ov-btn" href="liste.html">📈 Alle {N} Backtests<small>sortieren, filtern, Kurven</small></a><a class="ov-btn" href="#sets">Empfohlene Sets<small>Gold und BTC</small></a><a class="ov-btn" href="{REPO}">GitHub<small>Code und Set-Dateien</small></a></div>
     </div>
     <img src="img/gold-kurve.jpg" alt="Kontokurve der Einstellung Nr. 4010 auf Gold M5" data-big>
   </section>
@@ -141,7 +141,7 @@ index = head('Trend-Band EA · MT5 · VrilyaSS', f'Trend-Band EA – Expert Advi
 
   <section class="ov-sec" id="sets"><h2>Empfohlene Sets</h2>
     <p class="ov-note" style="margin:0 0 12px">Die Einstellungen wurden auf denselben zwei Jahren <b>ausgesucht</b>, auf denen sie hier gezeigt werden. Solche Ergebnisse sehen fast immer besser aus als die Zukunft. Nur im Demo-Konto testen.</p>
-    <div class="g2">{setcard(4010, 'Gold · M5 · erste Wahl', 'Nur Folgesignale · Statusfilter bis H4 · Stop hinter dem Band · Ziel 4 × Risiko · ATR- und ADX-Filter · 2 % Risiko', '<b>Offen:</b> Für Gold fehlt noch ein Gegentest auf einem anderen Zeitraum.')}
+    <div class="g2">{setcard(4010, 'Gold · M5 · nur im neuen Zeitraum stark', 'Nur Folgesignale · Statusfilter bis H4 · Stop hinter dem Band · Ziel 4 × Risiko · ATR- und ADX-Filter · 2 % Risiko', '<b>Gegentest 11/2022 bis 10/2024:</b> −16 % bei 33 % Rückgang. Gold M5 fiel dort mit allen 20 Einstellungen durch, der Gewinn hängt also an der starken Phase seit 2024. Mit echten Ticks nachgeprüft (2024–2026): +919 %.')}
     {setcard(8001, 'BTC · M15 · zweite Wahl', 'Nur Folgesignale · Statusfilter bis H4 · Stop hinter dem Band · Ziel 5 × Risiko · ADX-Filter · 2 % Risiko', f'<b>Gegentest 11/2022 bis 10/2024:</b> nur {pct(g5["netPct"], 1)} bei {num(g5["maxDd"])} % Rückgang (Nr. 9002). Deutlich schwächer als hier.')}</div></section>
 
   <section class="ov-sec" id="bilder"><h2>Bilder</h2><div class="ov-shots">
@@ -155,7 +155,7 @@ index = head('Trend-Band EA · MT5 · VrilyaSS', f'Trend-Band EA – Expert Advi
     <p class="ov-warn">MT5-Strategietester mit RoboForex-Kursen, Startkapital 10.000. <b>Testmethode: „1 Minute OHLC“, also keine echten Ticks.</b> Der Nachtest mit echten Ticks steht noch aus. Er kann schlechter ausfallen, vor allem auf kleinen Zeitrahmen. Gold ist im Testzeitraum außerdem stark gestiegen, das hilft einem Trendfolger.</p>
     <div class="tw"><table class="ov-tf"><tr><th>Lauf</th><th>Markt</th><th>Zeitraum</th><th class="r">Tests</th><th class="r">im Plus</th><th class="r">höchster Gewinn</th><th class="r">Rückgang dabei</th><th>Details</th></tr>{rows}</table></div>
     <p class="ov-warn">Dazu kommen fünf Versuche mit dem riskanten „Kamikaze“-Modus. Sie liegen nur auf GitHub und sind nicht empfohlen.</p>
-    <div class="ov-btns"><a class="ov-btn primary" href="liste.html">📈 Alle {N} Backtests ansehen<small>mit Kontokurve und Monaten</small></a></div>
+    <div class="ov-btns"><a class="ov-btn primary" href="bestenliste.html">🔴 Live-Bestenliste mit Kontokurven<small>alle Einstellungen, beide Zeiträume</small></a><a class="ov-btn" href="liste.html">📈 Alle {N} Backtests ansehen<small>mit Kontokurve und Monaten</small></a></div>
     <p class="ov-note">Backtests zeigen die Vergangenheit und sind keine Zusage für die Zukunft. Keine Anlageberatung.</p></section>
 
   <section class="ov-sec"><h2>Versionen</h2><div class="ov-card ov-vers">

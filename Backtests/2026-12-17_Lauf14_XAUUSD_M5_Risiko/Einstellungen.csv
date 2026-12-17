@@ -1,0 +1,9 @@
+Nr;Risiko je Trade;Chance-Risiko;Trades;Trades pro Monat;Trades pro Tag;Trefferquote %;Profit-Faktor;Netto %;Ø Monat %;Max. Drawdown %;Plusmonate;Minusmonate;Ø Plusmonat %;Ø Minusmonat %;Schlechtester Monat %;Bester Monat %;Verluste in Folge (max);Gewinne in Folge (max);Minusmonate in Folge (max);Tiefster Kontostand vs. Start %;Monate unter Startkapital;Längste Erholungszeit (Tage);Set-Datei
+14001;1 %;1:4;243;10.1;0.47;37.4;1.98;223.3;5.01;6.8;17;6;7.95;-1.51;-3.5;28.1;6;7;1;-1.0;0;97;14001_TrendBandEA_XAUUSD_M5_R1.set
+14002;2 %;1:4;243;10.1;0.47;37.4;2.02;898.3;10.06;13.7;16;7;17.93;-2.74;-7.1;67.2;6;7;2;-2.0;0;97;14002_TrendBandEA_XAUUSD_M5_R2.set
+14003;3 %;1:4;243;10.1;0.47;37.4;2.05;2673.7;14.85;20.2;16;7;28.02;-4.32;-10.7;113.7;6;7;2;-3.0;0;97;14003_TrendBandEA_XAUUSD_M5_R3.set
+14004;4 %;1:4;240;10.0;0.46;37.9;2.08;7840.8;19.99;26.5;17;6;37.31;-6.80;-14.3;171.2;6;7;2;-4.0;0;97;14004_TrendBandEA_XAUUSD_M5_R4.set
+14005;5 %;1:4;240;10.0;0.46;37.9;2.09;18839.4;24.42;32.4;17;6;48.44;-8.81;-17.9;240.7;6;7;2;-5.0;0;97;14005_TrendBandEA_XAUUSD_M5_R5.set
+14006;6 %;1:4;239;10.0;0.46;38.1;2.18;44209.0;28.91;37.9;16;7;64.26;-8.66;-21.5;324.1;6;7;2;-6.0;0;97;14006_TrendBandEA_XAUUSD_M5_R6.set
+14007;7 %;1:4;238;9.9;0.46;38.2;2.13;96865.4;33.18;43.1;17;6;74.04;-12.56;-25.0;423.5;6;7;2;-7.0;0;97;14007_TrendBandEA_XAUUSD_M5_R7.set
+14008;8 %;1:4;237;9.9;0.45;38.4;2.02;156368.6;35.86;48.0;18;5;79.07;-15.89;-28.5;541.5;6;7;1;-8.0;0;96;14008_TrendBandEA_XAUUSD_M5_R8.set

@@ -4,6 +4,8 @@ Expert Advisor für Gold und Bitcoin. Er steigt in Trendrichtung ein, wenn der K
 
 **Erklärung mit Bildern und alle Backtests zum Durchklicken: [vrilyassluxion.github.io/tools/trendband](https://vrilyassluxion.github.io/tools/trendband/)**
 
+**[🔴 Live-Bestenliste mit Kontokurven](https://vrilyassluxion.github.io/tools/trendband/bestenliste.html)**: alle Einstellungen, beide Zeiträume, sortierbar, mit durchschnittlichem Gewinn- und Verlustmonat.
+
 ![Gold M5, Nr. 4010](Bilder/gold-kurve.jpg)
 
 ## Was liegt wo?
@@ -24,7 +26,7 @@ Die Pfade in Anleitung und Skripten stammen aus dem Original-Projekt (dort liegt
 
 | Nr. | Markt | Ergebnis | Profitfaktor | Größter Rückgang | Trades/Monat | Gegentest |
 |---|---|---|---|---|---|---|
-| **4010** | Gold M5 | +898 % | 2,02 | 13,7 % | 10,1 | fehlt noch |
+| **4010** | Gold M5 | +898 % | 2,02 | 13,7 % | 10,1 | **−16 %** (2022–2024, Rückgang 33 %) |
 | **8001** | BTC M15 | +187 % | 1,76 | 18,7 % | 6,0 | 2022–2024 nur +9,9 %, Rückgang 26 % (Nr. 9002) |
 
 ## Wie getestet wurde

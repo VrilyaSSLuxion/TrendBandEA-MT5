@@ -1,0 +1,121 @@
+Nr;Signale;Statusfilter;ATR-Filter;ADX-Filter;Chance-Risiko;Trades;Trades pro Monat;Trades pro Tag;Trefferquote %;Profit-Faktor;Netto %;Ø Monat %;Max. Drawdown %;Plusmonate;Minusmonate;Ø Plusmonat %;Ø Minusmonat %;Schlechtester Monat %;Bester Monat %;Verluste in Folge (max);Gewinne in Folge (max);Minusmonate in Folge (max);Tiefster Kontostand vs. Start %;Monate unter Startkapital;Längste Erholungszeit (Tage);Set-Datei
+15001;FLIP + Folgesignale;Chart + M15 + H1;aus;aus;1:3;505;21.0;0.97;30.5;1.08;70.0;2.24;32.9;12;12;15.65;-8.61;-19.9;51.4;14;4;4;-15.1;4;157;15001_TrendBandEA_XAUUSD_M15_FlipFolge_M15H1_CRV1zu3.set
+15002;FLIP + Folgesignale;Chart + M15 + H1;aus;aus;1:4;464;19.3;0.89;30.0;1.16;194.5;4.60;33.7;15;9;16.27;-10.62;-21.4;55.8;14;4;2;-5.8;0;154;15002_TrendBandEA_XAUUSD_M15_FlipFolge_M15H1_CRV1zu4.set
+15003;FLIP + Folgesignale;Chart + M15 + H1;aus;aus;1:5;443;18.5;0.85;28.7;1.14;198.1;4.66;39.8;13;11;18.42;-8.39;-18.4;68.2;14;5;3;-5.8;0;211;15003_TrendBandEA_XAUUSD_M15_FlipFolge_M15H1_CRV1zu5.set
+15004;FLIP + Folgesignale;Chart + M15 + H1;aus;aus;1:6;430;17.9;0.83;26.7;1.16;232.6;5.13;35.7;13;11;20.89;-9.01;-25.9;83.0;14;4;2;-5.8;0;212;15004_TrendBandEA_XAUUSD_M15_FlipFolge_M15H1_CRV1zu6.set
+15005;FLIP + Folgesignale;Chart + M15 + H1;aus;aus;1:7;420;17.5;0.81;27.1;1.21;430.0;7.20;32.3;14;10;23.21;-9.08;-25.8;107.6;14;4;2;-5.8;0;145;15005_TrendBandEA_XAUUSD_M15_FlipFolge_M15H1_CRV1zu7.set
+15006;FLIP + Folgesignale;Chart + M15 + H1;aus;an;1:3;388;16.2;0.74;30.2;1.02;8.8;0.35;52.8;12;12;10.08;-8.10;-16.2;25.3;13;5;5;-31.3;12;556;15006_TrendBandEA_XAUUSD_M15_FlipFolge_M15H1_ADX_CRV1zu3.set
+15007;FLIP + Folgesignale;Chart + M15 + H1;aus;an;1:4;365;15.2;0.70;30.1;1.15;97.7;2.88;48.1;13;11;14.02;-8.24;-14.2;41.5;13;5;5;-7.5;2;339;15007_TrendBandEA_XAUUSD_M15_FlipFolge_M15H1_ADX_CRV1zu4.set
+15008;FLIP + Folgesignale;Chart + M15 + H1;aus;an;1:5;347;14.5;0.67;29.1;1.16;114.3;3.23;48.7;12;12;17.07;-8.20;-13.2;58.1;13;7;5;-5.8;1;307;15008_TrendBandEA_XAUUSD_M15_FlipFolge_M15H1_ADX_CRV1zu5.set
+15009;FLIP + Folgesignale;Chart + M15 + H1;aus;an;1:6;339;14.1;0.65;28.3;1.23;179.8;4.38;50.4;12;12;19.77;-7.88;-17.0;66.9;13;6;5;-5.8;1;301;15009_TrendBandEA_XAUUSD_M15_FlipFolge_M15H1_ADX_CRV1zu6.set
+15010;FLIP + Folgesignale;Chart + M15 + H1;aus;an;1:7;331;13.8;0.64;29.0;1.28;253.7;5.40;49.0;12;12;21.71;-7.56;-17.0;71.5;13;6;5;-5.8;0;293;15010_TrendBandEA_XAUUSD_M15_FlipFolge_M15H1_ADX_CRV1zu7.set
+15011;FLIP + Folgesignale;Chart + M15 + H1;an;aus;1:3;453;18.9;0.87;32.0;1.14;131.6;3.56;30.9;14;10;13.46;-7.44;-21.5;54.6;13;6;2;-1.9;0;211;15011_TrendBandEA_XAUUSD_M15_FlipFolge_M15H1_ATR_CRV1zu3.set
+15012;FLIP + Folgesignale;Chart + M15 + H1;an;aus;1:4;419;17.5;0.80;30.5;1.16;171.3;4.25;36.4;13;11;16.47;-7.28;-19.9;55.2;13;4;4;-2.0;0;211;15012_TrendBandEA_XAUUSD_M15_FlipFolge_M15H1_ATR_CRV1zu4.set
+15013;FLIP + Folgesignale;Chart + M15 + H1;an;aus;1:5;402;16.8;0.77;29.9;1.17;237.3;5.20;38.3;13;11;17.62;-6.82;-15.7;68.0;13;4;4;-1.9;0;211;15013_TrendBandEA_XAUUSD_M15_FlipFolge_M15H1_ATR_CRV1zu5.set
+15014;FLIP + Folgesignale;Chart + M15 + H1;an;aus;1:6;392;16.3;0.75;28.3;1.21;325.9;6.22;34.2;14;10;19.13;-7.67;-16.5;83.2;14;4;4;-2.0;0;212;15014_TrendBandEA_XAUUSD_M15_FlipFolge_M15H1_ATR_CRV1zu6.set
+15015;FLIP + Folgesignale;Chart + M15 + H1;an;aus;1:7;381;15.9;0.73;28.9;1.25;485.2;7.64;30.4;14;10;21.46;-7.10;-16.5;87.7;14;4;4;-1.9;0;212;15015_TrendBandEA_XAUUSD_M15_FlipFolge_M15H1_ATR_CRV1zu7.set
+15016;FLIP + Folgesignale;Chart + M15 + H1;an;an;1:3;344;14.3;0.66;30.5;1.02;7.2;0.29;45.6;10;13;12.19;-7.70;-11.7;28.2;12;5;5;-21.1;13;556;15016_TrendBandEA_XAUUSD_M15_FlipFolge_M15H1_ATR_ADX_CRV1zu3.set
+15017;FLIP + Folgesignale;Chart + M15 + H1;an;an;1:4;326;13.6;0.63;29.8;1.07;36.3;1.30;41.4;10;14;14.96;-7.05;-11.9;41.9;12;5;5;-13.9;4;556;15017_TrendBandEA_XAUUSD_M15_FlipFolge_M15H1_ATR_ADX_CRV1zu4.set
+15018;FLIP + Folgesignale;Chart + M15 + H1;an;an;1:5;312;13.0;0.60;29.5;1.12;70.7;2.25;41.5;12;12;14.28;-7.70;-10.7;57.6;12;5;5;-10.6;2;330;15018_TrendBandEA_XAUUSD_M15_FlipFolge_M15H1_ATR_ADX_CRV1zu5.set
+15019;FLIP + Folgesignale;Chart + M15 + H1;an;an;1:6;307;12.8;0.59;28.7;1.18;121.5;3.37;43.5;10;14;21.51;-7.13;-12.3;67.2;12;5;5;-7.5;0;218;15019_TrendBandEA_XAUUSD_M15_FlipFolge_M15H1_ATR_ADX_CRV1zu6.set
+15020;FLIP + Folgesignale;Chart + M15 + H1;an;an;1:7;297;12.4;0.57;29.6;1.23;171.0;4.24;41.8;10;14;23.47;-6.83;-12.4;71.9;12;6;5;-3.9;0;217;15020_TrendBandEA_XAUUSD_M15_FlipFolge_M15H1_ATR_ADX_CRV1zu7.set
+15021;FLIP + Folgesignale;Nur Chart;aus;aus;1:3;903;37.6;1.73;29.6;1.04;73.2;2.31;46.6;12;12;19.59;-11.28;-23.2;56.6;17;5;4;-28.1;6;255;15021_TrendBandEA_XAUUSD_M15_FlipFolge_NurChart_CRV1zu3.set
+15022;FLIP + Folgesignale;Nur Chart;aus;aus;1:4;835;34.8;1.60;27.1;1.04;67.1;2.16;54.4;12;12;20.76;-11.93;-23.5;62.1;17;4;4;-25.3;4;269;15022_TrendBandEA_XAUUSD_M15_FlipFolge_NurChart_CRV1zu4.set
+15023;FLIP + Folgesignale;Nur Chart;aus;aus;1:5;797;33.2;1.53;25.8;1.04;105.4;3.05;59.8;14;10;17.96;-12.91;-37.1;54.7;17;4;3;-15.0;0;161;15023_TrendBandEA_XAUUSD_M15_FlipFolge_NurChart_CRV1zu5.set
+15024;FLIP + Folgesignale;Nur Chart;aus;aus;1:6;773;32.2;1.48;25.1;1.07;237.6;5.20;57.9;14;10;22.86;-13.11;-35.3;71.3;16;4;3;-15.0;0;224;15024_TrendBandEA_XAUUSD_M15_FlipFolge_NurChart_CRV1zu6.set
+15025;FLIP + Folgesignale;Nur Chart;aus;aus;1:7;757;31.5;1.45;24.8;1.09;355.3;6.52;56.6;15;9;25.37;-15.74;-33.1;98.2;16;4;2;-15.0;0;172;15025_TrendBandEA_XAUUSD_M15_FlipFolge_NurChart_CRV1zu7.set
+15026;FLIP + Folgesignale;Nur Chart;aus;an;1:3;671;28.0;1.29;30.8;1.11;127.4;3.48;47.5;13;11;15.67;-8.55;-19.2;40.5;14;6;4;-19.3;4;335;15026_TrendBandEA_XAUUSD_M15_FlipFolge_NurChart_ADX_CRV1zu3.set
+15027;FLIP + Folgesignale;Nur Chart;aus;an;1:4;631;26.3;1.21;29.5;1.17;294.4;5.88;45.3;16;8;15.39;-9.42;-16.4;52.3;14;6;2;-9.5;0;279;15027_TrendBandEA_XAUUSD_M15_FlipFolge_NurChart_ADX_CRV1zu4.set
+15028;FLIP + Folgesignale;Nur Chart;aus;an;1:5;597;24.9;1.15;28.3;1.16;383.3;6.78;41.4;15;9;16.84;-6.86;-16.4;45.6;14;5;2;-9.5;0;155;15028_TrendBandEA_XAUUSD_M15_FlipFolge_NurChart_ADX_CRV1zu5.set
+15029;FLIP + Folgesignale;Nur Chart;aus;an;1:6;583;24.3;1.12;27.8;1.21;589.0;8.37;40.0;15;9;20.41;-7.64;-14.2;57.8;14;5;2;-9.5;0;168;15029_TrendBandEA_XAUUSD_M15_FlipFolge_NurChart_ADX_CRV1zu6.set
+15030;FLIP + Folgesignale;Nur Chart;aus;an;1:7;570;23.8;1.09;28.2;1.24;799.0;9.58;37.8;14;10;23.97;-6.24;-15.1;65.9;15;5;2;-9.5;0;79;15030_TrendBandEA_XAUUSD_M15_FlipFolge_NurChart_ADX_CRV1zu7.set
+15031;FLIP + Folgesignale;Nur Chart;an;aus;1:3;818;34.1;1.57;31.1;1.10;214.1;4.88;35.1;14;10;19.61;-11.12;-21.6;65.7;14;5;2;-8.0;0;240;15031_TrendBandEA_XAUUSD_M15_FlipFolge_NurChart_ATR_CRV1zu3.set
+15032;FLIP + Folgesignale;Nur Chart;an;aus;1:4;763;31.8;1.46;28.0;1.06;132.3;3.57;48.0;13;11;20.12;-11.28;-18.1;82.5;14;4;2;-8.0;0;350;15032_TrendBandEA_XAUUSD_M15_FlipFolge_NurChart_ATR_CRV1zu4.set
+15033;FLIP + Folgesignale;Nur Chart;an;aus;1:5;728;30.3;1.40;27.3;1.09;323.0;6.19;55.3;15;9;19.19;-10.10;-30.2;64.3;13;4;2;-8.0;0;152;15033_TrendBandEA_XAUUSD_M15_FlipFolge_NurChart_ATR_CRV1zu5.set
+15034;FLIP + Folgesignale;Nur Chart;an;aus;1:6;708;29.5;1.36;26.6;1.12;534.6;8.00;54.1;15;9;24.03;-11.27;-28.3;80.4;14;4;3;-8.0;0;143;15034_TrendBandEA_XAUUSD_M15_FlipFolge_NurChart_ATR_CRV1zu6.set
+15035;FLIP + Folgesignale;Nur Chart;an;aus;1:7;694;28.9;1.33;26.1;1.12;474.2;7.55;52.5;13;11;28.37;-9.97;-25.7;93.8;14;4;2;-8.0;0;92;15035_TrendBandEA_XAUUSD_M15_FlipFolge_NurChart_ATR_CRV1zu7.set
+15036;FLIP + Folgesignale;Nur Chart;an;an;1:3;600;25.0;1.15;31.8;1.15;154.4;3.97;36.4;14;10;15.86;-9.86;-22.0;44.4;11;5;2;-14.4;2;177;15036_TrendBandEA_XAUUSD_M15_FlipFolge_NurChart_ATR_ADX_CRV1zu3.set
+15037;FLIP + Folgesignale;Nur Chart;an;an;1:4;567;23.6;1.09;29.8;1.15;190.9;4.55;37.8;13;11;17.13;-7.66;-20.8;53.9;11;6;2;-9.9;0;173;15037_TrendBandEA_XAUUSD_M15_FlipFolge_NurChart_ATR_ADX_CRV1zu4.set
+15038;FLIP + Folgesignale;Nur Chart;an;an;1:5;537;22.4;1.03;29.1;1.17;332.7;6.29;33.1;13;11;18.87;-5.91;-16.3;47.4;13;5;2;-5.1;0;152;15038_TrendBandEA_XAUUSD_M15_FlipFolge_NurChart_ATR_ADX_CRV1zu5.set
+15039;FLIP + Folgesignale;Nur Chart;an;an;1:6;527;22.0;1.01;28.3;1.22;477.1;7.58;33.2;15;9;19.03;-7.35;-21.9;57.5;13;5;2;-4.1;0;92;15039_TrendBandEA_XAUUSD_M15_FlipFolge_NurChart_ATR_ADX_CRV1zu6.set
+15040;FLIP + Folgesignale;Nur Chart;an;an;1:7;514;21.4;0.99;28.8;1.25;536.6;8.02;33.2;13;11;22.82;-5.69;-22.0;64.9;13;5;2;-4.1;0;79;15040_TrendBandEA_XAUUSD_M15_FlipFolge_NurChart_ATR_ADX_CRV1zu7.set
+15041;FLIP + Folgesignale;Chart bis H4;aus;aus;1:3;240;10.0;0.46;37.5;1.42;247.0;5.32;19.3;18;6;9.78;-5.87;-10.6;41.2;9;4;1;-4.5;0;90;15041_TrendBandEA_XAUUSD_M15_FlipFolge_BisH4_CRV1zu3.set
+15042;FLIP + Folgesignale;Chart bis H4;aus;aus;1:4;215;9.0;0.41;36.3;1.45;295.9;5.90;22.4;14;10;14.74;-4.60;-10.7;50.0;9;5;4;0.0;0;184;15042_TrendBandEA_XAUUSD_M15_FlipFolge_BisH4_CRV1zu4.set
+15043;FLIP + Folgesignale;Chart bis H4;aus;aus;1:5;210;8.8;0.40;35.7;1.51;455.4;7.40;22.7;14;10;17.36;-4.12;-10.8;58.2;9;6;4;0.0;0;184;15043_TrendBandEA_XAUUSD_M15_FlipFolge_BisH4_CRV1zu5.set
+15044;FLIP + Folgesignale;Chart bis H4;aus;aus;1:6;200;8.3;0.38;34.5;1.62;591.5;8.39;19.1;15;9;18.69;-4.94;-10.8;76.0;9;5;2;0.0;0;154;15044_TrendBandEA_XAUUSD_M15_FlipFolge_BisH4_CRV1zu6.set
+15045;FLIP + Folgesignale;Chart bis H4;aus;aus;1:7;194;8.1;0.37;35.1;1.67;691.2;9.00;17.7;15;8;19.88;-5.57;-10.8;84.7;9;5;2;0.0;0;154;15045_TrendBandEA_XAUUSD_M15_FlipFolge_BisH4_CRV1zu7.set
+15046;FLIP + Folgesignale;Chart bis H4;aus;an;1:3;190;7.9;0.36;35.8;1.29;84.3;2.58;17.6;14;9;7.44;-4.04;-8.6;21.7;10;4;3;-6.3;1;162;15046_TrendBandEA_XAUUSD_M15_FlipFolge_BisH4_ADX_CRV1zu3.set
+15047;FLIP + Folgesignale;Chart bis H4;aus;an;1:4;180;7.5;0.35;35.0;1.39;141.2;3.74;18.1;12;10;11.62;-4.02;-7.9;26.6;10;4;2;-4.1;1;134;15047_TrendBandEA_XAUUSD_M15_FlipFolge_BisH4_ADX_CRV1zu4.set
+15048;FLIP + Folgesignale;Chart bis H4;aus;an;1:5;172;7.2;0.33;34.3;1.50;208.3;4.80;16.6;13;10;12.83;-3.72;-7.9;37.9;9;4;3;-2.4;1;184;15048_TrendBandEA_XAUUSD_M15_FlipFolge_BisH4_ADX_CRV1zu5.set
+15049;FLIP + Folgesignale;Chart bis H4;aus;an;1:6;168;7.0;0.32;32.7;1.58;266.3;5.56;17.7;13;10;15.15;-4.32;-7.9;51.0;10;3;3;-0.6;0;162;15049_TrendBandEA_XAUUSD_M15_FlipFolge_BisH4_ADX_CRV1zu6.set
+15050;FLIP + Folgesignale;Chart bis H4;aus;an;1:7;162;6.8;0.31;34.0;1.69;316.1;6.12;18.9;12;11;17.87;-4.07;-7.9;55.1;10;5;3;0.0;0;162;15050_TrendBandEA_XAUUSD_M15_FlipFolge_BisH4_ADX_CRV1zu7.set
+15051;FLIP + Folgesignale;Chart bis H4;an;aus;1:3;222;9.2;0.43;39.6;1.53;285.5;5.78;19.3;19;5;9.77;-6.82;-10.7;37.1;9;4;1;-0.6;0;82;15051_TrendBandEA_XAUUSD_M15_FlipFolge_BisH4_ATR_CRV1zu3.set
+15052;FLIP + Folgesignale;Chart bis H4;an;aus;1:4;199;8.3;0.38;37.7;1.49;271.9;5.63;21.0;15;9;13.14;-5.10;-10.7;43.4;9;5;4;0.0;0;221;15052_TrendBandEA_XAUUSD_M15_FlipFolge_BisH4_ATR_CRV1zu4.set
+15053;FLIP + Folgesignale;Chart bis H4;an;aus;1:5;195;8.1;0.37;37.4;1.59;424.9;7.15;21.7;15;9;15.77;-4.85;-10.8;48.5;9;5;4;0.0;0;221;15053_TrendBandEA_XAUUSD_M15_FlipFolge_BisH4_ATR_CRV1zu5.set
+15054;FLIP + Folgesignale;Chart bis H4;an;aus;1:6;189;7.9;0.36;36.0;1.70;581.8;8.33;18.1;16;8;16.99;-5.40;-10.8;62.5;9;5;2;0.0;0;154;15054_TrendBandEA_XAUUSD_M15_FlipFolge_BisH4_ATR_CRV1zu6.set
+15055;FLIP + Folgesignale;Chart bis H4;an;aus;1:7;183;7.6;0.35;36.6;1.75;657.3;8.80;17.7;16;8;17.90;-5.42;-10.8;67.3;9;5;2;0.0;0;140;15055_TrendBandEA_XAUUSD_M15_FlipFolge_BisH4_ATR_CRV1zu7.set
+15056;FLIP + Folgesignale;Chart bis H4;an;an;1:3;179;7.5;0.34;36.3;1.34;91.7;2.75;17.7;14;9;7.94;-4.35;-8.7;16.5;10;5;3;-10.1;2;167;15056_TrendBandEA_XAUUSD_M15_FlipFolge_BisH4_ATR_ADX_CRV1zu3.set
+15057;FLIP + Folgesignale;Chart bis H4;an;an;1:4;170;7.1;0.33;34.7;1.35;107.2;3.08;17.9;11;12;11.20;-3.40;-8.0;24.0;10;5;3;-8.0;2;156;15057_TrendBandEA_XAUUSD_M15_FlipFolge_BisH4_ATR_ADX_CRV1zu4.set
+15058;FLIP + Folgesignale;Chart bis H4;an;an;1:5;163;6.8;0.31;34.4;1.47;169.1;4.21;16.6;10;13;15.00;-2.81;-8.0;33.1;9;7;3;-6.3;2;162;15058_TrendBandEA_XAUUSD_M15_FlipFolge_BisH4_ATR_ADX_CRV1zu5.set
+15059;FLIP + Folgesignale;Chart bis H4;an;an;1:6;161;6.7;0.31;32.9;1.60;248.1;5.34;17.7;12;11;15.44;-3.57;-7.9;37.5;10;6;3;-4.6;1;162;15059_TrendBandEA_XAUUSD_M15_FlipFolge_BisH4_ATR_ADX_CRV1zu6.set
+15060;FLIP + Folgesignale;Chart bis H4;an;an;1:7;155;6.5;0.30;34.2;1.69;287.4;5.81;18.9;11;12;18.14;-3.43;-7.9;42.1;10;6;3;-3.0;1;162;15060_TrendBandEA_XAUUSD_M15_FlipFolge_BisH4_ATR_ADX_CRV1zu7.set
+15061;Nur Folgesignale;Chart + M15 + H1;aus;aus;1:3;422;17.6;0.81;32.0;1.10;89.2;2.69;27.0;13;11;11.63;-6.41;-15.7;32.8;15;5;3;-5.8;0;117;15061_TrendBandEA_XAUUSD_M15_NurFolge_M15H1_CRV1zu3.set
+15062;Nur Folgesignale;Chart + M15 + H1;aus;aus;1:4;393;16.4;0.75;31.3;1.20;249.9;5.36;27.8;13;11;17.52;-6.52;-20.1;47.3;15;4;3;-5.8;0;91;15062_TrendBandEA_XAUUSD_M15_NurFolge_M15H1_CRV1zu4.set
+15063;Nur Folgesignale;Chart + M15 + H1;aus;aus;1:5;374;15.6;0.72;29.7;1.22;299.4;5.94;30.4;15;9;15.94;-7.58;-17.3;54.9;17;4;3;-5.8;0;211;15063_TrendBandEA_XAUUSD_M15_NurFolge_M15H1_CRV1zu5.set
+15064;Nur Folgesignale;Chart + M15 + H1;aus;aus;1:6;361;15.0;0.69;28.5;1.23;338.7;6.36;30.6;14;10;18.74;-7.15;-19.2;72.5;17;4;3;-5.8;0;212;15064_TrendBandEA_XAUUSD_M15_NurFolge_M15H1_CRV1zu6.set
+15065;Nur Folgesignale;Chart + M15 + H1;aus;aus;1:7;349;14.5;0.67;29.2;1.23;321.1;6.17;30.7;15;9;16.96;-7.98;-24.0;67.5;17;4;3;-5.8;0;141;15065_TrendBandEA_XAUUSD_M15_NurFolge_M15H1_CRV1zu7.set
+15066;Nur Folgesignale;Chart + M15 + H1;aus;an;1:3;311;13.0;0.60;32.8;1.11;51.5;1.75;39.7;14;10;8.13;-6.32;-15.2;20.0;10;4;5;-5.8;2;471;15066_TrendBandEA_XAUUSD_M15_NurFolge_M15H1_ADX_CRV1zu3.set
+15067;Nur Folgesignale;Chart + M15 + H1;aus;an;1:4;295;12.3;0.57;32.5;1.27;165.4;4.15;34.7;14;10;12.30;-5.80;-15.1;31.6;10;4;5;-5.8;0;281;15067_TrendBandEA_XAUUSD_M15_NurFolge_M15H1_ADX_CRV1zu4.set
+15068;Nur Folgesignale;Chart + M15 + H1;aus;an;1:5;281;11.7;0.54;32.0;1.31;204.9;4.76;37.0;14;10;13.80;-5.91;-15.1;41.9;10;4;3;-5.8;0;278;15068_TrendBandEA_XAUUSD_M15_NurFolge_M15H1_ADX_CRV1zu5.set
+15069;Nur Folgesignale;Chart + M15 + H1;aus;an;1:6;272;11.3;0.52;31.6;1.38;268.9;5.59;35.9;14;10;15.27;-5.38;-15.1;54.1;10;4;3;-5.8;0;188;15069_TrendBandEA_XAUUSD_M15_NurFolge_M15H1_ADX_CRV1zu6.set
+15070;Nur Folgesignale;Chart + M15 + H1;aus;an;1:7;265;11.0;0.51;32.5;1.39;273.1;5.64;34.0;15;9;13.86;-5.66;-15.1;44.9;10;4;3;-5.8;0;188;15070_TrendBandEA_XAUUSD_M15_NurFolge_M15H1_ADX_CRV1zu7.set
+15071;Nur Folgesignale;Chart + M15 + H1;an;aus;1:3;386;16.1;0.74;33.2;1.14;133.6;3.60;28.4;12;12;13.16;-4.69;-14.8;35.8;14;6;5;-1.9;0;211;15071_TrendBandEA_XAUUSD_M15_NurFolge_M15H1_ATR_CRV1zu3.set
+15072;Nur Folgesignale;Chart + M15 + H1;an;aus;1:4;362;15.1;0.69;31.5;1.20;212.1;4.86;30.6;14;10;14.33;-6.00;-13.4;47.8;14;4;3;-2.0;0;211;15072_TrendBandEA_XAUUSD_M15_NurFolge_M15H1_ATR_CRV1zu4.set
+15073;Nur Folgesignale;Chart + M15 + H1;an;aus;1:5;344;14.3;0.66;30.5;1.23;295.6;5.90;33.2;14;10;15.50;-5.05;-14.5;55.1;16;4;4;-1.9;0;211;15073_TrendBandEA_XAUUSD_M15_NurFolge_M15H1_ATR_CRV1zu5.set
+15074;Nur Folgesignale;Chart + M15 + H1;an;aus;1:6;334;13.9;0.64;29.9;1.28;384.0;6.79;33.6;15;9;16.73;-5.94;-14.9;71.8;16;4;3;-2.0;0;212;15074_TrendBandEA_XAUUSD_M15_NurFolge_M15H1_ATR_CRV1zu6.set
+15075;Nur Folgesignale;Chart + M15 + H1;an;aus;1:7;321;13.4;0.62;30.8;1.25;313.0;6.09;33.6;15;9;15.37;-6.37;-14.9;51.9;16;5;2;-1.9;0;212;15075_TrendBandEA_XAUUSD_M15_NurFolge_M15H1_ATR_CRV1zu7.set
+15076;Nur Folgesignale;Chart + M15 + H1;an;an;1:3;281;11.7;0.54;32.7;1.08;32.5;1.18;35.8;12;12;8.40;-5.33;-12.0;21.3;9;4;5;-11.6;3;556;15076_TrendBandEA_XAUUSD_M15_NurFolge_M15H1_ATR_ADX_CRV1zu3.set
+15077;Nur Folgesignale;Chart + M15 + H1;an;an;1:4;269;11.2;0.52;31.6;1.15;67.9;2.18;30.9;12;11;10.43;-5.50;-12.1;31.7;9;4;5;-6.5;1;313;15077_TrendBandEA_XAUUSD_M15_NurFolge_M15H1_ATR_ADX_CRV1zu4.set
+15078;Nur Folgesignale;Chart + M15 + H1;an;an;1:5;257;10.7;0.49;32.3;1.25;131.4;3.56;33.7;13;11;12.68;-5.59;-12.1;42.1;9;4;4;-3.5;0;211;15078_TrendBandEA_XAUUSD_M15_NurFolge_M15H1_ATR_ADX_CRV1zu5.set
+15079;Nur Folgesignale;Chart + M15 + H1;an;an;1:6;251;10.5;0.48;31.9;1.31;187.3;4.50;32.5;13;11;14.51;-5.26;-12.2;52.8;9;4;4;-1.9;0;184;15079_TrendBandEA_XAUUSD_M15_NurFolge_M15H1_ATR_ADX_CRV1zu6.set
+15080;Nur Folgesignale;Chart + M15 + H1;an;an;1:7;242;10.1;0.46;33.1;1.30;177.0;4.34;30.4;14;10;12.80;-5.64;-12.1;45.2;9;4;3;-1.9;0;177;15080_TrendBandEA_XAUUSD_M15_NurFolge_M15H1_ATR_ADX_CRV1zu7.set
+15081;Nur Folgesignale;Nur Chart;aus;aus;1:3;738;30.8;1.42;30.6;1.04;61.9;2.03;52.2;13;11;16.41;-12.01;-20.9;38.4;15;5;3;-26.9;3;345;15081_TrendBandEA_XAUUSD_M15_NurFolge_NurChart_CRV1zu3.set
+15082;Nur Folgesignale;Nur Chart;aus;aus;1:4;684;28.5;1.31;28.2;1.05;74.9;2.36;58.5;12;12;19.11;-10.77;-22.9;53.2;15;4;5;-19.7;2;349;15082_TrendBandEA_XAUUSD_M15_NurFolge_NurChart_CRV1zu4.set
+15083;Nur Folgesignale;Nur Chart;aus;aus;1:5;649;27.0;1.25;26.8;1.06;135.0;3.62;56.4;14;10;18.47;-13.12;-26.0;41.6;15;4;3;-11.6;0;301;15083_TrendBandEA_XAUUSD_M15_NurFolge_NurChart_CRV1zu5.set
+15084;Nur Folgesignale;Nur Chart;aus;aus;1:6;630;26.2;1.21;26.0;1.09;218.2;4.94;54.6;15;9;20.49;-14.95;-24.1;52.3;14;4;3;-11.6;0;343;15084_TrendBandEA_XAUUSD_M15_NurFolge_NurChart_CRV1zu6.set
+15085;Nur Folgesignale;Nur Chart;aus;aus;1:7;613;25.5;1.18;26.3;1.07;154.0;3.96;53.9;12;12;24.75;-12.37;-28.3;49.4;14;4;3;-11.6;0;306;15085_TrendBandEA_XAUUSD_M15_NurFolge_NurChart_CRV1zu7.set
+15086;Nur Folgesignale;Nur Chart;aus;an;1:3;523;21.8;1.00;31.7;1.09;79.5;2.47;50.5;14;10;11.95;-8.84;-19.1;35.6;13;6;5;-15.8;1;388;15086_TrendBandEA_XAUUSD_M15_NurFolge_NurChart_ADX_CRV1zu3.set
+15087;Nur Folgesignale;Nur Chart;aus;an;1:4;490;20.4;0.94;30.6;1.16;189.9;4.53;51.7;13;11;16.32;-7.28;-19.1;34.0;13;6;5;-5.8;0;352;15087_TrendBandEA_XAUUSD_M15_NurFolge_NurChart_ADX_CRV1zu4.set
+15088;Nur Folgesignale;Nur Chart;aus;an;1:5;462;19.2;0.89;29.4;1.14;190.9;4.55;48.5;14;10;14.35;-7.04;-19.0;33.1;13;5;5;-5.8;0;279;15088_TrendBandEA_XAUUSD_M15_NurFolge_NurChart_ADX_CRV1zu5.set
+15089;Nur Folgesignale;Nur Chart;aus;an;1:6;448;18.7;0.86;29.5;1.19;258.1;5.46;49.1;13;11;17.29;-6.11;-19.1;45.7;13;5;6;-5.8;0;277;15089_TrendBandEA_XAUUSD_M15_NurFolge_NurChart_ADX_CRV1zu6.set
+15090;Nur Folgesignale;Nur Chart;aus;an;1:7;437;18.2;0.84;30.2;1.21;286.8;5.80;49.9;17;7;13.44;-9.04;-19.2;39.8;13;5;2;-5.8;0;302;15090_TrendBandEA_XAUUSD_M15_NurFolge_NurChart_ADX_CRV1zu7.set
+15091;Nur Folgesignale;Nur Chart;an;aus;1:3;677;28.2;1.30;31.5;1.06;106.9;3.08;47.7;13;11;15.24;-8.96;-16.5;41.3;12;5;4;-6.1;0;250;15091_TrendBandEA_XAUUSD_M15_NurFolge_NurChart_ATR_CRV1zu3.set
+15092;Nur Folgesignale;Nur Chart;an;aus;1:4;634;26.4;1.22;28.7;1.06;98.6;2.90;53.0;13;11;16.44;-9.85;-19.3;60.7;13;4;4;-6.1;0;349;15092_TrendBandEA_XAUUSD_M15_NurFolge_NurChart_ATR_CRV1zu4.set
+15093;Nur Folgesignale;Nur Chart;an;aus;1:5;600;25.0;1.15;27.8;1.09;221.2;4.98;54.1;14;10;18.39;-10.33;-16.6;44.9;12;4;5;-6.1;0;195;15093_TrendBandEA_XAUUSD_M15_NurFolge_NurChart_ATR_CRV1zu5.set
+15094;Nur Folgesignale;Nur Chart;an;aus;1:6;584;24.3;1.12;27.2;1.11;315.7;6.12;51.1;13;11;24.97;-11.24;-20.4;60.0;15;4;5;-6.1;0;238;15094_TrendBandEA_XAUUSD_M15_NurFolge_NurChart_ATR_CRV1zu6.set
+15095;Nur Folgesignale;Nur Chart;an;aus;1:7;569;23.7;1.09;27.2;1.08;144.7;3.80;51.2;10;14;26.86;-9.24;-20.8;58.2;15;4;5;-6.1;0;309;15095_TrendBandEA_XAUUSD_M15_NurFolge_NurChart_ATR_CRV1zu7.set
+15096;Nur Folgesignale;Nur Chart;an;an;1:3;476;19.8;0.91;32.1;1.09;67.5;2.17;41.9;12;12;13.06;-7.33;-15.7;26.6;11;4;5;-13.6;3;338;15096_TrendBandEA_XAUUSD_M15_NurFolge_NurChart_ATR_ADX_CRV1zu3.set
+15097;Nur Folgesignale;Nur Chart;an;an;1:4;449;18.7;0.86;30.5;1.12;105.3;3.04;43.8;12;12;15.79;-7.85;-15.8;35.7;11;5;5;-2.3;0;336;15097_TrendBandEA_XAUUSD_M15_NurFolge_NurChart_ATR_ADX_CRV1zu4.set
+15098;Nur Folgesignale;Nur Chart;an;an;1:5;423;17.6;0.81;30.0;1.14;143.1;3.77;40.8;13;11;14.02;-6.63;-15.8;28.3;11;4;5;-2.3;0;186;15098_TrendBandEA_XAUUSD_M15_NurFolge_NurChart_ATR_ADX_CRV1zu5.set
+15099;Nur Folgesignale;Nur Chart;an;an;1:6;412;17.2;0.79;29.9;1.18;194.6;4.60;41.4;13;11;15.90;-6.58;-15.9;38.2;11;4;4;-2.3;0;208;15099_TrendBandEA_XAUUSD_M15_NurFolge_NurChart_ATR_ADX_CRV1zu6.set
+15100;Nur Folgesignale;Nur Chart;an;an;1:7;400;16.7;0.77;30.5;1.18;169.6;4.22;41.0;14;10;13.39;-6.64;-15.9;39.4;11;4;3;-2.3;0;277;15100_TrendBandEA_XAUUSD_M15_NurFolge_NurChart_ATR_ADX_CRV1zu7.set
+15101;Nur Folgesignale;Chart bis H4;aus;aus;1:3;204;8.5;0.39;37.7;1.38;164.7;4.14;20.4;20;4;6.28;-5.26;-11.3;21.1;9;5;2;0.0;0;103;15101_TrendBandEA_XAUUSD_M15_NurFolge_BisH4_CRV1zu3.set
+15102;Nur Folgesignale;Chart bis H4;aus;aus;1:4;185;7.7;0.36;37.3;1.42;216.2;4.91;24.0;16;8;10.61;-4.97;-11.3;31.9;9;5;4;0.0;0;184;15102_TrendBandEA_XAUUSD_M15_NurFolge_BisH4_CRV1zu4.set
+15103;Nur Folgesignale;Chart bis H4;aus;aus;1:5;177;7.4;0.34;36.7;1.55;357.9;6.54;22.9;17;7;12.33;-5.06;-11.3;43.0;9;6;3;0.0;0;184;15103_TrendBandEA_XAUUSD_M15_NurFolge_BisH4_CRV1zu5.set
+15104;Nur Folgesignale;Chart bis H4;aus;aus;1:6;168;7.0;0.32;36.3;1.66;435.1;7.24;22.8;17;7;13.65;-4.86;-11.3;58.0;9;5;2;0.0;0;221;15104_TrendBandEA_XAUUSD_M15_NurFolge_BisH4_CRV1zu6.set
+15105;Nur Folgesignale;Chart bis H4;aus;aus;1:7;161;6.7;0.31;37.3;1.64;376.7;6.72;23.0;17;7;12.64;-5.15;-11.2;42.8;9;5;2;0.0;0;141;15105_TrendBandEA_XAUUSD_M15_NurFolge_BisH4_CRV1zu7.set
+15106;Nur Folgesignale;Chart bis H4;aus;an;1:3;158;6.6;0.30;37.3;1.32;79.8;2.47;17.8;14;9;6.23;-2.77;-6.0;11.1;8;4;2;-2.5;1;136;15106_TrendBandEA_XAUUSD_M15_NurFolge_BisH4_ADX_CRV1zu3.set
+15107;Nur Folgesignale;Chart bis H4;aus;an;1:4;151;6.3;0.29;37.1;1.46;143.7;3.78;20.2;15;8;8.57;-3.93;-5.9;16.9;9;4;2;-0.2;0;184;15107_TrendBandEA_XAUUSD_M15_NurFolge_BisH4_ADX_CRV1zu4.set
+15108;Nur Folgesignale;Chart bis H4;aus;an;1:5;145;6.0;0.28;36.6;1.59;208.6;4.81;18.7;15;8;10.30;-3.76;-6.1;26.2;9;4;2;0.0;0;141;15108_TrendBandEA_XAUUSD_M15_NurFolge_BisH4_ADX_CRV1zu5.set
+15109;Nur Folgesignale;Chart bis H4;aus;an;1:6;140;5.8;0.27;35.0;1.66;247.5;5.33;19.1;13;10;13.11;-3.04;-6.1;34.3;9;4;2;0.0;0;141;15109_TrendBandEA_XAUUSD_M15_NurFolge_BisH4_ADX_CRV1zu6.set
+15110;Nur Folgesignale;Chart bis H4;aus;an;1:7;136;5.7;0.26;36.0;1.70;247.3;5.32;20.6;13;10;13.22;-3.23;-6.0;35.6;8;4;2;0.0;0;128;15110_TrendBandEA_XAUUSD_M15_NurFolge_BisH4_ADX_CRV1zu7.set
+15111;Nur Folgesignale;Chart bis H4;an;aus;1:3;190;7.9;0.36;39.5;1.44;174.7;4.30;18.7;20;4;6.44;-5.23;-11.2;17.7;9;6;2;0.0;0;129;15111_TrendBandEA_XAUUSD_M15_NurFolge_BisH4_ATR_CRV1zu3.set
+15112;Nur Folgesignale;Chart bis H4;an;aus;1:4;172;7.2;0.33;38.4;1.43;179.4;4.37;22.4;16;8;9.60;-4.96;-11.2;26.0;9;5;4;0.0;0;221;15112_TrendBandEA_XAUUSD_M15_NurFolge_BisH4_ATR_CRV1zu4.set
+15113;Nur Folgesignale;Chart bis H4;an;aus;1:5;165;6.9;0.32;38.2;1.60;312.2;6.08;21.2;16;8;12.24;-4.53;-11.2;34.7;9;5;4;0.0;0;221;15113_TrendBandEA_XAUUSD_M15_NurFolge_BisH4_ATR_CRV1zu5.set
+15114;Nur Folgesignale;Chart bis H4;an;aus;1:6;160;6.7;0.31;37.5;1.69;392.6;6.87;21.2;17;7;12.68;-4.64;-11.3;45.5;9;5;2;0.0;0;141;15114_TrendBandEA_XAUUSD_M15_NurFolge_BisH4_ATR_CRV1zu6.set
+15115;Nur Folgesignale;Chart bis H4;an;aus;1:7;153;6.4;0.29;38.6;1.67;334.4;6.31;21.4;17;7;11.79;-4.97;-11.2;39.6;9;5;2;0.0;0;152;15115_TrendBandEA_XAUUSD_M15_NurFolge_BisH4_ATR_CRV1zu7.set
+15116;Nur Folgesignale;Chart bis H4;an;an;1:3;149;6.2;0.29;37.6;1.33;76.9;2.40;16.3;14;9;6.10;-2.73;-5.8;14.4;8;5;2;-6.3;2;169;15116_TrendBandEA_XAUUSD_M15_NurFolge_BisH4_ATR_ADX_CRV1zu3.set
+15117;Nur Folgesignale;Chart bis H4;an;an;1:4;142;5.9;0.27;36.6;1.41;108.2;3.10;18.5;13;10;8.14;-2.63;-5.8;19.6;9;5;2;-4.4;2;142;15117_TrendBandEA_XAUUSD_M15_NurFolge_BisH4_ATR_ADX_CRV1zu4.set
+15118;Nur Folgesignale;Chart bis H4;an;an;1:5;137;5.7;0.26;36.5;1.56;166.7;4.17;16.7;14;9;9.41;-2.68;-5.7;23.5;9;7;2;-2.7;1;141;15118_TrendBandEA_XAUUSD_M15_NurFolge_BisH4_ATR_ADX_CRV1zu5.set
+15119;Nur Folgesignale;Chart bis H4;an;an;1:6;134;5.6;0.26;35.1;1.66;225.3;5.04;17.0;14;9;11.06;-2.60;-5.8;32.0;9;6;2;-0.8;0;141;15119_TrendBandEA_XAUUSD_M15_NurFolge_BisH4_ATR_ADX_CRV1zu6.set
+15120;Nur Folgesignale;Chart bis H4;an;an;1:7;130;5.4;0.25;36.2;1.70;223.1;5.01;19.2;13;10;11.94;-2.54;-5.7;27.8;8;6;2;0.0;0;128;15120_TrendBandEA_XAUUSD_M15_NurFolge_BisH4_ATR_ADX_CRV1zu7.set
