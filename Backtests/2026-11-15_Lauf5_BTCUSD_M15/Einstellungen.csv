@@ -1,0 +1,121 @@
+Nr;Signale;Statusfilter;ATR-Filter;ADX-Filter;Chance-Risiko;Trades;Trades pro Monat;Trades pro Tag;Trefferquote %;Profit-Faktor;Netto %;Ø Monat %;Max. Drawdown %;Plusmonate;Minusmonate;Ø Plusmonat %;Ø Minusmonat %;Schlechtester Monat %;Bester Monat %;Verluste in Folge (max);Gewinne in Folge (max);Minusmonate in Folge (max);Tiefster Kontostand vs. Start %;Monate unter Startkapital;Längste Erholungszeit (Tage);Set-Datei
+5001;FLIP + Folgesignale;Chart + M15 + H1;aus;aus;1:3;477;19.9;0.92;26.0;0.83;-65.4;-4.33;71.8;9;15;6.60;-10.13;-22.1;14.7;13;5;5;-70.4;24;719;5001_TrendBandEA_BTCUSD_M15_FlipFolge_M15H1_CRV1zu3.set
+5002;FLIP + Folgesignale;Chart + M15 + H1;aus;aus;1:4;452;18.8;0.87;24.3;0.85;-61.1;-3.86;68.7;10;14;3.58;-8.57;-22.6;13.6;12;5;5;-65.3;24;719;5002_TrendBandEA_BTCUSD_M15_FlipFolge_M15H1_CRV1zu4.set
+5003;FLIP + Folgesignale;Chart + M15 + H1;aus;aus;1:5;446;18.6;0.86;23.5;0.88;-53.6;-3.15;68.8;12;12;4.83;-10.25;-22.6;20.1;12;4;5;-64.1;22;719;5003_TrendBandEA_BTCUSD_M15_FlipFolge_M15H1_CRV1zu5.set
+5004;FLIP + Folgesignale;Chart + M15 + H1;aus;aus;1:6;437;18.2;0.84;22.7;0.84;-60.8;-3.82;73.2;11;13;5.71;-10.79;-24.9;18.3;12;4;5;-68.0;23;718;5004_TrendBandEA_BTCUSD_M15_FlipFolge_M15H1_CRV1zu6.set
+5005;FLIP + Folgesignale;Chart + M15 + H1;aus;aus;1:7;426;17.8;0.82;22.3;0.82;-66.8;-4.49;77.1;12;12;6.06;-13.24;-31.8;26.2;14;4;3;-74.2;23;718;5005_TrendBandEA_BTCUSD_M15_FlipFolge_M15H1_CRV1zu7.set
+5006;FLIP + Folgesignale;Chart + M15 + H1;aus;an;1:3;387;16.1;0.74;26.4;0.81;-60.2;-3.76;67.7;6;18;4.04;-6.04;-16.6;12.7;13;3;9;-66.1;24;719;5006_TrendBandEA_BTCUSD_M15_FlipFolge_M15H1_ADX_CRV1zu3.set
+5007;FLIP + Folgesignale;Chart + M15 + H1;aus;an;1:4;367;15.3;0.70;24.5;0.84;-58.3;-3.58;63.6;10;14;3.96;-8.47;-16.8;12.5;13;4;5;-59.5;22;719;5007_TrendBandEA_BTCUSD_M15_FlipFolge_M15H1_ADX_CRV1zu4.set
+5008;FLIP + Folgesignale;Chart + M15 + H1;aus;an;1:5;365;15.2;0.70;24.1;0.87;-52.6;-3.07;60.6;7;17;5.30;-6.11;-18.2;15.9;14;4;8;-54.0;22;680;5008_TrendBandEA_BTCUSD_M15_FlipFolge_M15H1_ADX_CRV1zu5.set
+5009;FLIP + Folgesignale;Chart + M15 + H1;aus;an;1:6;362;15.1;0.69;23.2;0.83;-62.5;-4.00;69.5;9;15;4.54;-8.24;-33.6;24.3;16;4;4;-63.6;23;718;5009_TrendBandEA_BTCUSD_M15_FlipFolge_M15H1_ADX_CRV1zu6.set
+5010;FLIP + Folgesignale;Chart + M15 + H1;aus;an;1:7;355;14.8;0.68;22.8;0.79;-69.2;-4.78;74.3;9;15;5.65;-9.86;-33.6;32.7;16;4;4;-71.0;23;718;5010_TrendBandEA_BTCUSD_M15_FlipFolge_M15H1_ADX_CRV1zu7.set
+5011;FLIP + Folgesignale;Chart + M15 + H1;an;aus;1:3;421;17.5;0.81;27.3;0.84;-53.9;-3.18;65.3;7;17;8.83;-7.53;-21.4;15.9;11;5;6;-63.7;24;719;5011_TrendBandEA_BTCUSD_M15_FlipFolge_M15H1_ATR_CRV1zu3.set
+5012;FLIP + Folgesignale;Chart + M15 + H1;an;aus;1:4;401;16.7;0.77;25.7;0.86;-50.6;-2.90;62.4;8;16;5.13;-6.49;-21.4;13.7;11;5;6;-58.2;22;719;5012_TrendBandEA_BTCUSD_M15_FlipFolge_M15H1_ATR_CRV1zu4.set
+5013;FLIP + Folgesignale;Chart + M15 + H1;an;aus;1:5;393;16.4;0.75;24.4;0.88;-45.2;-2.48;66.2;10;14;7.66;-8.85;-21.3;20.1;12;3;4;-60.8;22;680;5013_TrendBandEA_BTCUSD_M15_FlipFolge_M15H1_ATR_CRV1zu5.set
+5014;FLIP + Folgesignale;Chart + M15 + H1;an;aus;1:6;384;16.0;0.74;23.4;0.83;-55.3;-3.30;70.3;10;14;7.74;-10.08;-22.8;16.4;12;3;3;-64.5;23;718;5014_TrendBandEA_BTCUSD_M15_FlipFolge_M15H1_ATR_CRV1zu6.set
+5015;FLIP + Folgesignale;Chart + M15 + H1;an;aus;1:7;377;15.7;0.72;23.3;0.80;-61.5;-3.90;71.2;10;14;7.82;-10.96;-29.6;25.2;12;3;3;-67.5;23;718;5015_TrendBandEA_BTCUSD_M15_FlipFolge_M15H1_ATR_CRV1zu7.set
+5016;FLIP + Folgesignale;Chart + M15 + H1;an;an;1:3;330;13.8;0.63;27.3;0.79;-56.1;-3.37;63.5;7;17;4.71;-6.39;-15.8;12.3;9;3;5;-61.7;24;719;5016_TrendBandEA_BTCUSD_M15_FlipFolge_M15H1_ATR_ADX_CRV1zu3.set
+5017;FLIP + Folgesignale;Chart + M15 + H1;an;an;1:4;315;13.1;0.60;25.4;0.81;-57.0;-3.46;62.4;9;15;4.06;-7.57;-16.0;7.9;10;3;4;-58.3;22;719;5017_TrendBandEA_BTCUSD_M15_FlipFolge_M15H1_ATR_ADX_CRV1zu4.set
+5018;FLIP + Folgesignale;Chart + M15 + H1;an;an;1:5;312;13.0;0.60;24.4;0.81;-60.1;-3.76;67.0;6;18;8.68;-7.42;-18.3;16.1;11;3;5;-61.4;20;680;5018_TrendBandEA_BTCUSD_M15_FlipFolge_M15H1_ATR_ADX_CRV1zu5.set
+5019;FLIP + Folgesignale;Chart + M15 + H1;an;an;1:6;310;12.9;0.60;23.2;0.74;-71.0;-5.03;76.5;6;18;7.94;-8.57;-33.9;20.5;15;3;5;-71.9;22;718;5019_TrendBandEA_BTCUSD_M15_FlipFolge_M15H1_ATR_ADX_CRV1zu6.set
+5020;FLIP + Folgesignale;Chart + M15 + H1;an;an;1:7;305;12.7;0.59;23.3;0.73;-73.1;-5.33;76.9;6;18;10.55;-9.64;-33.7;29.5;15;3;5;-73.9;23;718;5020_TrendBandEA_BTCUSD_M15_FlipFolge_M15H1_ATR_ADX_CRV1zu7.set
+5021;FLIP + Folgesignale;Nur Chart;aus;aus;1:3;837;34.9;1.61;27.7;0.91;-52.6;-3.06;64.9;8;16;9.55;-8.48;-20.4;22.8;15;5;7;-64.6;24;719;5021_TrendBandEA_BTCUSD_M15_FlipFolge_NurChart_CRV1zu3.set
+5022;FLIP + Folgesignale;Nur Chart;aus;aus;1:4;781;32.5;1.50;26.1;0.96;-25.3;-1.21;64.4;10;14;12.12;-9.29;-21.9;29.2;18;4;4;-62.0;24;719;5022_TrendBandEA_BTCUSD_M15_FlipFolge_NurChart_CRV1zu4.set
+5023;FLIP + Folgesignale;Nur Chart;aus;aus;1:5;752;31.3;1.44;25.1;0.97;-22.8;-1.07;61.6;9;15;17.35;-10.02;-22.5;50.4;21;4;5;-57.5;24;695;5023_TrendBandEA_BTCUSD_M15_FlipFolge_NurChart_CRV1zu5.set
+5024;FLIP + Folgesignale;Nur Chart;aus;aus;1:6;739;30.8;1.42;24.4;0.95;-26.7;-1.29;69.6;8;16;19.66;-9.77;-20.8;41.8;21;4;5;-65.2;24;718;5024_TrendBandEA_BTCUSD_M15_FlipFolge_NurChart_CRV1zu6.set
+5025;FLIP + Folgesignale;Nur Chart;aus;aus;1:7;716;29.8;1.37;24.4;0.92;-45.3;-2.48;69.5;9;15;20.03;-13.02;-32.0;48.0;21;4;4;-66.8;24;718;5025_TrendBandEA_BTCUSD_M15_FlipFolge_NurChart_CRV1zu7.set
+5026;FLIP + Folgesignale;Nur Chart;aus;an;1:3;660;27.5;1.27;28.0;0.92;-40.6;-2.15;57.8;8;16;10.77;-7.62;-18.5;39.2;12;4;7;-57.4;24;719;5026_TrendBandEA_BTCUSD_M15_FlipFolge_NurChart_ADX_CRV1zu3.set
+5027;FLIP + Folgesignale;Nur Chart;aus;an;1:4;617;25.7;1.18;26.3;0.96;-28.1;-1.37;51.9;11;13;10.33;-9.31;-19.5;64.8;16;5;2;-43.0;24;651;5027_TrendBandEA_BTCUSD_M15_FlipFolge_NurChart_ADX_CRV1zu4.set
+5028;FLIP + Folgesignale;Nur Chart;aus;an;1:5;605;25.2;1.16;25.6;0.97;-21.1;-0.98;56.5;10;14;15.06;-9.87;-19.4;80.6;18;3;4;-41.8;15;549;5028_TrendBandEA_BTCUSD_M15_FlipFolge_NurChart_ADX_CRV1zu5.set
+5029;FLIP + Folgesignale;Nur Chart;aus;an;1:6;596;24.8;1.14;24.8;0.93;-40.8;-2.16;56.0;7;17;18.57;-8.94;-18.9;62.7;18;4;4;-49.5;24;718;5029_TrendBandEA_BTCUSD_M15_FlipFolge_NurChart_ADX_CRV1zu6.set
+5030;FLIP + Folgesignale;Nur Chart;aus;an;1:7;583;24.3;1.12;24.9;0.91;-51.6;-2.98;60.5;7;17;23.05;-10.81;-28.8;79.7;18;5;4;-54.2;23;616;5030_TrendBandEA_BTCUSD_M15_FlipFolge_NurChart_ADX_CRV1zu7.set
+5031;FLIP + Folgesignale;Nur Chart;an;aus;1:3;725;30.2;1.39;28.0;0.91;-42.7;-2.29;67.4;9;15;13.32;-10.29;-20.2;32.6;15;6;7;-67.1;24;719;5031_TrendBandEA_BTCUSD_M15_FlipFolge_NurChart_ATR_CRV1zu3.set
+5032;FLIP + Folgesignale;Nur Chart;an;aus;1:4;683;28.5;1.31;26.1;0.93;-36.4;-1.87;65.5;11;13;12.72;-12.01;-32.4;33.9;16;4;7;-63.2;24;719;5032_TrendBandEA_BTCUSD_M15_FlipFolge_NurChart_ATR_CRV1zu4.set
+5033;FLIP + Folgesignale;Nur Chart;an;aus;1:5;662;27.6;1.27;24.6;0.94;-36.5;-1.87;65.4;9;15;19.63;-11.69;-40.0;51.7;20;6;7;-61.7;24;719;5033_TrendBandEA_BTCUSD_M15_FlipFolge_NurChart_ATR_CRV1zu5.set
+5034;FLIP + Folgesignale;Nur Chart;an;aus;1:6;645;26.9;1.24;24.0;0.90;-44.6;-2.43;76.0;8;16;22.75;-12.10;-38.7;53.4;20;5;7;-72.4;24;718;5034_TrendBandEA_BTCUSD_M15_FlipFolge_NurChart_ATR_CRV1zu6.set
+5035;FLIP + Folgesignale;Nur Chart;an;aus;1:7;630;26.2;1.21;24.1;0.89;-50.4;-2.88;72.8;8;16;23.59;-12.92;-38.3;48.0;20;4;7;-70.4;24;718;5035_TrendBandEA_BTCUSD_M15_FlipFolge_NurChart_ATR_CRV1zu7.set
+5036;FLIP + Folgesignale;Nur Chart;an;an;1:3;560;23.3;1.07;28.0;0.91;-41.1;-2.18;54.3;11;13;7.79;-9.38;-17.3;45.5;13;6;3;-53.9;24;719;5036_TrendBandEA_BTCUSD_M15_FlipFolge_NurChart_ATR_ADX_CRV1zu3.set
+5037;FLIP + Folgesignale;Nur Chart;an;an;1:4;530;22.1;1.02;26.2;0.91;-45.2;-2.47;56.1;9;15;10.98;-8.86;-28.5;64.4;13;6;4;-51.1;24;654;5037_TrendBandEA_BTCUSD_M15_FlipFolge_NurChart_ATR_ADX_CRV1zu4.set
+5038;FLIP + Folgesignale;Nur Chart;an;an;1:5;518;21.6;0.99;25.3;0.92;-43.1;-2.32;55.1;8;16;17.40;-9.81;-29.9;76.4;16;6;4;-44.0;20;651;5038_TrendBandEA_BTCUSD_M15_FlipFolge_NurChart_ATR_ADX_CRV1zu5.set
+5039;FLIP + Folgesignale;Nur Chart;an;an;1:6;509;21.2;0.98;24.6;0.87;-59.2;-3.66;65.0;9;15;13.48;-11.79;-28.6;53.3;16;5;4;-59.8;23;718;5039_TrendBandEA_BTCUSD_M15_FlipFolge_NurChart_ATR_ADX_CRV1zu6.set
+5040;FLIP + Folgesignale;Nur Chart;an;an;1:7;500;20.8;0.96;24.8;0.86;-60.4;-3.78;64.2;7;17;19.79;-11.00;-29.4;66.1;16;4;4;-61.0;24;718;5040_TrendBandEA_BTCUSD_M15_FlipFolge_NurChart_ATR_ADX_CRV1zu7.set
+5041;FLIP + Folgesignale;Chart bis H4;aus;aus;1:3;231;9.6;0.44;29.9;1.10;27.7;1.02;25.8;13;11;6.50;-4.86;-10.2;18.3;11;4;4;-20.7;17;521;5041_TrendBandEA_BTCUSD_M15_FlipFolge_BisH4_CRV1zu3.set
+5042;FLIP + Folgesignale;Chart bis H4;aus;aus;1:4;219;9.1;0.42;27.4;1.12;39.4;1.39;23.6;13;11;6.35;-4.02;-10.1;14.6;11;3;4;-13.6;11;456;5042_TrendBandEA_BTCUSD_M15_FlipFolge_BisH4_CRV1zu4.set
+5043;FLIP + Folgesignale;Chart bis H4;aus;aus;1:5;218;9.1;0.42;26.6;1.24;91.6;2.75;22.1;14;10;8.79;-4.96;-10.2;20.3;11;3;4;-7.0;2;178;5043_TrendBandEA_BTCUSD_M15_FlipFolge_BisH4_CRV1zu5.set
+5044;FLIP + Folgesignale;Chart bis H4;aus;aus;1:6;215;9.0;0.41;24.2;1.20;76.3;2.39;28.5;13;11;10.95;-6.58;-12.8;24.2;11;3;4;-13.1;6;456;5044_TrendBandEA_BTCUSD_M15_FlipFolge_BisH4_CRV1zu6.set
+5045;FLIP + Folgesignale;Chart bis H4;aus;aus;1:7;206;8.6;0.40;23.3;1.07;23.7;0.89;31.5;12;12;11.09;-7.77;-22.1;29.9;13;3;4;-13.6;7;450;5045_TrendBandEA_BTCUSD_M15_FlipFolge_BisH4_CRV1zu7.set
+5046;FLIP + Folgesignale;Chart bis H4;aus;an;1:3;193;8.0;0.37;30.6;1.13;30.6;1.12;23.9;11;13;7.37;-3.78;-7.6;18.1;10;3;6;-18.7;17;540;5046_TrendBandEA_BTCUSD_M15_FlipFolge_BisH4_ADX_CRV1zu3.set
+5047;FLIP + Folgesignale;Chart bis H4;aus;an;1:4;182;7.6;0.35;29.1;1.19;51.9;1.76;18.8;11;13;9.27;-4.03;-8.9;21.2;10;3;3;-7.5;5;278;5047_TrendBandEA_BTCUSD_M15_FlipFolge_BisH4_ADX_CRV1zu4.set
+5048;FLIP + Folgesignale;Chart bis H4;aus;an;1:5;183;7.6;0.35;27.9;1.33;106.1;3.06;20.6;14;10;9.35;-4.78;-9.0;24.3;10;2;3;-2.8;0;343;5048_TrendBandEA_BTCUSD_M15_FlipFolge_BisH4_ADX_CRV1zu5.set
+5049;FLIP + Folgesignale;Chart bis H4;aus;an;1:6;181;7.5;0.35;25.4;1.25;81.6;2.52;19.6;12;12;12.15;-5.89;-16.6;33.3;10;2;3;-2.8;1;450;5049_TrendBandEA_BTCUSD_M15_FlipFolge_BisH4_ADX_CRV1zu6.set
+5050;FLIP + Folgesignale;Chart bis H4;aus;an;1:7;174;7.2;0.33;24.7;1.15;44.3;1.54;21.7;10;14;13.81;-5.88;-17.3;42.8;10;3;6;-6.8;3;271;5050_TrendBandEA_BTCUSD_M15_FlipFolge_BisH4_ADX_CRV1zu7.set
+5051;FLIP + Folgesignale;Chart bis H4;an;aus;1:3;199;8.3;0.38;31.7;1.20;45.6;1.58;27.5;12;12;7.19;-3.59;-8.4;15.8;10;4;4;-22.5;19;569;5051_TrendBandEA_BTCUSD_M15_FlipFolge_BisH4_ATR_CRV1zu3.set
+5052;FLIP + Folgesignale;Chart bis H4;an;aus;1:4;190;7.9;0.36;29.5;1.22;62.8;2.05;17.7;15;9;5.80;-3.68;-8.4;15.8;10;3;4;-6.9;3;456;5052_TrendBandEA_BTCUSD_M15_FlipFolge_BisH4_ATR_CRV1zu4.set
+5053;FLIP + Folgesignale;Chart bis H4;an;aus;1:5;190;7.9;0.36;27.4;1.33;108.0;3.10;20.1;15;9;8.45;-4.90;-8.3;22.6;10;3;4;-2.8;1;224;5053_TrendBandEA_BTCUSD_M15_FlipFolge_BisH4_ATR_CRV1zu5.set
+5054;FLIP + Folgesignale;Chart bis H4;an;aus;1:6;184;7.7;0.35;25.0;1.25;78.8;2.45;27.0;14;10;9.86;-6.51;-17.2;36.1;10;3;4;-11.3;4;488;5054_TrendBandEA_BTCUSD_M15_FlipFolge_BisH4_ATR_CRV1zu6.set
+5055;FLIP + Folgesignale;Chart bis H4;an;aus;1:7;179;7.5;0.34;24.6;1.11;30.3;1.11;24.7;13;11;9.15;-6.86;-19.9;46.5;12;3;4;-13.1;7;455;5055_TrendBandEA_BTCUSD_M15_FlipFolge_BisH4_ATR_CRV1zu7.set
+5056;FLIP + Folgesignale;Chart bis H4;an;an;1:3;159;6.6;0.31;32.7;1.19;35.1;1.26;24.4;11;13;7.85;-3.86;-9.0;16.1;9;2;6;-18.0;16;412;5056_TrendBandEA_BTCUSD_M15_FlipFolge_BisH4_ATR_ADX_CRV1zu3.set
+5057;FLIP + Folgesignale;Chart bis H4;an;an;1:4;150;6.2;0.29;31.3;1.22;46.4;1.60;19.9;12;12;8.00;-4.22;-9.0;19.4;9;2;3;-2.8;1;362;5057_TrendBandEA_BTCUSD_M15_FlipFolge_BisH4_ATR_ADX_CRV1zu4.set
+5058;FLIP + Folgesignale;Chart bis H4;an;an;1:5;151;6.3;0.29;29.1;1.35;86.1;2.62;22.8;13;11;9.38;-4.39;-9.1;33.6;9;2;3;-2.8;0;391;5058_TrendBandEA_BTCUSD_M15_FlipFolge_BisH4_ATR_ADX_CRV1zu5.set
+5059;FLIP + Folgesignale;Chart bis H4;an;an;1:6;149;6.2;0.29;26.2;1.18;42.4;1.48;21.1;10;14;12.63;-5.42;-16.6;39.4;10;2;3;-2.8;1;290;5059_TrendBandEA_BTCUSD_M15_FlipFolge_BisH4_ATR_ADX_CRV1zu6.set
+5060;FLIP + Folgesignale;Chart bis H4;an;an;1:7;144;6.0;0.28;26.4;1.14;31.5;1.15;25.5;8;16;16.11;-5.13;-16.6;49.4;10;2;6;-7.8;3;342;5060_TrendBandEA_BTCUSD_M15_FlipFolge_BisH4_ATR_ADX_CRV1zu7.set
+5061;Nur Folgesignale;Chart + M15 + H1;aus;aus;1:3;398;16.6;0.76;27.9;0.87;-45.5;-2.50;60.9;10;14;8.16;-9.16;-17.5;28.2;12;5;6;-59.0;23;719;5061_TrendBandEA_BTCUSD_M15_NurFolge_M15H1_CRV1zu3.set
+5062;Nur Folgesignale;Chart + M15 + H1;aus;aus;1:4;375;15.6;0.72;26.7;0.90;-37.2;-1.92;58.4;10;14;6.90;-7.63;-17.9;12.5;11;5;4;-53.8;23;719;5062_TrendBandEA_BTCUSD_M15_NurFolge_M15H1_CRV1zu4.set
+5063;Nur Folgesignale;Chart + M15 + H1;aus;aus;1:5;370;15.4;0.71;25.9;0.92;-29.4;-1.44;57.4;11;13;7.83;-8.39;-18.1;22.0;11;4;2;-51.0;23;719;5063_TrendBandEA_BTCUSD_M15_NurFolge_M15H1_CRV1zu5.set
+5064;Nur Folgesignale;Chart + M15 + H1;aus;aus;1:6;363;15.1;0.70;24.8;0.88;-41.4;-2.20;63.0;12;12;8.16;-11.13;-21.3;32.9;11;4;2;-55.9;23;718;5064_TrendBandEA_BTCUSD_M15_NurFolge_M15H1_CRV1zu6.set
+5065;Nur Folgesignale;Chart + M15 + H1;aus;aus;1:7;355;14.8;0.68;25.1;0.90;-33.3;-1.68;58.7;12;12;10.20;-11.66;-24.6;40.7;14;4;2;-53.4;23;718;5065_TrendBandEA_BTCUSD_M15_NurFolge_M15H1_CRV1zu7.set
+5066;Nur Folgesignale;Chart + M15 + H1;aus;an;1:3;306;12.8;0.59;29.1;0.89;-30.2;-1.49;48.3;10;14;4.88;-5.64;-11.3;21.7;10;3;4;-45.7;23;719;5066_TrendBandEA_BTCUSD_M15_NurFolge_M15H1_ADX_CRV1zu3.set
+5067;Nur Folgesignale;Chart + M15 + H1;aus;an;1:4;288;12.0;0.55;27.8;0.92;-24.0;-1.14;36.0;9;15;5.42;-4.77;-11.8;12.9;10;4;3;-28.9;23;719;5067_TrendBandEA_BTCUSD_M15_NurFolge_M15H1_ADX_CRV1zu4.set
+5068;Nur Folgesignale;Chart + M15 + H1;aus;an;1:5;288;12.0;0.55;27.4;0.96;-13.6;-0.61;35.9;10;14;6.88;-5.50;-11.7;13.5;11;4;3;-26.3;21;719;5068_TrendBandEA_BTCUSD_M15_NurFolge_M15H1_ADX_CRV1zu5.set
+5069;Nur Folgesignale;Chart + M15 + H1;aus;an;1:6;286;11.9;0.55;26.2;0.91;-29.0;-1.42;45.2;9;15;8.15;-6.48;-20.6;20.5;13;4;3;-34.7;22;718;5069_TrendBandEA_BTCUSD_M15_NurFolge_M15H1_ADX_CRV1zu6.set
+5070;Nur Folgesignale;Chart + M15 + H1;aus;an;1:7;281;11.7;0.54;26.3;0.89;-33.9;-1.71;48.0;10;14;8.52;-8.07;-20.6;27.1;13;4;3;-41.3;23;718;5070_TrendBandEA_BTCUSD_M15_NurFolge_M15H1_ADX_CRV1zu7.set
+5071;Nur Folgesignale;Chart + M15 + H1;an;aus;1:3;357;14.9;0.69;28.6;0.88;-37.0;-1.91;56.0;11;13;7.03;-8.55;-18.0;25.1;10;5;4;-53.8;23;719;5071_TrendBandEA_BTCUSD_M15_NurFolge_M15H1_ATR_CRV1zu3.set
+5072;Nur Folgesignale;Chart + M15 + H1;an;aus;1:4;339;14.1;0.65;27.7;0.92;-25.1;-1.20;52.0;11;13;6.63;-7.19;-17.9;13.7;10;5;2;-46.6;23;719;5072_TrendBandEA_BTCUSD_M15_NurFolge_M15H1_ATR_CRV1zu4.set
+5073;Nur Folgesignale;Chart + M15 + H1;an;aus;1:5;330;13.8;0.63;26.7;0.93;-22.9;-1.08;56.2;11;13;8.56;-8.34;-18.1;16.7;13;3;4;-49.7;23;719;5073_TrendBandEA_BTCUSD_M15_NurFolge_M15H1_ATR_CRV1zu5.set
+5074;Nur Folgesignale;Chart + M15 + H1;an;aus;1:6;323;13.5;0.62;25.4;0.88;-37.0;-1.91;62.7;11;13;9.05;-9.93;-19.3;25.2;17;3;2;-55.5;23;718;5074_TrendBandEA_BTCUSD_M15_NurFolge_M15H1_ATR_CRV1zu6.set
+5075;Nur Folgesignale;Chart + M15 + H1;an;aus;1:7;318;13.2;0.61;25.8;0.88;-33.6;-1.69;63.3;10;14;10.52;-9.15;-19.2;29.3;17;3;4;-58.6;23;718;5075_TrendBandEA_BTCUSD_M15_NurFolge_M15H1_ATR_CRV1zu7.set
+5076;Nur Folgesignale;Chart + M15 + H1;an;an;1:3;264;11.0;0.51;29.5;0.86;-32.8;-1.64;49.4;7;17;5.78;-4.42;-10.8;20.5;8;3;7;-46.9;23;719;5076_TrendBandEA_BTCUSD_M15_NurFolge_M15H1_ATR_ADX_CRV1zu3.set
+5077;Nur Folgesignale;Chart + M15 + H1;an;an;1:4;251;10.5;0.48;28.7;0.90;-25.4;-1.21;40.1;10;14;3.77;-4.54;-9.7;9.8;9;3;3;-33.5;23;719;5077_TrendBandEA_BTCUSD_M15_NurFolge_M15H1_ATR_ADX_CRV1zu4.set
+5078;Nur Folgesignale;Chart + M15 + H1;an;an;1:5;248;10.3;0.48;27.8;0.88;-30.9;-1.53;47.0;7;17;8.39;-5.22;-12.8;21.0;10;3;4;-39.1;18;719;5078_TrendBandEA_BTCUSD_M15_NurFolge_M15H1_ATR_ADX_CRV1zu5.set
+5079;Nur Folgesignale;Chart + M15 + H1;an;an;1:6;247;10.3;0.47;26.3;0.81;-47.9;-2.68;57.7;5;19;11.47;-5.88;-20.9;26.0;10;3;8;-49.5;23;718;5079_TrendBandEA_BTCUSD_M15_NurFolge_M15H1_ATR_ADX_CRV1zu6.set
+5080;Nur Folgesignale;Chart + M15 + H1;an;an;1:7;243;10.1;0.47;26.7;0.79;-50.3;-2.87;57.4;6;18;11.38;-6.91;-20.9;35.2;9;3;8;-51.9;23;718;5080_TrendBandEA_BTCUSD_M15_NurFolge_M15H1_ATR_ADX_CRV1zu7.set
+5081;Nur Folgesignale;Nur Chart;aus;aus;1:3;708;29.5;1.36;28.0;0.90;-46.0;-2.53;67.2;8;16;14.21;-9.62;-19.7;32.4;15;5;7;-66.9;24;719;5081_TrendBandEA_BTCUSD_M15_NurFolge_NurChart_CRV1zu3.set
+5082;Nur Folgesignale;Nur Chart;aus;aus;1:4;663;27.6;1.27;27.1;1.04;22.9;0.86;65.3;11;13;14.33;-8.64;-20.9;47.6;15;4;6;-63.0;22;675;5082_TrendBandEA_BTCUSD_M15_NurFolge_NurChart_CRV1zu4.set
+5083;Nur Folgesignale;Nur Chart;aus;aus;1:5;642;26.8;1.23;25.9;0.96;-22.4;-1.05;68.2;10;14;12.79;-9.38;-23.2;29.7;16;4;6;-64.8;24;719;5083_TrendBandEA_BTCUSD_M15_NurFolge_NurChart_CRV1zu5.set
+5084;Nur Folgesignale;Nur Chart;aus;aus;1:6;630;26.2;1.21;25.1;0.95;-24.6;-1.17;71.4;9;15;16.37;-9.86;-22.0;34.0;16;4;8;-67.1;23;718;5084_TrendBandEA_BTCUSD_M15_NurFolge_NurChart_CRV1zu6.set
+5085;Nur Folgesignale;Nur Chart;aus;aus;1:7;613;25.5;1.18;25.4;0.96;-19.9;-0.92;69.5;8;16;21.62;-9.92;-27.2;49.3;16;4;10;-66.8;24;718;5085_TrendBandEA_BTCUSD_M15_NurFolge_NurChart_CRV1zu7.set
+5086;Nur Folgesignale;Nur Chart;aus;an;1:3;528;22.0;1.01;28.2;0.91;-35.9;-1.83;60.2;9;15;12.69;-9.04;-29.3;43.2;15;4;7;-59.8;24;719;5086_TrendBandEA_BTCUSD_M15_NurFolge_NurChart_ADX_CRV1zu3.set
+5087;Nur Folgesignale;Nur Chart;aus;an;1:4;495;20.6;0.95;27.5;1.04;20.1;0.76;50.2;12;12;12.48;-9.11;-24.2;31.2;16;4;5;-46.7;22;532;5087_TrendBandEA_BTCUSD_M15_NurFolge_NurChart_ADX_CRV1zu4.set
+5088;Nur Folgesignale;Nur Chart;aus;an;1:5;487;20.3;0.93;26.7;0.99;-2.7;-0.12;58.1;9;15;16.77;-8.35;-25.1;43.7;16;3;9;-50.8;22;546;5088_TrendBandEA_BTCUSD_M15_NurFolge_NurChart_ADX_CRV1zu5.set
+5089;Nur Folgesignale;Nur Chart;aus;an;1:6;480;20.0;0.92;26.0;0.97;-15.6;-0.70;54.3;10;14;16.55;-10.61;-28.4;45.2;16;3;5;-47.5;22;612;5089_TrendBandEA_BTCUSD_M15_NurFolge_NurChart_ADX_CRV1zu6.set
+5090;Nur Folgesignale;Nur Chart;aus;an;1:7;472;19.7;0.91;25.8;0.94;-28.7;-1.40;57.0;9;15;17.47;-10.17;-28.4;49.2;16;4;5;-53.2;22;611;5090_TrendBandEA_BTCUSD_M15_NurFolge_NurChart_ADX_CRV1zu7.set
+5091;Nur Folgesignale;Nur Chart;an;aus;1:3;622;25.9;1.19;27.8;0.88;-49.7;-2.82;67.4;9;15;8.60;-8.79;-19.6;23.2;15;5;5;-67.1;24;719;5091_TrendBandEA_BTCUSD_M15_NurFolge_NurChart_ATR_CRV1zu3.set
+5092;Nur Folgesignale;Nur Chart;an;aus;1:4;587;24.5;1.13;27.1;1.00;-1.3;-0.05;63.4;11;13;13.72;-9.77;-24.8;38.4;15;5;5;-60.9;23;684;5092_TrendBandEA_BTCUSD_M15_NurFolge_NurChart_ATR_CRV1zu4.set
+5093;Nur Folgesignale;Nur Chart;an;aus;1:5;566;23.6;1.09;25.4;0.90;-42.0;-2.24;69.8;9;15;13.51;-10.09;-33.2;25.6;17;5;6;-66.7;24;719;5093_TrendBandEA_BTCUSD_M15_NurFolge_NurChart_ATR_CRV1zu5.set
+5094;Nur Folgesignale;Nur Chart;an;aus;1:6;554;23.1;1.06;24.7;0.88;-47.1;-2.62;74.1;8;16;16.87;-10.54;-32.0;34.2;17;4;8;-70.3;23;718;5094_TrendBandEA_BTCUSD_M15_NurFolge_NurChart_ATR_CRV1zu6.set
+5095;Nur Folgesignale;Nur Chart;an;aus;1:7;545;22.7;1.05;25.0;0.90;-40.3;-2.12;71.1;7;17;22.41;-10.14;-31.6;49.3;17;4;9;-68.6;24;718;5095_TrendBandEA_BTCUSD_M15_NurFolge_NurChart_ATR_CRV1zu7.set
+5096;Nur Folgesignale;Nur Chart;an;an;1:3;453;18.9;0.87;28.0;0.86;-44.6;-2.43;59.5;8;16;9.49;-7.66;-18.0;25.5;13;3;7;-59.1;24;719;5096_TrendBandEA_BTCUSD_M15_NurFolge_NurChart_ATR_ADX_CRV1zu3.set
+5097;Nur Folgesignale;Nur Chart;an;an;1:4;430;17.9;0.83;27.7;0.96;-15.2;-0.68;49.0;13;11;7.06;-8.78;-17.1;28.3;13;3;5;-45.6;24;719;5097_TrendBandEA_BTCUSD_M15_NurFolge_NurChart_ATR_ADX_CRV1zu4.set
+5098;Nur Folgesignale;Nur Chart;an;an;1:5;418;17.4;0.80;26.6;0.91;-37.4;-1.93;54.1;9;15;10.65;-8.45;-17.1;31.6;14;3;8;-45.2;22;635;5098_TrendBandEA_BTCUSD_M15_NurFolge_NurChart_ATR_ADX_CRV1zu5.set
+5099;Nur Folgesignale;Nur Chart;an;an;1:6;410;17.1;0.79;25.6;0.84;-53.8;-3.17;61.1;7;17;13.42;-8.88;-21.3;37.9;14;3;9;-55.4;23;718;5099_TrendBandEA_BTCUSD_M15_NurFolge_NurChart_ATR_ADX_CRV1zu6.set
+5100;Nur Folgesignale;Nur Chart;an;an;1:7;405;16.9;0.78;25.9;0.84;-53.4;-3.13;58.5;8;16;13.70;-9.95;-21.5;49.6;13;3;8;-54.9;23;718;5100_TrendBandEA_BTCUSD_M15_NurFolge_NurChart_ATR_ADX_CRV1zu7.set
+5101;Nur Folgesignale;Chart bis H4;aus;aus;1:3;193;8.0;0.37;31.6;1.17;41.1;1.44;19.2;11;13;8.76;-4.15;-8.2;25.1;9;4;4;-13.7;11;349;5101_TrendBandEA_BTCUSD_M15_NurFolge_BisH4_CRV1zu3.set
+5102;Nur Folgesignale;Chart bis H4;aus;aus;1:4;182;7.6;0.35;29.1;1.21;55.8;1.86;19.1;13;11;7.03;-3.81;-8.3;16.0;9;4;4;-7.7;3;263;5102_TrendBandEA_BTCUSD_M15_NurFolge_BisH4_CRV1zu4.set
+5103;Nur Folgesignale;Chart bis H4;aus;aus;1:5;182;7.6;0.35;28.6;1.40;121.9;3.38;20.5;14;10;9.24;-4.07;-8.3;22.9;9;4;4;-2.8;1;175;5103_TrendBandEA_BTCUSD_M15_NurFolge_BisH4_CRV1zu5.set
+5104;Nur Folgesignale;Chart bis H4;aus;aus;1:6;179;7.5;0.34;25.7;1.29;88.8;2.68;22.7;13;11;11.14;-6.16;-13.2;28.0;9;4;4;-6.1;2;450;5104_TrendBandEA_BTCUSD_M15_NurFolge_BisH4_CRV1zu6.set
+5105;Nur Folgesignale;Chart bis H4;aus;aus;1:7;172;7.2;0.33;26.2;1.28;78.9;2.45;25.6;13;11;11.83;-7.04;-18.4;38.0;9;4;4;-8.5;3;178;5105_TrendBandEA_BTCUSD_M15_NurFolge_BisH4_CRV1zu7.set
+5106;Nur Folgesignale;Chart bis H4;aus;an;1:3;152;6.3;0.29;34.2;1.38;68.9;2.21;18.3;14;10;6.59;-3.39;-7.4;25.5;8;3;5;-8.1;8;348;5106_TrendBandEA_BTCUSD_M15_NurFolge_BisH4_ADX_CRV1zu3.set
+5107;Nur Folgesignale;Chart bis H4;aus;an;1:4;142;5.9;0.27;33.1;1.47;97.2;2.87;17.0;15;9;7.52;-4.24;-7.3;16.9;8;3;3;-2.8;0;211;5107_TrendBandEA_BTCUSD_M15_NurFolge_BisH4_ADX_CRV1zu4.set
+5108;Nur Folgesignale;Chart bis H4;aus;an;1:5;144;6.0;0.28;31.9;1.76;187.1;4.49;18.7;15;9;10.35;-4.25;-7.4;28.3;8;3;3;-2.8;0;272;5108_TrendBandEA_BTCUSD_M15_NurFolge_BisH4_ADX_CRV1zu5.set
+5109;Nur Folgesignale;Chart bis H4;aus;an;1:6;142;5.9;0.27;28.9;1.55;140.0;3.72;17.8;13;11;11.44;-4.44;-7.8;31.0;8;2;3;-2.8;0;209;5109_TrendBandEA_BTCUSD_M15_NurFolge_BisH4_ADX_CRV1zu6.set
+5110;Nur Folgesignale;Chart bis H4;aus;an;1:7;137;5.7;0.26;29.2;1.52;121.7;3.37;19.0;11;13;14.01;-4.48;-7.9;40.6;7;2;6;-2.8;1;206;5110_TrendBandEA_BTCUSD_M15_NurFolge_BisH4_ADX_CRV1zu7.set
+5111;Nur Folgesignale;Chart bis H4;an;aus;1:3;170;7.1;0.33;32.4;1.23;44.8;1.55;21.8;12;12;8.06;-4.35;-9.0;22.9;9;4;4;-16.5;17;521;5111_TrendBandEA_BTCUSD_M15_NurFolge_BisH4_ATR_CRV1zu3.set
+5112;Nur Folgesignale;Chart bis H4;an;aus;1:4;162;6.8;0.31;30.9;1.32;75.3;2.37;17.6;14;10;7.45;-4.17;-8.4;17.4;9;4;4;-5.9;1;192;5112_TrendBandEA_BTCUSD_M15_NurFolge_BisH4_ATR_CRV1zu4.set
+5113;Nur Folgesignale;Chart bis H4;an;aus;1:5;162;6.8;0.31;29.0;1.50;133.6;3.60;18.6;14;10;9.92;-4.35;-8.3;24.9;9;4;4;-2.8;1;192;5113_TrendBandEA_BTCUSD_M15_NurFolge_BisH4_ATR_CRV1zu5.set
+5114;Nur Folgesignale;Chart bis H4;an;aus;1:6;156;6.5;0.30;26.3;1.36;92.8;2.77;23.0;14;10;10.80;-6.95;-16.2;36.1;13;4;4;-6.4;2;241;5114_TrendBandEA_BTCUSD_M15_NurFolge_BisH4_ATR_CRV1zu6.set
+5115;Nur Folgesignale;Chart bis H4;an;aus;1:7;152;6.3;0.29;27.0;1.30;70.9;2.26;22.5;14;10;9.89;-6.91;-16.2;46.5;13;4;4;-7.8;2;242;5115_TrendBandEA_BTCUSD_M15_NurFolge_BisH4_ATR_CRV1zu7.set
+5116;Nur Folgesignale;Chart bis H4;an;an;1:3;128;5.3;0.25;35.2;1.35;50.8;1.73;20.0;11;13;7.66;-2.87;-5.4;23.3;7;3;5;-9.0;10;392;5116_TrendBandEA_BTCUSD_M15_NurFolge_BisH4_ATR_ADX_CRV1zu3.set
+5117;Nur Folgesignale;Chart bis H4;an;an;1:4;120;5.0;0.23;35.0;1.49;80.2;2.49;16.4;13;11;8.01;-3.52;-5.5;19.1;7;3;3;-2.8;0;389;5117_TrendBandEA_BTCUSD_M15_NurFolge_BisH4_ATR_ADX_CRV1zu4.set
+5118;Nur Folgesignale;Chart bis H4;an;an;1:5;121;5.0;0.23;33.1;1.76;145.5;3.81;21.2;14;10;10.00;-3.86;-5.5;33.5;7;3;3;-2.8;0;389;5118_TrendBandEA_BTCUSD_M15_NurFolge_BisH4_ATR_ADX_CRV1zu5.set
+5119;Nur Folgesignale;Chart bis H4;an;an;1:6;119;5.0;0.23;29.4;1.44;82.7;2.54;19.7;11;13;11.56;-4.24;-7.7;39.0;7;2;3;-2.8;0;277;5119_TrendBandEA_BTCUSD_M15_NurFolge_BisH4_ATR_ADX_CRV1zu6.set
+5120;Nur Folgesignale;Chart bis H4;an;an;1:7;115;4.8;0.22;30.4;1.43;74.9;2.36;21.2;10;14;12.84;-4.09;-7.8;49.4;7;2;6;-2.8;0;342;5120_TrendBandEA_BTCUSD_M15_NurFolge_BisH4_ATR_ADX_CRV1zu7.set

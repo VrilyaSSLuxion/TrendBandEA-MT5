@@ -1,0 +1,96 @@
+EMPFOHLENE EINSTELLUNGEN - TREND-BAND EA
+Stand: 14.11.2026
+=========================================
+
+WOFUER SIND DIESE SET-DATEIEN?
+  EA-Name ....... TrendBandEA (Experte, MetaTrader 5)
+  EA-Version .... 1.04 (kompiliert am 14.11.2026)
+  EA-Datei ...... MQL5\Experts\TrendBandEA\TrendBandEA.ex5
+                  Im Navigator: Expert Advisors -> TrendBandEA -> TrendBandEA
+  Asset ......... XAUUSD (Gold)
+  Zeitrahmen .... M5 (5 Minuten)  <- Chart unbedingt auf M5 stellen
+  Kontoart ...... DEMO, Hedge-Konto, Hebel 1:100 oder hoeher
+  Indikator ..... optional zum Mitschauen: Indikatoren -> TrendBandEA -> TrendBandMTF
+
+WIE GETESTET?
+  Strategietester MetaTrader 5, RoboForex-Kursdaten
+  Zeitraum 01.11.2024 bis 01.11.2026 (2 Jahre am Stueck, mit Zinseszins)
+  Modellierung "1 Minute OHLC", Startkapital 10 000 EUR, Hebel 1:100
+  Die Zahlen gelten nur fuer die Vergangenheit. Filter und Ziel wurden auf
+  denselben zwei Jahren ausgewaehlt, auf denen getestet wurde.
+
+AUFSPIELEN
+  1. Chart XAUUSD oeffnen, Zeitrahmen M5.
+  2. TrendBandEA aus dem Navigator auf den Chart ziehen.
+  3. Reiter "Allgemein": "Algo Trading erlauben" anhaken.
+  4. Reiter "Eingaben": unten rechts "Laden" -> Ordner
+     TrendBandEA_Empfohlen_2026-11-14 -> Set-Datei waehlen -> Oeffnen -> OK.
+  5. Oben in der Symbolleiste "Algo-Handel" einschalten (gruen).
+  Pro Konto am besten nur EINE Einstellung laufen lassen, damit sich die
+  Ergebnisse sauber mit dem Backtest vergleichen lassen.
+
+
+1) HAUPTEMPFEHLUNG: Nr. 4010  (Datei 4010_TrendBandEA_XAUUSD_M5_ATR_ADX.set)
+   Aus Lauf 4 (Bericht: Backtests\2026-11-14_Lauf4_XAUUSD_M5_Zusatzfilter)
+   Nur Folgesignale, Statusfilter Chart bis H4, Stop hinter dem Band,
+   Ziel 1:4, 2 % Risiko je Trade, ATR-Filter an, ADX-Filter an, Magic 20264010
+     Trades ............. ca. 10 pro Monat (0,5 pro Handelstag)
+     Ø pro Monat ........ 10,1 %
+     Jahr 1 / Jahr 2 .... +152 % / +297 %
+     Plus-/Minusmonate .. 16 / 7
+     Ø Plus-/Minusmonat . +17,9 % / -2,7 %
+     Schlechtester Monat  -7,1 %
+     Max. Drawdown ...... 13,7 %
+     Profit-Faktor ...... 2,02    Trefferquote 37,4 %
+     Verluste in Folge .. max. 6
+
+2) MEHR ERTRAG, MEHR SCHWANKUNG: Nr. 3004  (Datei 3004_TrendBandEA_XAUUSD_M5_StopBand_CRV1zu7.set)
+   = Durchlauf mit Gewinn 146 684,45 im Strategietester (auch Nr. 2012 in Lauf 2)
+   Aus Lauf 3 (Bericht: Backtests\2026-11-14_Lauf3_XAUUSD_M5_StopUndZiel)
+   Nur Folgesignale, Statusfilter Chart bis H4, Stop hinter dem Band,
+   Ziel 1:7, 2 % Risiko je Trade, keine Zusatzfilter, Magic 20263004
+     Trades ............. ca. 13 pro Monat (0,6 pro Handelstag)
+     Ø pro Monat ........ 12,2 %
+     Jahr 1 / Jahr 2 .... +171 % / +479 %   (der Grossteil kam im 2. Jahr)
+     Plus-/Minusmonate .. 16 / 7
+     Ø Plus-/Minusmonat . +24,8 % / -7,0 %
+     Schlechtester Monat  -14,1 %
+     Max. Drawdown ...... 19,9 %
+     Profit-Faktor ...... 1,81    Trefferquote 32,8 %
+     Verluste in Folge .. max. 11   Laengste Erholung 133 Tage
+
+3) AM GLEICHMAESSIGSTEN UEBER BEIDE JAHRE: Nr. 2009  (Datei 2009_TrendBandEA_XAUUSD_M5_NurFolge_CRV1zu4.set)
+   Aus Lauf 2 (Bericht: Backtests\2026-11-14_Lauf2_XAUUSD_M5_ChanceRisiko)
+   Wie 4010, aber ohne ATR- und ADX-Filter, Magic 20262009
+     Trades ............. ca. 14 bis 15 pro Monat (0,7 pro Handelstag)
+     Ø pro Monat ........ 10,1 %
+     Jahr 1 / Jahr 2 .... +214 % / +219 %
+     Plus-/Minusmonate .. 17 / 6   (nie zwei Minusmonate in Folge)
+     Ø Plus-/Minusmonat . +18,6 % / -5,5 %
+     Schlechtester Monat  -13,1 %
+     Max. Drawdown ...... 19,3 %
+     Profit-Faktor ...... 1,55    Trefferquote 34,6 %
+
+4) KAMIKAZE (nur eigenes Demokonto!): K1  (Datei K1_TrendBandEA_XAUUSD_M5_Kamikaze_Monat_2Prozent_Martingale.set)
+   Ordner: Backtests\2026-11-14_Kamikaze_XAUUSD_M5
+   Grundlage 4010, 2 % Risiko + Martingale x2 (3 Stufen), Spielkapital
+   10 000 je Monat (Gewinne darueber gelten als abgehoben), Stopp unter 20 %,
+   Magic 20269001
+     Typischer Monat (Median) +26 % des Spielkapitals, Durchschnitt +52 %
+     Plus-/Minusmonate 19 / 4, schlechtester Monat -35 %
+   Der Kamikaze-Modus misst den Kontostand des ganzen Kontos. Deshalb nicht
+   zusammen mit 1) bis 3) auf demselben Konto laufen lassen.
+
+
+HINWEISE
+  - Jede Set-Datei hat ihre eigene Magic Number. Der EA fasst nur Trades mit
+    seiner Nummer an.
+  - Der EA rechnet die Lots selbst aus ("Risiko je Trade in %"). Auf einem
+    Cent-Konto funktioniert das genauso, nur in Cent statt Euro.
+  - Der PC und MetaTrader muessen laufen, damit der EA handelt. Nach einem
+    Neustart stellt der EA seinen Zustand selbst wieder her.
+  - Handelsprotokoll und Bericht (fuer beide Terminals derselbe Ordner):
+    %USERPROFILE%\AppData\Roaming\MetaQuotes\Terminal\Common\Files\TrendBandEA\
+    Dateiname = Symbol + Magic Number, z. B. XAUUSD_20264010_Journal.csv.
+    Deshalb dieselbe Set-Datei nicht gleichzeitig auf zwei Konten laufen lassen
+    (oder vorher die Magic Number aendern).

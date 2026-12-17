@@ -1,0 +1,35 @@
+Trend-Band EA - Bericht
+Symbol XAUUSD, Zeitrahmen M5, Magic 20261113
+Zeitraum 2024.11.11 bis 2025.10.17
+Erstellt 2025.10.31 22:59 (Strategietester)
+
+Trades: 236 (Gewinner 85, Verlierer 151)
+Trefferquote: 36.0 %
+Profit-Faktor: 1.46
+Nettoergebnis: 21512.48 (Brutto +68052.68 / -46540.20)
+Durchschnitt Gewinn / Verlust: 800.62 / 308.21 (Verhältnis 2.60)
+Erwartungswert je Trade: 91.15
+Max. Drawdown (geschlossene Trades): 2815.91 = 20.00 %
+Längste Verlustserie: 7
+Sharpe je Trade: 0.158, jährlich geschätzt: 2.51
+Startkapital der Rechnung: 10000.00
+
+Optimierungsziele (keine Garantie):
+  Profit-Faktor > 1,5 ........ 1.46  nicht erreicht
+  Trefferquote > 45 % ........ 36.0 %  nicht erreicht
+  Chance-Risiko >= 1:3 ....... eingestellt 1:3.0, erzielt 2.60  nicht erreicht
+  Max. Drawdown < 10 % ....... 20.00 %  nicht erreicht
+
+Monatsbericht
+Monat     Trades  Treffer  Ergebnis      Rendite
+2024-11      10    40.0%      690.50      6.91 %
+2024-12       9    44.4%     1370.90     12.82 %
+2025-01      26    34.6%      612.99      5.08 %
+2025-02      31    22.6%    -1409.42    -11.12 %
+2025-03      23    39.1%     1748.92     15.53 %
+2025-04      21    42.9%     3482.98     26.76 %
+2025-05       5    60.0%     1691.94     10.26 %
+2025-06      16    25.0%     -481.99     -2.65 %
+2025-07      12    25.0%     -667.95     -3.77 %
+2025-09      39    35.9%     2484.47     14.58 %
+2025-10      44    43.2%    11989.14     61.41 %

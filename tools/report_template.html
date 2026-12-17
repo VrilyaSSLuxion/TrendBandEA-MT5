@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<!--
+  Vorlage für tools/build_backtest_report.py.
+  __TITLE__ und __DATA__ werden beim Erzeugen ersetzt. Die fertige Datei braucht kein Internet:
+  alle Daten, Diagramme (SVG) und Skripte stecken in dieser einen Datei.
+  Farben: geprüfte Palette (hell und dunkel), gleiche wie im Stochastik-Bericht.
+-->
+<style>
+:root{
+  color-scheme: light;
+  --page:#f9f9f7; --surface:#fcfcfb; --surface-2:#f3f2ee;
+  --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
+  --grid:#e1e0d9; --axis:#c3c2b7; --border:rgba(11,11,11,0.10);
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100;
+  --pos:#2a78d6; --neg:#e34948; --good:#006300; --bad:#d03b3b;
+  --accent:#2a78d6; --hl:rgba(42,120,214,0.10);
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme: dark;
+    --page:#0d0d0d; --surface:#1a1a19; --surface-2:#232321;
+    --ink:#f0efec; --ink-2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --axis:#383835; --border:rgba(255,255,255,0.10);
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500;
+    --pos:#3987e5; --neg:#e66767; --good:#0ca30c; --bad:#e66767;
+    --accent:#3987e5; --hl:rgba(57,135,229,0.16);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --page:#0d0d0d; --surface:#1a1a19; --surface-2:#232321;
+  --ink:#f0efec; --ink-2:#c3c2b7; --muted:#898781;
+  --grid:#2c2c2a; --axis:#383835; --border:rgba(255,255,255,0.10);
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500;
+  --pos:#3987e5; --neg:#e66767; --good:#0ca30c; --bad:#e66767;
+  --accent:#3987e5; --hl:rgba(57,135,229,0.16);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--page);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:none;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:22px;margin:0 0 4px}
+h2{font-size:17px;margin:28px 0 10px}
+h3{font-size:15px;margin:0 0 8px}
+.sub{color:var(--ink-2);margin:0}
+.top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.note{color:var(--ink-2);font-size:13px}
+.note b{color:var(--ink)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.tile{background:var(--surface-2);border-radius:8px;padding:10px 12px}
+.tile .k{color:var(--ink-2);font-size:12px}
+.tile .v{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.filters label{font-size:13px;color:var(--ink-2);display:flex;gap:6px;align-items:center}
+select,button{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:4px 8px}
+button{cursor:pointer}
+.tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:5px 4px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap}
+th{white-space:pre-line;vertical-align:bottom;line-height:1.25;position:sticky;top:0;background:var(--surface-2);font-weight:600;font-size:12px;color:var(--ink-2);cursor:pointer;user-select:none}
+th.l,td.l{text-align:left} td.l{white-space:normal;overflow-wrap:anywhere;min-width:40px}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--hl)}
+tbody tr.sel{background:var(--hl);box-shadow:inset 3px 0 0 var(--accent)}
+td.set{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--ink-2)}
+.posv{color:var(--good)} .negv{color:var(--bad)}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart .axis text{fill:var(--muted);font-size:11px}
+.chart .gridline{stroke:var(--grid);stroke-width:1}
+.chart .zero{stroke:var(--axis);stroke-width:1}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--border);border-radius:8px;
+     padding:8px 10px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.12);display:none;z-index:5;min-width:150px}
+.tip .t{color:var(--ink-2);margin-bottom:4px}
+.tip .r{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink-2);margin:0 0 6px}
+.small{font-size:12px;color:var(--muted)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:13px}
+.kv div:nth-child(odd){color:var(--ink-2)}
+.chip{display:inline-block;background:var(--surface-2);border-radius:999px;padding:2px 10px;font-size:12px;margin:2px 4px 2px 0}
+.warn{border-left:3px solid var(--bad);padding-left:10px}
+@media (max-width:640px){ .tile .v{font-size:17px} th,td{padding:5px 6px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1 id="hTitle"></h1>
+      <p class="sub" id="hSub"></p>
+    </div>
+    <button id="themeBtn" type="button" title="Hell / Dunkel umschalten">Hell / Dunkel</button>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <p class="note" style="margin:0 0 6px"><b>So liest du den Bericht:</b> Jede Zeile ist eine getestete Einstellung mit einer <b>Nummer</b>.
+      Die passende Set-Datei liegt im Ordner <b>Set-Dateien</b> neben dieser Datei und beginnt mit derselben Nummer
+      (z.&nbsp;B. <span class="set" id="exSet"></span>). In MetaTrader: EA auf den Chart ziehen, Reiter <b>Eingaben</b>, <b>Laden</b>, Datei wählen.</p>
+    <p class="note" style="margin:0">Klick auf eine Zeile zeigt unten die Details (Equity-Kurve, Monate, Jahre). Mit dem Kästchen links
+      nimmst du bis zu vier Einstellungen in den Equity-Vergleich. Klick auf eine Spaltenüberschrift sortiert.</p>
+  </div>
+
+  <h2>Vergleichstabelle</h2>
+  <div class="filters" id="filters"></div>
+  <div class="tablewrap"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+  <p class="small" id="tblInfo"></p>
+
+  <h2>Equity-Vergleich</h2>
+  <div class="card">
+    <div class="filters" style="margin-bottom:6px"><label><input type="checkbox" id="logScale"> Logarithmische Skala
+      <span class="small">(gleicher Abstand = gleiche prozentuale Veränderung; gut zum Vergleich verschiedener Risikostufen)</span></label></div>
+    <div class="legend" id="cmpLegend"></div>
+    <div class="chart" id="cmpChart"></div>
+    <p class="small" style="margin:6px 0 0">Kontostand nach jedem geschlossenen Trade (Startkapital <span id="startCap"></span>).</p>
+  </div>
+
+  <h2 id="dTitle">Details</h2>
+  <div class="tiles" id="dTiles"></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Equity-Kurve (geschlossene Trades)</h3>
+      <div class="chart" id="dEquity"></div>
+      <h3 style="margin-top:16px">Monatsrendite in % (vom Kontostand am Monatsanfang)</h3>
+      <div class="chart" id="dMonths"></div>
+    </div>
+    <div class="card">
+      <h3>Kennzahlen</h3>
+      <div class="kv" id="dKv"></div>
+      <h3 style="margin-top:14px">Set-Datei</h3>
+      <p class="note" style="margin:0" id="dSet"></p>
+      <h3 style="margin-top:14px">Jahre</h3>
+      <div class="tablewrap"><table id="dYears"><thead></thead><tbody></tbody></table></div>
+      <h3 style="margin-top:14px">Monate</h3>
+      <div class="tablewrap" style="max-height:340px;overflow:auto"><table id="dMonthTbl"><thead></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+
+  <h2 id="simTitle">Kamikaze-Simulator</h2>
+  <div class="card">
+    <p class="note" style="margin:0 0 8px">Rechnet die Trades der oben ausgewählten Einstellung mit <b>höherem Risiko</b> nach.
+      Jede Periode beginnt wieder mit dem Startbetrag: der Gewinn wird abgezogen, ein Verlust wieder aufgefüllt.
+      Fällt der Kontostand unter die Crash-Schwelle, ist die Periode „gecrasht“ und es wird bis zur nächsten Periode nicht mehr gehandelt.
+      Ohne Neustart läuft das Konto durch und wird nur nach einem Crash neu aufgefüllt.</p>
+    <div class="filters" id="simCtl">
+      <label>Startbetrag <select id="simStart"><option value="1000">1.000</option><option value="10000" selected>10.000</option></select></label>
+      <label>Risiko je Trade <select id="simRisk"><option>2</option><option>5</option><option selected>10</option><option>15</option><option>20</option><option>25</option><option>30</option><option>40</option><option>50</option></select> %</label>
+      <label>Neustart <select id="simReset"><option value="month" selected>monatlich</option><option value="day">täglich</option><option value="none">kein (nur nach Crash)</option></select></label>
+      <label>Martingale <select id="simMart"><option value="0:0">aus</option><option value="2:2">Faktor 2, höchstens 2 Stufen</option><option value="2:3">Faktor 2, höchstens 3 Stufen</option><option value="2:5">Faktor 2, höchstens 5 Stufen</option></select></label>
+      <label>Hebel <select id="simLev"><option value="100" selected>1:100</option><option value="200">1:200</option><option value="500">1:500</option><option value="1000">1:1000</option></select></label>
+      <label>Höchstens <select id="simMaxLots"><option value="10">10</option><option value="50" selected>50</option><option value="100">100</option></select> Lots je Trade</label>
+      <label>Crash, wenn Kontostand unter <select id="simCrash"><option value="0.1">10 %</option><option value="0.2" selected>20 %</option><option value="0.5">50 %</option></select> des Startbetrags</label>
+    </div>
+    <div class="tiles" id="simTiles"></div>
+    <h3>Ergebnis je Periode (abgezogener Gewinn bzw. Verlust)</h3>
+    <div class="chart" id="simBars"></div>
+    <h3 style="margin-top:14px">Summe aller Perioden (was du insgesamt abgezogen hättest)</h3>
+    <div class="chart" id="simCum"></div>
+    <h3 style="margin-top:14px">Alle Risikostufen mit diesen Einstellungen</h3>
+    <div class="tablewrap"><table id="simTbl"><thead></thead><tbody></tbody></table></div>
+    <p class="small" id="simNote" style="margin:8px 0 0">Näherung: gleiche Signale wie im Backtest; Losgröße ohne Rundung;
+      Margin vereinfacht für Gold (100 Unzen je Lot, Kontowährung wie USD behandelt); Spread und Kommission wachsen mit der Losgröße mit;
+      die Martingale-Stufe zählt Verluste in Folge auch über Periodengrenzen hinweg. Echte Ausführung bei sehr hohem Risiko
+      (Slippage, Stop-Out des Brokers) kann deutlich schlechter sein.</p>
+  </div>
+
+  <h2>Gemeinsame Einstellungen aller Zeilen</h2>
+  <div class="card"><div id="common"></div></div>
+
+  <h2>Hinweise</h2>
+  <div class="card note warn">
+    <p style="margin:0 0 6px">Backtest im MetaTrader-5-Strategietester mit Kursdaten des Brokers (Modellierung „1 Minute OHLC“).
+      Echte Spreads, Slippage und Requotes können auf einem Konto schlechtere Ergebnisse liefern.</p>
+    <p style="margin:0 0 6px"><b>Drawdown</b> = größter Rückgang des Kontostands vom Höchststand, gemessen an geschlossenen Trades.
+      Schwankungen offener Trades sind nicht enthalten. <b>Ø Monat</b> = durchschnittliche Monatsrendite mit Zinseszins.</p>
+    <p style="margin:0">Vergangene Ergebnisse sind keine Garantie für die Zukunft. Einstellungen, die nur in einem Teil des Zeitraums gut sind,
+      sind wahrscheinlich Zufall. Achte auf beide Jahre (Spalten „Jahr 1“ und „Jahr 2“).</p>
+  </div>
+</div>
+
+<script>
+const DATA = __DATA__;
+
+/* ---------- kleine Helfer ---------- */
+const $ = s => document.querySelector(s);
+const fmt = (v, d = 0) => Number(v).toLocaleString('de-DE', {minimumFractionDigits: d, maximumFractionDigits: d});
+const pct = (v, d = 1) => fmt(v, d) + ' %';
+const sgnCls = v => v > 0 ? 'posv' : (v < 0 ? 'negv' : '');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const toDate = s => new Date(s.replace(' ', 'T'));
+const MON = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+const SERIES = ['--s1','--s2','--s3','--s4'];
+
+function niceTicks(min, max, count) {
+  if (min === max) { min -= 1; max += 1; }
+  const span = max - min, step0 = span / Math.max(count, 1);
+  const mag = Math.pow(10, Math.floor(Math.log10(step0)));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= step0) || 10 * mag;
+  const lo = Math.floor(min / step) * step, hi = Math.ceil(max / step) * step, out = [];
+  for (let v = lo; v <= hi + step / 2; v += step) out.push(+v.toFixed(10));
+  return out;
+}
+function placeTip(tip, box, x, y) {
+  tip.style.display = 'block';
+  const w = tip.offsetWidth, h = tip.offsetHeight, W = box.clientWidth;
+  tip.style.left = Math.max(0, Math.min(x + 14, W - w)) + 'px';
+  tip.style.top = Math.max(0, y - h - 10) + 'px';
+}
+
+/* ---------- Liniendiagramm (Kontostand als Stufenlinie) ---------- */
+function lineChart(box, series, opt = {}) {
+  box.innerHTML = '';
+  if (!series.length) { box.innerHTML = '<p class="small">Keine Einstellung ausgewählt.</p>'; return; }
+  const W = Math.max(box.clientWidth, 280), H = opt.height || 280;
+  const m = {l: 66, r: series.length > 1 ? 74 : 16, t: 10, b: 26};
+  const all = series.flatMap(s => s.pts);
+  const t0 = Math.min(...all.map(p => p[0])), t1 = Math.max(...all.map(p => p[0]));
+  const vMin = Math.min(...all.map(p => p[1])), vMax = Math.max(...all.map(p => p[1]));
+  // Logarithmische Skala: gleiche prozentuale Veränderung = gleicher Abstand (fairer Vergleich bei Zinseszins)
+  const tf = opt.log ? (v => Math.log10(Math.max(v, 1))) : (v => v);
+  let yt;
+  if (opt.log) {
+    yt = [];
+    const lo = Math.floor(Math.log10(Math.max(vMin, 1))), hi = Math.ceil(Math.log10(Math.max(vMax, 1)));
+    for (let d = lo; d <= hi; d++) [1, 2, 5].forEach(k => { const v = k * Math.pow(10, d); if (v >= vMin / 2.2 && v <= vMax * 2.2) yt.push(v); });
+  } else yt = niceTicks(vMin, vMax, 5);
+  const y0 = tf(yt[0]), y1 = tf(yt[yt.length - 1]);
+  const X = t => m.l + (t - t0) / Math.max(t1 - t0, 1) * (W - m.l - m.r);
+  const Y = v => H - m.b - (tf(v) - y0) / (y1 - y0) * (H - m.t - m.b);
+  let svg = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(opt.label || 'Kontostand')}">`;
+  svg += '<g class="axis">';
+  yt.forEach(v => { svg += `<line class="gridline" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end">${fmt(v)}</text>`; });
+  const d0 = new Date(t0), d1 = new Date(t1);
+  for (let d = new Date(d0.getFullYear(), d0.getMonth() + 1, 1); d <= d1; d.setMonth(d.getMonth() + 1)) {
+    if (d.getMonth() % 3) continue;
+    const x = X(d.getTime());
+    svg += `<text x="${x}" y="${H - 6}" text-anchor="middle">${MON[d.getMonth()]} ${String(d.getFullYear()).slice(2)}</text>`;
+  }
+  svg += '</g>';
+  series.forEach(s => {
+    let p = '';
+    s.pts.forEach((q, i) => { p += i ? `H${X(q[0]).toFixed(1)}V${Y(q[1]).toFixed(1)}` : `M${X(q[0]).toFixed(1)},${Y(q[1]).toFixed(1)}`; });
+    svg += `<path d="${p}" fill="none" stroke="var(${s.color})" stroke-width="2" stroke-linejoin="round"/>`;
+  });
+  if (series.length > 1) {
+    // Beschriftungen am Linienende; liegen zwei zu dicht, werden sie auseinandergeschoben (mind. 13 px)
+    const labels = series.map(s => { const last = s.pts[s.pts.length - 1]; return {x: X(last[0]) + 6, y: Y(last[1]) + 4, t: s.short}; })
+                         .sort((a, b) => a.y - b.y);
+    for (let i = 1; i < labels.length; i++) if (labels[i].y - labels[i - 1].y < 13) labels[i].y = labels[i - 1].y + 13;
+    labels.forEach(l => { svg += `<text x="${l.x}" y="${l.y}" font-size="11" fill="var(--ink-2)">${esc(l.t)}</text>`; });
+  }
+  svg += `<line id="xh" y1="${m.t}" y2="${H - m.b}" stroke="var(--axis)" stroke-width="1" visibility="hidden"/>`;
+  svg += `<g id="dots"></g><rect x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent"/></svg>`;
+  box.innerHTML = svg + '<div class="tip"></div>';
+  const el = box.querySelector('svg'), tip = box.querySelector('.tip'), xh = el.querySelector('#xh'), dots = el.querySelector('#dots');
+  el.addEventListener('mousemove', ev => {
+    const r = el.getBoundingClientRect(), x = (ev.clientX - r.left) * W / r.width;
+    if (x < m.l || x > W - m.r) { tip.style.display = 'none'; xh.setAttribute('visibility', 'hidden'); dots.innerHTML = ''; return; }
+    const t = t0 + (x - m.l) / (W - m.l - m.r) * (t1 - t0);
+    xh.setAttribute('x1', x); xh.setAttribute('x2', x); xh.setAttribute('visibility', 'visible');
+    let rows = '', dd = '';
+    series.forEach(s => {
+      let lo = 0, hi = s.pts.length - 1;
+      while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (s.pts[mid][0] <= t) lo = mid; else hi = mid - 1; }
+      const v = s.pts[lo][1];
+      dd += `<circle cx="${x}" cy="${Y(v)}" r="4" fill="var(${s.color})" stroke="var(--surface)" stroke-width="2"/>`;
+      rows += `<div class="r"><span><span class="sw" style="background:var(${s.color})"></span>${esc(s.name)}</span><b>${fmt(v)}</b></div>`;
+    });
+    dots.innerHTML = dd;
+    const d = new Date(t);
+    tip.innerHTML = `<div class="t">${d.toLocaleDateString('de-DE')}</div>${rows}`;
+    placeTip(tip, box, (ev.clientX - box.getBoundingClientRect().left), (ev.clientY - box.getBoundingClientRect().top));
+  });
+  el.addEventListener('mouseleave', () => { tip.style.display = 'none'; xh.setAttribute('visibility', 'hidden'); dots.innerHTML = ''; });
+}
+
+/* ---------- Säulendiagramm Monatsrenditen (Plus blau, Minus rot) ---------- */
+function monthChart(box, months) {
+  box.innerHTML = '';
+  const W = Math.max(box.clientWidth, 280), H = 220, m = {l: 46, r: 8, t: 10, b: 26};
+  const vals = months.map(x => x.ret);
+  const yt = niceTicks(Math.min(0, ...vals), Math.max(0, ...vals), 5), y0 = yt[0], y1 = yt[yt.length - 1];
+  const Y = v => H - m.b - (v - y0) / (y1 - y0) * (H - m.t - m.b);
+  const band = (W - m.l - m.r) / months.length, bw = Math.max(Math.min(band - 2, 26), 2);
+  let svg = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Monatsrenditen"><g class="axis">`;
+  yt.forEach(v => { svg += `<line class="gridline" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${fmt(v)}</text>`; });
+  months.forEach((mo, i) => {
+    if (i % 3 === 0) { const [y, mm] = mo.m.split('-'); svg += `<text x="${m.l + band * i + band / 2}" y="${H - 6}" text-anchor="middle">${MON[+mm - 1]} ${y.slice(2)}</text>`; }
+  });
+  svg += `</g><line class="zero" x1="${m.l}" x2="${W - m.r}" y1="${Y(0)}" y2="${Y(0)}"/>`;
+  months.forEach((mo, i) => {
+    const x = m.l + band * i + (band - bw) / 2, yv = Y(mo.ret), yz = Y(0);
+    const top = Math.min(yv, yz), h = Math.max(Math.abs(yz - yv), mo.ret ? 1 : 0), r = Math.min(4, bw / 2, h);
+    const col = mo.ret >= 0 ? 'var(--pos)' : 'var(--neg)';
+    // abgerundet nur am Datenende (oben bei Plus, unten bei Minus)
+    const path = mo.ret >= 0
+      ? `M${x},${top + h}V${top + r}Q${x},${top} ${x + r},${top}H${x + bw - r}Q${x + bw},${top} ${x + bw},${top + r}V${top + h}Z`
+      : `M${x},${top}V${top + h - r}Q${x},${top + h} ${x + r},${top + h}H${x + bw - r}Q${x + bw},${top + h} ${x + bw},${top + h - r}V${top}Z`;
+    svg += `<path d="${path}" fill="${col}"/>`;
+    svg += `<rect data-i="${i}" x="${m.l + band * i}" y="${m.t}" width="${band}" height="${H - m.t - m.b}" fill="transparent"/>`;
+  });
+  box.innerHTML = svg + '</svg><div class="tip"></div>';
+  const tip = box.querySelector('.tip');
+  box.querySelectorAll('rect[data-i]').forEach(rc => {
+    rc.addEventListener('mousemove', ev => {
+      const mo = months[+rc.dataset.i], [y, mm] = mo.m.split('-');
+      tip.innerHTML = `<div class="t">${MON[+mm - 1]} ${y}</div>
+        <div class="r"><span>Rendite</span><b class="${sgnCls(mo.ret)}">${pct(mo.ret, 2)}</b></div>
+        <div class="r"><span>Ergebnis</span><b>${fmt(mo.net, 2)}</b></div>
+        <div class="r"><span>Trades</span><b>${mo.trades}</b></div>`;
+      const bb = box.getBoundingClientRect();
+      placeTip(tip, box, ev.clientX - bb.left, ev.clientY - bb.top);
+    });
+    rc.addEventListener('mouseleave', () => tip.style.display = 'none');
+  });
+}
+
+/* ---------- Mini-Verlauf für die Tabelle ---------- */
+function spark(curve) {
+  const W = 90, H = 24, pts = curve.map(p => p[1]);
+  const lo = Math.min(...pts), hi = Math.max(...pts), n = pts.length;
+  const step = Math.max(1, Math.floor(n / 60));
+  let d = '';
+  for (let i = 0; i < n; i += step) d += (d ? 'L' : 'M') + (i / (n - 1) * W).toFixed(1) + ',' + (H - 2 - (pts[i] - lo) / Math.max(hi - lo, 1) * (H - 4)).toFixed(1);
+  d += 'L' + W + ',' + (H - 2 - (pts[n - 1] - lo) / Math.max(hi - lo, 1) * (H - 4)).toFixed(1);
+  const col = pts[n - 1] >= pts[0] ? 'var(--pos)' : 'var(--neg)';
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${d}" fill="none" stroke="${col}" stroke-width="1.5"/></svg>`;
+}
+
+/* ---------- Zustand ---------- */
+const rows = DATA.rows.map(r => ({...r, pts: r.curve.map(p => [toDate(p[0]).getTime(), p[1]])}));
+const state = {sort: 'avgMonth', dir: -1, filters: {}, maxDd: 'alle', selected: null, compare: []};
+
+// Vorauswahl: beste Ø-Monatsrendite mit Drawdown unter 30 % und beiden Jahren im Plus
+(function preselect() {
+  const ok = rows.filter(r => r.maxDd < 30 && r.years.every(y => y.ret > 0)).sort((a, b) => b.avgMonth - a.avgMonth);
+  const pick = ok.length ? ok : [...rows].sort((a, b) => b.avgMonth - a.avgMonth);
+  // Empfohlene Einstellungen (vom Bericht-Ersteller markiert) kommen zuerst
+  const rec = (DATA.recommend || []).filter(nr => rows.some(r => r.nr === nr));
+  const order = [...rec, ...pick.map(r => r.nr).filter(nr => !rec.includes(nr))];
+  state.selected = order[0];
+  state.compare = order.slice(0, 3);
+})();
+const isRec = nr => (DATA.recommend || []).includes(nr);
+
+const COLS = [
+  {k: 'cmp', t: 'Vgl.', l: true, nosort: true},
+  {k: 'nr', t: 'Nr.', l: true},
+  ...DATA.paramNames.map(p => ({k: 'p:' + p, t: p, l: true})),
+  // Spalte "Chance-Risiko" nur, wenn es nicht schon als getestete Einstellung vorne steht
+  ...(DATA.paramNames.includes('Chance-Risiko') ? [] : [{k: 'rr', t: 'Chance-
+Risiko'}]),
+  {k: 'trades', t: 'Trades'},
+  {k: 'tradesPerMonth', t: 'Trades
+/ Monat'},
+  {k: 'winRate', t: 'Treffer'},
+  {k: 'pf', t: 'PF'},
+  {k: 'netPct', t: 'Netto'},
+  {k: 'avgMonth', t: 'Ø
+Monat'},
+  {k: 'maxDd', t: 'Max.
+DD'},
+  {k: 'monthsPos', t: 'Monate
++/−'},
+  {k: 'avgPosMonth', t: 'Ø Plus-
+monat'},
+  {k: 'avgNegMonth', t: 'Ø Minus-
+monat'},
+  {k: 'worstMonth', t: 'Schlechtester
+Monat'},
+  {k: 'maxStreak', t: 'Verluste
+in Folge'},
+  {k: 'maxWinStreak', t: 'Gewinne
+in Folge'},
+  {k: 'y1', t: 'Jahr 1'},
+  {k: 'y2', t: 'Jahr 2'},
+  {k: 'spark', t: 'Verlauf', nosort: true},
+  {k: 'set', t: 'Set-
+Datei', l: true},
+];
+const val = (r, k) => k.startsWith('p:') ? (r.raw[Object.keys(r.raw)[DATA.paramNames.indexOf(k.slice(2))]] ?? r.params[k.slice(2)])
+  : k === 'y1' ? (r.years[0] ? r.years[0].ret : -Infinity) : k === 'y2' ? (r.years[1] ? r.years[1].ret : -Infinity) : r[k];
+// Jahreswert als Text; fehlt das Jahr (Test kürzer als 2 Jahre), steht ein Strich.
+const yearCell = (r, i) => r.years[i] ? `<td class="${sgnCls(r.years[i].ret)}">${pct(r.years[i].ret, 0)}</td>` : '<td class="small">–</td>';
+
+function buildFilters() {
+  const f = $('#filters');
+  let h = '';
+  DATA.paramNames.forEach(p => {
+    const opts = [...new Set(rows.map(r => r.params[p]))];
+    h += `<label>${esc(p)} <select data-p="${esc(p)}"><option value="">alle</option>${opts.map(o => `<option>${esc(o)}</option>`).join('')}</select></label>`;
+  });
+  h += `<label>Max. Drawdown <select id="ddSel"><option value="alle">alle</option><option value="30">unter 30 %</option><option value="50">unter 50 %</option></select></label>`;
+  f.innerHTML = h;
+  f.querySelectorAll('select[data-p]').forEach(s => s.addEventListener('change', () => { state.filters[s.dataset.p] = s.value; renderTable(); }));
+  $('#ddSel').addEventListener('change', e => { state.maxDd = e.target.value; renderTable(); });
+}
+
+function renderTable() {
+  const thead = $('#tbl thead'), tbody = $('#tbl tbody');
+  thead.innerHTML = '<tr>' + COLS.map(c => `<th class="${c.l ? 'l' : ''}" data-k="${c.k}">${esc(c.t)}${state.sort === c.k ? (state.dir < 0 ? ' ▼' : ' ▲') : ''}</th>`).join('') + '</tr>';
+  thead.querySelectorAll('th').forEach(th => th.addEventListener('click', () => {
+    const c = COLS.find(x => x.k === th.dataset.k); if (c.nosort) return;
+    if (state.sort === c.k) state.dir *= -1; else { state.sort = c.k; state.dir = (c.l ? 1 : -1); }
+    if (c.k === 'maxDd' || c.k === 'nr') state.dir = state.sort === c.k && th.textContent.includes('▲') ? -1 : 1;
+    renderTable();
+  }));
+  let list = rows.filter(r => Object.entries(state.filters).every(([p, v]) => !v || r.params[p] === v))
+                 .filter(r => state.maxDd === 'alle' || r.maxDd < +state.maxDd);
+  list.sort((a, b) => { const x = val(a, state.sort), y = val(b, state.sort); return (x > y ? 1 : x < y ? -1 : 0) * state.dir; });
+  tbody.innerHTML = list.map(r => `<tr data-nr="${r.nr}" class="${r.nr === state.selected ? 'sel' : ''}">
+      <td class="l"><input type="checkbox" data-cmp="${r.nr}" ${state.compare.includes(r.nr) ? 'checked' : ''} aria-label="Nr. ${r.nr} vergleichen"></td>
+      <td class="l"><b>${r.nr}</b>${isRec(r.nr) ? ' <span class="chip" style="margin:0 0 0 4px">Empfehlung</span>' : ''}</td>
+      ${DATA.paramNames.map(p => `<td class="l">${esc(r.params[p])}</td>`).join('')}
+      ${DATA.paramNames.includes('Chance-Risiko') ? '' : `<td>${esc(r.rr)}</td>`}
+      <td>${r.trades}</td><td>${fmt(r.tradesPerMonth, 1)}</td><td>${pct(r.winRate)}</td><td>${fmt(r.pf, 2)}</td>
+      <td class="${sgnCls(r.netPct)}">${pct(r.netPct, 0)}</td>
+      <td class="${sgnCls(r.avgMonth)}"><b>${pct(r.avgMonth, 2)}</b></td>
+      <td>${pct(r.maxDd)}</td>
+      <td>${r.monthsPos} / ${r.monthsNeg}</td>
+      <td class="${sgnCls(r.avgPosMonth)}">${pct(r.avgPosMonth)}</td>
+      <td class="${sgnCls(r.avgNegMonth)}">${r.monthsNeg ? pct(r.avgNegMonth) : '–'}</td>
+      <td class="${sgnCls(r.worstMonth)}">${pct(r.worstMonth)}</td>
+      <td>${r.maxStreak}</td><td>${r.maxWinStreak}</td>
+      ${yearCell(r, 0)}${yearCell(r, 1)}
+      <td>${spark(r.curve)}</td>
+      <td class="l set">${esc(r.set)}</td></tr>`).join('');
+  tbody.querySelectorAll('tr').forEach(tr => tr.addEventListener('click', ev => {
+    if (ev.target.matches('input')) return;
+    state.selected = +tr.dataset.nr; renderTable(); renderDetails();
+    $('#dTitle').scrollIntoView({behavior: 'smooth', block: 'start'});
+  }));
+  tbody.querySelectorAll('input[data-cmp]').forEach(cb => cb.addEventListener('change', () => {
+    const nr = +cb.dataset.cmp;
+    if (cb.checked) { state.compare.push(nr); if (state.compare.length > 4) state.compare.shift(); }
+    else state.compare = state.compare.filter(x => x !== nr);
+    renderTable(); renderCompare();
+  }));
+  $('#tblInfo').textContent = `${list.length} von ${rows.length} Einstellungen angezeigt. „Monate +/−“ = Monate mit Gewinn / mit Verlust. ` +
+    `„Ø Plusmonat“ / „Ø Minusmonat“ = durchschnittliche Rendite der Gewinn- bzw. Verlustmonate. „Verluste / Gewinne in Folge“ = längste Serie hintereinander. ` +
+    `„Chance-Risiko“ = Ziel als Vielfaches des Stop-Abstands (1:3 = Ziel dreimal so weit wie der Stop). Jahr 1 und Jahr 2 = je 12 Monate ab Testbeginn.`;
+}
+
+function renderCompare() {
+  const sel = state.compare.map(nr => rows.find(r => r.nr === nr)).filter(Boolean);
+  const series = sel.map((r, i) => ({name: `Nr. ${r.nr} · ${Object.values(r.params).join(' · ')}`, short: `Nr. ${r.nr}`, color: SERIES[i], pts: r.pts}));
+  $('#cmpLegend').innerHTML = series.map(s => `<span><span class="sw" style="background:var(${s.color})"></span>${esc(s.name)}</span>`).join('');
+  lineChart($('#cmpChart'), series, {height: 320, label: 'Equity-Vergleich', log: $('#logScale').checked});
+}
+
+function renderDetails() {
+  const r = rows.find(x => x.nr === state.selected); if (!r) return;
+  $('#dTitle').textContent = `Details: Einstellung Nr. ${r.nr}` + (isRec(r.nr) ? ' (Empfehlung)' : '');
+  const tiles = [
+    ['Netto', pct(r.netPct, 0), sgnCls(r.netPct)], ['Ø pro Monat', pct(r.avgMonth, 2), sgnCls(r.avgMonth)],
+    ['Max. Drawdown', pct(r.maxDd), ''], ['Profit-Faktor', fmt(r.pf, 2), ''], ['Trefferquote', pct(r.winRate), ''],
+    ['Monate + / −', `${r.monthsPos} / ${r.monthsNeg}`, ''],
+  ];
+  $('#dTiles').innerHTML = tiles.map(t => `<div class="tile"><div class="k">${t[0]}</div><div class="v ${t[2]}">${t[1]}</div></div>`).join('');
+  lineChart($('#dEquity'), [{name: `Nr. ${r.nr}`, short: `Nr. ${r.nr}`, color: '--s1', pts: r.pts}], {height: 260, label: 'Equity-Kurve'});
+  monthChart($('#dMonths'), r.months);
+  const kv = [
+    ...Object.entries(r.params), ['Zeitraum', `${r.from} bis ${r.to}`], ['Startkapital', fmt(r.start, 2)], ['Endkapital', fmt(r.final, 2)],
+    ['Nettoergebnis', fmt(r.net, 2)], ['Trades (Gewinner / Verlierer)', `${r.trades} (${r.wins} / ${r.losses})`],
+    ['Ø Gewinn / Ø Verlust', `${fmt(r.avgWin, 2)} / ${fmt(r.avgLoss, 2)} (Verhältnis ${fmt(r.payoff, 2)})`],
+    ...(DATA.paramNames.includes('Chance-Risiko') ? [] : [['Chance-Risiko (Ziel)', r.rr]]),
+    ['Trades pro Monat / pro Handelstag', `${fmt(r.tradesPerMonth, 1)} / ${fmt(r.tradesPerDay, 2)}`],
+    ['Erwartungswert je Trade', fmt(r.expectancy, 2)], ['Max. Drawdown in Geld', fmt(r.maxDdAbs, 2)],
+    ['Verluste in Folge (max)', `${r.maxStreak} Trades`], ['Gewinne in Folge (max)', `${r.maxWinStreak} Trades`],
+    ['Ø Plusmonat / Ø Minusmonat', `${pct(r.avgPosMonth)} / ${r.monthsNeg ? pct(r.avgNegMonth) : '–'}`],
+    ['Bester / schlechtester Monat', `${pct(r.bestMonth)} / ${pct(r.worstMonth)}`],
+    ['Minusmonate in Folge (max)', `${r.maxNegMonthsRow}`],
+    ['Tiefster Kontostand gegenüber Start', `${pct(r.minBalPct)}`],
+    ['Monate, die unter dem Startkapital endeten', `${r.monthsBelowStart}`],
+    ['Längste Erholungszeit (bis neuer Höchststand)', `${r.maxUnderDays} Tage`],
+    ['Sharpe (jährlich, Schätzung)', fmt(r.sharpe, 2)],
+  ];
+  $('#dKv').innerHTML = kv.map(([k, v]) => `<div>${esc(k)}</div><div><b>${esc(v)}</b></div>`).join('');
+  $('#dSet').innerHTML = `<span class="set"><b>${esc(r.set)}</b></span><br>Ordner <b>Set-Dateien</b> neben diesem Bericht. Magic Number in der Datei: <b>${esc(r.magic)}</b>.`;
+  $('#dYears thead').innerHTML = '<tr><th class="l">Zeitraum</th><th>Trades</th><th>Ergebnis</th><th>Rendite</th></tr>';
+  $('#dYears tbody').innerHTML = r.years.map(y => `<tr><td class="l">${esc(y.label)}</td><td>${y.trades}</td><td>${fmt(y.net, 2)}</td><td class="${sgnCls(y.ret)}">${pct(y.ret)}</td></tr>`).join('');
+  $('#dMonthTbl thead').innerHTML = '<tr><th class="l">Monat</th><th>Trades</th><th>Treffer</th><th>Ergebnis</th><th>Rendite</th></tr>';
+  $('#dMonthTbl tbody').innerHTML = r.months.map(mo => { const [y, mm] = mo.m.split('-');
+    return `<tr><td class="l">${MON[+mm - 1]} ${y}</td><td>${mo.trades}</td><td>${mo.trades ? pct(mo.wins / mo.trades * 100, 0) : '–'}</td><td>${fmt(mo.net, 2)}</td><td class="${sgnCls(mo.ret)}">${pct(mo.ret, 2)}</td></tr>`; }).join('');
+  renderSim();
+}
+
+/* ---------- Kamikaze-Simulator ---------- */
+// Trades einer Zeile für die Simulation aufbereiten (einmal je Zeile, dann zwischengespeichert)
+function simData(r) {
+  if (!r.sim) return null;
+  if (!r._sim) r._sim = r.sim.map(s => ({t: toDate(s[0]).getTime(), m: s[0].slice(0, 7), d: s[0].slice(0, 10), R: s[1], dist: s[2], price: s[3]}));
+  return r._sim;
+}
+// Simuliert eine Zeile. o = {start, risk (%), reset: month|day|none, mart: [Faktor, Stufen], lev, crash (Anteil)}
+// @return Liste der Perioden {key, res (Geld), pct, crashed, trades}
+function simulate(r, o) {
+  const tr = simData(r); if (!tr) return null;
+  const risk = o.risk / 100, crashLvl = o.start * o.crash, [mf, ms] = o.mart;
+  const periods = []; let cur = null, streak = 0;
+  const keyOf = x => o.reset === 'month' ? x.m : o.reset === 'day' ? x.d : 'Konto';
+  const open = key => { cur = {key, bal: o.start, trades: 0, crashed: false}; periods.push(cur); };
+  for (const x of tr) {
+    const k = keyOf(x);
+    if (!cur || (o.reset !== 'none' && cur.key !== k)) open(k);
+    if (cur.crashed) { if (o.reset === 'none') open('Neustart ' + (periods.length + 1)); else continue; }
+    const mult = ms > 0 ? Math.pow(mf, Math.min(streak, ms)) : 1;
+    let riskMoney = cur.bal * risk * mult;
+    if (x.dist > 0 && x.price > 0) {          // Margin-Grenze und Höchst-Lots des Brokers
+      const maxLots = Math.min(cur.bal * o.lev / (x.price * 100) * 0.95, o.maxLots);
+      if (riskMoney / (x.dist * 100) > maxLots) riskMoney = maxLots * x.dist * 100;
+    }
+    riskMoney = Math.min(riskMoney, cur.bal);
+    cur.bal = Math.max(0, cur.bal + riskMoney * x.R);
+    cur.trades++;
+    streak = x.R < 0 ? streak + 1 : 0;
+    if (cur.bal <= crashLvl) cur.crashed = true;
+  }
+  if (o.reset === 'month') {                  // Monate ohne Trades mit 0 ergänzen
+    const have = new Set(periods.map(p => p.key));
+    r.months.forEach(mo => { if (!have.has(mo.m)) periods.push({key: mo.m, bal: o.start, trades: 0, crashed: false}); });
+    periods.sort((a, b) => a.key < b.key ? -1 : 1);
+  }
+  return periods.map(p => ({key: p.key, res: p.bal - o.start, pct: (p.bal - o.start) / o.start * 100, crashed: p.crashed, trades: p.trades}));
+}
+function simSummary(per, start) {
+  const n = per.length, sum = per.reduce((a, p) => a + p.res, 0);
+  const pos = per.filter(p => p.res > 0), neg = per.filter(p => p.res < 0);
+  // Median = "typische" Periode; wird anders als der Durchschnitt nicht von einzelnen Riesenmonaten verzerrt
+  const sorted = per.map(p => p.pct).sort((a, b) => a - b);
+  const median = n ? (n % 2 ? sorted[(n - 1) / 2] : (sorted[n / 2 - 1] + sorted[n / 2]) / 2) : 0;
+  return {n, sum, median, avg: n ? sum / n : 0, avgPct: n ? sum / n / start * 100 : 0, pos: pos.length, neg: neg.length,
+          crashes: per.filter(p => p.crashed).length,
+          best: Math.max(...per.map(p => p.pct)), worst: Math.min(...per.map(p => p.pct)),
+          avgPos: pos.length ? pos.reduce((a, p) => a + p.pct, 0) / pos.length : 0,
+          avgNeg: neg.length ? neg.reduce((a, p) => a + p.pct, 0) / neg.length : 0};
+}
+function simOpts(riskOverride) {
+  return {start: +$('#simStart').value, risk: riskOverride ?? +$('#simRisk').value, reset: $('#simReset').value,
+          mart: $('#simMart').value.split(':').map(Number), lev: +$('#simLev').value, crash: +$('#simCrash').value,
+          maxLots: +$('#simMaxLots').value};
+}
+function periodChart(box, per, start) {
+  box.innerHTML = '';
+  const W = Math.max(box.clientWidth, 280), H = 220, m = {l: 64, r: 8, t: 10, b: 26};
+  const vals = per.map(p => p.res);
+  const yt = niceTicks(Math.min(0, ...vals), Math.max(0, ...vals), 5), y0 = yt[0], y1 = yt[yt.length - 1];
+  const Y = v => H - m.b - (v - y0) / (y1 - y0) * (H - m.t - m.b);
+  const band = (W - m.l - m.r) / per.length, bw = Math.max(Math.min(band - (band > 4 ? 2 : 0), 26), 1);
+  let svg = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Ergebnis je Periode"><g class="axis">`;
+  yt.forEach(v => { svg += `<line class="gridline" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${fmt(v)}</text>`; });
+  const every = Math.max(1, Math.ceil(per.length / 8));
+  per.forEach((p, i) => { if (i % every === 0) svg += `<text x="${m.l + band * i + band / 2}" y="${H - 6}" text-anchor="middle">${esc(p.key.length > 7 ? p.key.slice(2) : p.key)}</text>`; });
+  svg += `</g><line class="zero" x1="${m.l}" x2="${W - m.r}" y1="${Y(0)}" y2="${Y(0)}"/>`;
+  per.forEach((p, i) => {
+    const x = m.l + band * i + (band - bw) / 2, top = Math.min(Y(p.res), Y(0)), h = Math.max(Math.abs(Y(0) - Y(p.res)), p.res ? 1 : 0);
+    svg += `<rect x="${x}" y="${top}" width="${bw}" height="${h}" rx="${Math.min(3, bw / 2)}" fill="${p.res >= 0 ? 'var(--pos)' : 'var(--neg)'}"${p.crashed ? ' stroke="var(--ink)" stroke-width="1"' : ''}/>`;
+    svg += `<rect data-i="${i}" x="${m.l + band * i}" y="${m.t}" width="${band}" height="${H - m.t - m.b}" fill="transparent"/>`;
+  });
+  box.innerHTML = svg + '</svg><div class="tip"></div>';
+  const tip = box.querySelector('.tip');
+  box.querySelectorAll('rect[data-i]').forEach(rc => {
+    rc.addEventListener('mousemove', ev => {
+      const p = per[+rc.dataset.i];
+      tip.innerHTML = `<div class="t">${esc(p.key)}${p.crashed ? ' · Crash' : ''}</div>
+        <div class="r"><span>Ergebnis</span><b class="${sgnCls(p.res)}">${fmt(p.res, 0)} (${pct(p.pct, 0)})</b></div>
+        <div class="r"><span>Trades</span><b>${p.trades}</b></div>`;
+      const bb = box.getBoundingClientRect(); placeTip(tip, box, ev.clientX - bb.left, ev.clientY - bb.top);
+    });
+    rc.addEventListener('mouseleave', () => tip.style.display = 'none');
+  });
+}
+function renderSim() {
+  const r = rows.find(x => x.nr === state.selected);
+  $('#simTitle').textContent = `Kamikaze-Simulator: Einstellung Nr. ${r ? r.nr : ''}`;
+  if (!r || !r.sim) { $('#simTiles').innerHTML = '<p class="small">Für diese Einstellung nicht verfügbar (nur bei „Risiko in %“ ohne Martingale).</p>'; return; }
+  const o = simOpts(), per = simulate(r, o), s = simSummary(per, o.start);
+  // Beim täglichen Neustart zählen nur Tage mit mindestens einem Trade
+  const unit = o.reset === 'day' ? 'Handelstag' : o.reset === 'month' ? 'Monat' : 'Abschnitt';
+  const tiles = [
+    ['Summe (Gewinne − Verluste)', fmt(s.sum, 0), sgnCls(s.sum)], [`Ø je ${unit}`, `${fmt(s.avg, 0)} (${pct(s.avgPct, 1)})`, sgnCls(s.avg)],
+    [`Typischer ${unit} (Median)`, pct(s.median, 1), sgnCls(s.median)],
+    [`${unit}e im Plus / Minus`, `${s.pos} / ${s.neg}`, ''], ['Crashs', `${s.crashes}`, s.crashes ? 'negv' : ''],
+    [`Ø Plus- / Minus-${unit}`, `${pct(s.avgPos, 0)} / ${pct(s.avgNeg, 0)}`, ''], [`Bester / schlechtester ${unit}`, `${pct(s.best, 0)} / ${pct(s.worst, 0)}`, ''],
+  ];
+  $('#simTiles').innerHTML = tiles.map(t => `<div class="tile"><div class="k">${t[0]}</div><div class="v ${t[2]}">${t[1]}</div></div>`).join('');
+  periodChart($('#simBars'), per, o.start);
+  let cum = 0; const pts = [[toDate(r.curve[0][0]).getTime(), 0]];
+  per.forEach(p => { cum += p.res; const k = p.key.length >= 7 && /^\d{4}-\d{2}/.test(p.key) ? p.key : null;
+    const t = k ? new Date(k.length === 7 ? k + '-28T00:00' : k + 'T23:00').getTime() : pts[pts.length - 1][0] + 864e5; pts.push([t, cum]); });
+  lineChart($('#simCum'), [{name: 'Summe', short: 'Summe', color: '--s1', pts}], {height: 220, label: 'Summe der Perioden'});
+  // Übersicht über alle Risikostufen
+  const levels = [2, 5, 10, 15, 20, 25, 30, 40, 50];
+  $('#simTbl thead').innerHTML = `<tr><th>Risiko je Trade</th><th>Summe</th><th>Ø je ${unit}</th><th>Median</th><th>${unit}e + / −</th><th>Crashs</th><th>Ø Plus-${unit}</th><th>Ø Minus-${unit}</th><th>Bester ${unit}</th><th>Schlechtester ${unit}</th></tr>`;
+  $('#simTbl tbody').innerHTML = levels.map(lv => { const q = simSummary(simulate(r, simOpts(lv)), o.start);
+    return `<tr class="${lv === o.risk ? 'sel' : ''}"><td>${lv} %</td><td class="${sgnCls(q.sum)}">${fmt(q.sum, 0)}</td><td class="${sgnCls(q.avg)}">${pct(q.avgPct, 1)}</td>
+      <td class="${sgnCls(q.median)}">${pct(q.median, 1)}</td>
+      <td>${q.pos} / ${q.neg}</td><td class="${q.crashes ? 'negv' : ''}">${q.crashes}</td><td>${pct(q.avgPos, 0)}</td><td>${pct(q.avgNeg, 0)}</td>
+      <td>${pct(q.best, 0)}</td><td class="${sgnCls(q.worst)}">${pct(q.worst, 0)}</td></tr>`; }).join('');
+}
+['#simStart', '#simRisk', '#simReset', '#simMart', '#simLev', '#simCrash', '#simMaxLots'].forEach(id => document.querySelector(id).addEventListener('change', renderSim));
+
+/* ---------- Start ---------- */
+$('#hTitle').textContent = `Trend-Band EA – Backtest ${DATA.title}`;
+$('#hSub').textContent = `${DATA.symbol} ${DATA.tf} · ${DATA.from} bis ${DATA.to} · Startkapital ${fmt(DATA.start)} · ${rows.length} Einstellungen · erstellt ${DATA.created}`;
+$('#exSet').textContent = rows[0].set;
+$('#startCap').textContent = fmt(DATA.start);
+$('#common').innerHTML = DATA.common.map(([k, v]) => `<span class="chip">${esc(k)}: <b>${esc(v)}</b></span>`).join('') +
+  '<p class="small" style="margin:8px 0 0">Alle übrigen Eingaben stehen vollständig in den Set-Dateien.</p>';
+buildFilters(); renderTable(); renderCompare(); renderDetails();
+$('#logScale').addEventListener('change', renderCompare);
+$('#themeBtn').addEventListener('click', () => {
+  const root = document.documentElement, dark = matchMedia('(prefers-color-scheme: dark)').matches;
+  const cur = root.dataset.theme || (dark ? 'dark' : 'light');
+  root.dataset.theme = cur === 'dark' ? 'light' : 'dark';
+  renderCompare(); renderDetails();
+});
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { renderCompare(); renderDetails(); }, 150); });
+</script>
+</body>
+</html>

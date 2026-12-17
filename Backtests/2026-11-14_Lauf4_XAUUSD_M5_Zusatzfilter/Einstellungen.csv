@@ -1,0 +1,17 @@
+Nr;ATR-Filter;Kaufman-Filter;Volumen-Filter;ADX-Filter;Chance-Risiko;Trades;Trades pro Monat;Trades pro Tag;Trefferquote %;Profit-Faktor;Netto %;Ø Monat %;Max. Drawdown %;Plusmonate;Minusmonate;Ø Plusmonat %;Ø Minusmonat %;Schlechtester Monat %;Bester Monat %;Verluste in Folge (max);Gewinne in Folge (max);Minusmonate in Folge (max);Tiefster Kontostand vs. Start %;Monate unter Startkapital;Längste Erholungszeit (Tage);Set-Datei
+4001;aus;aus;aus;aus;1:4;347;14.5;0.67;34.6;1.55;901.8;10.08;19.3;17;6;18.62;-5.48;-13.1;98.0;8;9;1;-4.1;0;77;4001_TrendBandEA_XAUUSD_M5_OhneZusatzfilter.set
+4002;aus;aus;aus;an;1:4;269;11.2;0.52;37.2;1.88;936.9;10.24;16.6;15;8;20.10;-3.27;-7.1;77.4;8;7;2;-2.0;0;97;4002_TrendBandEA_XAUUSD_M5_ADX.set
+4003;aus;aus;an;aus;1:4;229;9.5;0.44;31.9;1.41;199.6;4.68;24.0;17;6;7.93;-2.93;-5.8;23.2;14;3;2;-4.0;0;91;4003_TrendBandEA_XAUUSD_M5_VOL.set
+4004;aus;aus;an;an;1:4;164;6.8;0.31;34.8;1.64;197.2;4.64;19.6;14;9;11.55;-4.45;-8.4;24.4;11;3;3;-14.0;2;153;4004_TrendBandEA_XAUUSD_M5_VOL_ADX.set
+4005;aus;an;aus;aus;1:4;214;8.9;0.41;38.3;1.73;359.9;6.56;14.1;19;4;9.87;-4.69;-9.5;38.2;8;7;1;-4.0;0;97;4005_TrendBandEA_XAUUSD_M5_KER.set
+4006;aus;an;aus;an;1:4;183;7.6;0.35;39.3;1.87;377.3;6.73;14.1;18;5;10.24;-2.76;-4.1;28.0;7;6;2;-2.0;0;88;4006_TrendBandEA_XAUUSD_M5_KER_ADX.set
+4007;aus;an;an;aus;1:4;126;5.2;0.24;36.5;1.61;125.2;3.44;11.7;15;8;6.77;-1.83;-5.8;22.7;7;4;3;-4.0;0;120;4007_TrendBandEA_XAUUSD_M5_KER_VOL.set
+4008;aus;an;an;an;1:4;107;4.5;0.21;37.4;1.88;145.3;3.81;10.8;16;7;7.18;-2.67;-5.8;22.1;6;3;3;-3.0;0;97;4008_TrendBandEA_XAUUSD_M5_KER_VOL_ADX.set
+4009;an;aus;aus;aus;1:4;312;13.0;0.60;36.2;1.68;922.8;10.17;19.3;16;7;18.97;-4.28;-13.0;72.9;8;9;2;-4.0;0;97;4009_TrendBandEA_XAUUSD_M5_ATR.set
+4010;an;aus;aus;an;1:4;243;10.1;0.47;37.4;2.02;898.3;10.06;13.7;16;7;17.93;-2.74;-7.1;67.2;6;7;2;-2.0;0;97;4010_TrendBandEA_XAUUSD_M5_ATR_ADX.set
+4011;an;aus;an;aus;1:4;206;8.6;0.40;33.0;1.57;298.7;5.93;19.1;20;3;7.81;-3.11;-5.8;23.7;12;4;1;-4.0;0;94;4011_TrendBandEA_XAUUSD_M5_ATR_VOL.set
+4012;an;aus;an;an;1:4;152;6.3;0.29;35.5;1.83;268.2;5.58;17.6;15;8;11.29;-3.31;-8.2;24.1;11;3;2;-7.1;1;126;4012_TrendBandEA_XAUUSD_M5_ATR_VOL_ADX.set
+4013;an;an;aus;aus;1:4;193;8.0;0.37;39.4;1.86;389.3;6.84;14.2;19;4;9.96;-3.25;-9.6;38.5;8;7;2;-4.0;0;91;4013_TrendBandEA_XAUUSD_M5_ATR_KER.set
+4014;an;an;aus;an;1:4;162;6.8;0.31;40.1;2.11;426.9;7.17;13.1;18;5;10.81;-2.45;-4.2;30.0;7;8;2;-2.0;0;87;4014_TrendBandEA_XAUUSD_M5_ATR_KER_ADX.set
+4015;an;an;an;aus;1:4;114;4.8;0.22;37.7;1.80;164.1;4.13;11.3;17;6;6.90;-2.32;-5.8;22.6;6;3;1;-4.0;0;66;4015_TrendBandEA_XAUUSD_M5_ATR_KER_VOL.set
+4016;an;an;an;an;1:4;96;4.0;0.18;38.5;2.15;182.6;4.42;9.4;16;7;7.87;-2.12;-4.4;22.6;6;3;3;-2.0;0;124;4016_TrendBandEA_XAUUSD_M5_ATR_KER_VOL_ADX.set

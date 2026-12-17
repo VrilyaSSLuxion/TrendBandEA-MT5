@@ -1,0 +1,22 @@
+Nr;Stop-Variante;Chance-Risiko;Trades;Trades pro Monat;Trades pro Tag;Trefferquote %;Profit-Faktor;Netto %;Ø Monat %;Max. Drawdown %;Plusmonate;Minusmonate;Ø Plusmonat %;Ø Minusmonat %;Schlechtester Monat %;Bester Monat %;Verluste in Folge (max);Gewinne in Folge (max);Minusmonate in Folge (max);Tiefster Kontostand vs. Start %;Monate unter Startkapital;Längste Erholungszeit (Tage);Set-Datei
+3001;Hinter dem Band;1:4;347;14.5;0.67;34.6;1.55;901.8;10.08;19.3;17;6;18.62;-5.48;-13.1;98.0;8;9;1;-4.1;0;77;3001_TrendBandEA_XAUUSD_M5_StopBand_CRV1zu4.set
+3002;Hinter dem Band;1:5;333;13.9;0.64;32.7;1.65;1079.9;10.83;24.6;17;6;20.46;-7.75;-14.1;76.5;11;7;2;-7.5;1;96;3002_TrendBandEA_XAUUSD_M5_StopBand_CRV1zu5.set
+3003;Hinter dem Band;1:6;320;13.3;0.61;32.8;1.79;1263.3;11.50;22.3;16;7;23.80;-7.19;-14.1;97.8;11;7;2;-4.6;0;134;3003_TrendBandEA_XAUUSD_M5_StopBand_CRV1zu6.set
+3004;Hinter dem Band;1:7;311;13.0;0.60;32.8;1.81;1466.8;12.15;19.9;16;7;24.80;-7.00;-14.1;106.0;11;7;2;-4.3;0;133;3004_TrendBandEA_XAUUSD_M5_StopBand_CRV1zu7.set
+3005;Hinter dem Band;1:8;300;12.5;0.58;32.7;1.79;1383.6;11.89;19.4;15;8;26.74;-6.62;-14.1;118.5;10;7;3;-4.0;0;161;3005_TrendBandEA_XAUUSD_M5_StopBand_CRV1zu8.set
+3006;Hinter dem Band;1:9;298;12.4;0.57;31.5;1.78;1325.5;11.71;19.8;15;8;26.04;-6.69;-14.1;108.2;10;3;3;-4.0;0;161;3006_TrendBandEA_XAUUSD_M5_StopBand_CRV1zu9.set
+3007;Hinter dem Band;1:10;292;12.2;0.56;31.8;1.85;1414.3;11.99;19.9;14;9;29.22;-6.09;-14.1;127.4;10;3;3;-4.0;0;161;3007_TrendBandEA_XAUUSD_M5_StopBand_CRV1zu10.set
+3008;Prozent;1:4;335;14.0;0.64;35.2;1.53;646.9;8.74;21.9;16;7;17.55;-4.54;-11.6;101.6;11;7;2;0.0;0;135;3008_TrendBandEA_XAUUSD_M5_StopProzent_CRV1zu4.set
+3009;Prozent;1:5;313;13.0;0.60;34.5;1.66;816.5;9.67;20.4;16;7;18.97;-4.79;-11.6;85.3;10;6;2;0.0;0;94;3009_TrendBandEA_XAUUSD_M5_StopProzent_CRV1zu5.set
+3010;Prozent;1:6;291;12.1;0.56;35.4;1.78;1031.8;10.64;20.0;15;8;22.71;-4.55;-11.7;104.4;9;8;2;0.0;0;94;3010_TrendBandEA_XAUUSD_M5_StopProzent_CRV1zu6.set
+3011;Prozent;1:7;286;11.9;0.55;35.3;1.93;1435.6;12.05;20.0;14;9;27.17;-3.84;-11.7;105.9;9;5;2;0.0;0;94;3011_TrendBandEA_XAUUSD_M5_StopProzent_CRV1zu7.set
+3012;Prozent;1:8;276;11.5;0.53;35.9;1.90;1224.7;11.37;20.0;15;8;23.90;-4.21;-11.6;103.3;9;4;2;0.0;0;94;3012_TrendBandEA_XAUUSD_M5_StopProzent_CRV1zu8.set
+3013;Prozent;1:9;271;11.3;0.52;35.4;1.88;1218.5;11.34;20.1;14;9;26.59;-3.90;-11.6;117.9;9;4;2;0.0;0;141;3013_TrendBandEA_XAUUSD_M5_StopProzent_CRV1zu9.set
+3014;Prozent;1:10;267;11.1;0.51;35.2;1.90;1117.1;10.97;20.1;14;9;25.83;-3.88;-11.6;111.8;9;4;2;0.0;0;141;3014_TrendBandEA_XAUUSD_M5_StopProzent_CRV1zu10.set
+3015;Hoch/Tief;1:4;385;16.0;0.74;31.7;1.39;765.5;9.41;25.9;17;6;18.13;-7.82;-19.2;73.9;15;5;2;-2.0;0;127;3015_TrendBandEA_XAUUSD_M5_StopHochTief_CRV1zu4.set
+3016;Hoch/Tief;1:5;356;14.8;0.68;31.2;1.46;765.1;9.41;25.4;16;7;20.16;-7.30;-19.2;86.5;15;4;1;-2.0;0;127;3016_TrendBandEA_XAUUSD_M5_StopHochTief_CRV1zu5.set
+3017;Hoch/Tief;1:6;340;14.2;0.65;30.9;1.61;1111.7;10.95;25.5;16;7;23.98;-9.07;-19.2;113.8;15;5;1;-2.0;0;95;3017_TrendBandEA_XAUUSD_M5_StopHochTief_CRV1zu6.set
+3018;Hoch/Tief;1:7;329;13.7;0.63;29.8;1.66;1214.2;11.33;25.5;15;8;27.24;-7.70;-19.2;147.2;15;4;2;-2.0;0;95;3018_TrendBandEA_XAUUSD_M5_StopHochTief_CRV1zu7.set
+3019;Hoch/Tief;1:8;318;13.2;0.61;30.2;1.73;1328.3;11.72;25.5;15;8;27.69;-8.03;-19.2;134.7;15;3;2;-2.0;0;91;3019_TrendBandEA_XAUUSD_M5_StopHochTief_CRV1zu8.set
+3020;Hoch/Tief;1:9;309;12.9;0.59;30.4;1.78;1350.4;11.79;25.4;15;8;28.76;-8.02;-19.2;157.6;15;4;2;-2.0;0;78;3020_TrendBandEA_XAUUSD_M5_StopHochTief_CRV1zu9.set
+3021;Hoch/Tief;1:10;304;12.7;0.58;30.3;1.80;1436.2;12.06;25.5;15;8;30.08;-8.01;-19.2;185.4;15;4;2;-2.0;0;95;3021_TrendBandEA_XAUUSD_M5_StopHochTief_CRV1zu10.set

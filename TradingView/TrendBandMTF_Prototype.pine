@@ -1,0 +1,564 @@
+//@version=6
+// ╔══════════════════════════════════════════════════════════════════════════════════════╗
+// ║  Trend-Band MTF · Prototyp                                                           ║
+// ╠══════════════════════════════════════════════════════════════════════════════════════╣
+// ║  ZWECK                                                                               ║
+// ║  Eigener Nachbau des Verhaltens, das im Livestream auf dem Chart zu sehen war        ║
+// ║  (farbiges Trend-Band, Labels FLIP LONG / FLIP SHORT / LONG / SHORT, Tabelle mit     ║
+// ║  acht Zeitrahmen). Es ist KEIN Originalcode. Alle Formeln sind Annahmen und über     ║
+// ║  die Eingaben einstellbar, damit man sie gegen die gespeicherten Standbilder         ║
+// ║  ("Indikator Bilder\Stream-Standbilder") abgleichen kann.                            ║
+// ║                                                                                      ║
+// ║  REGELN (Stand Prototyp v0.2, abgeglichen am 12.11.2026)                             ║
+// ║  Grundlage: OANDA-Kerzen von XAUUSD, nachgerechnet gegen Tabelle und Labels im       ║
+// ║  Stream. [B] = durch Nachrechnen bestätigt, [A] = Annahme, die nur zu den wenigen    ║
+// ║  beobachteten Fällen passt.                                                          ║
+// ║   A1 [B] Band   = Fläche zwischen EMA 20 (schnell) und EMA 50 (langsam)              ║
+// ║   A2 [B] FLIP   = EMA 20 kreuzt EMA 50; das Label sitzt eine Kerze NACH der          ║
+// ║                   Kreuzungskerze (M5: 02:15 und 03:35 Uhr Chartzeit)                 ║
+// ║   A3 [B] Status = SMA 50 gegen SMA 100: darüber "Long", darunter "Short", ohne       ║
+// ║                   Daten "Neutral" (M1 11:06:00 Uhr und H4 11:00:00 Uhr sekundengenau)║
+// ║      [A] "Kreuzung" = Vorwarnung VOR dem Statuswechsel: die SMA 20 hat die SMA 100   ║
+// ║                   schon gekreuzt, das Band zeigt in die neue Richtung und die SMA 50 ║
+// ║                   läuft auf die SMA 100 zu (passt auf 9 beobachtete Fälle)           ║
+// ║   A4 [B] LONG/SHORT-Folgesignal = Kurs berührt die EMA 20, danach schließt eine      ║
+// ║                   Kerze in Trendrichtung jenseits der EMA 20. Frühestens 10 Kerzen   ║
+// ║                   nach dem letzten Label; ein Bandbruch startet die Sperre neu       ║
+// ║                   (trifft alle 7 Labels des M5-Standbilds, keines zu viel)           ║
+// ║   A5 [A] Spalte "SMAs"   = Reihenfolge von SMA 20/50/100/200. Passt bei Gold fast    ║
+// ║                   immer, aber NICHT beim DAX auf D1. Die echte Formel ist offen.     ║
+// ║   A6 [B] Spalte "EMA 20" = EMA 20 über oder unter EMA 50, also die Bandrichtung des  ║
+// ║                   jeweiligen Zeitrahmens (41 von 42 geprüften Zellen)                ║
+// ║                                                                                      ║
+// ║  ÄNDERUNGEN GEGENÜBER v0.1                                                           ║
+// ║   - A3 neu: Status kommt nicht mehr aus dem Band, sondern aus SMA 50 / SMA 100       ║
+// ║   - A2: Label eine Kerze später; A4: Sperre 10 Kerzen und Bandbruch-Regel            ║
+// ║   - A6: neue Bewertungsart "Bandrichtung" als Vorgabe                                ║
+// ║   - Labels hängen wie im Stream am Hoch bzw. Tief der Kerze                          ║
+// ║                                                                                      ║
+// ║  AUFBAU DER DATEI (von oben geplant, von unten gebaut)                               ║
+// ║   1 Konstanten      feste Codes und Auswahltexte, die sich alle Bausteine teilen     ║
+// ║   2 Eingaben        alle einstellbaren Werte (datengetrieben, keine Zahlen im Code)  ║
+// ║   3 Typen           Theme (Farben) und TfRow (eine Tabellenzeile) mit Methoden       ║
+// ║   4 Rechenbausteine kleine Funktionen mit genau einer Aufgabe                        ║
+// ║   5 Chart-Logik     Band, Signale, Labels, Alarme für den Chart-Zeitrahmen           ║
+// ║   6 MTF-Tabelle     ein Abruf je Zeitrahmen, danach Darstellung                      ║
+// ║                                                                                      ║
+// ║  ABHÄNGIGKEITEN ZWISCHEN DEN BAUSTEINEN                                              ║
+// ║   f_ma ─► f_bandState ─┬► f_statusCode ─┐                                            ║
+// ║   f_ma ─► f_smaAlignment ───────────────┼─► f_tfSnapshot ─► request.security ─► TfRow║
+// ║   f_ma ─► f_bandState ─► f_emaDirection ┘                                            ║
+// ║   f_bandState ─► f_pullbackSignal ─► Labels / Alarme                                 ║
+// ╚══════════════════════════════════════════════════════════════════════════════════════╝
+indicator("Trend-Band MTF · Prototyp", shorttitle = "TB-MTF", overlay = true, max_labels_count = 500)
+
+// ═══════════════════════════════════════════════════════════════════════════════════════
+// 1 · KONSTANTEN
+//     Alle Bausteine verwenden diese Namen statt "magischer" Zahlen oder Texte.
+//     Wer einen neuen Wert ergänzt, muss ihn nur hier und an der einen Stelle eintragen,
+//     die ihn auswertet.
+// ═══════════════════════════════════════════════════════════════════════════════════════
+
+// --- Arten gleitender Durchschnitte (Vertrag für f_ma, Parameter "kind") ---
+string MA_EMA = "EMA"
+string MA_SMA = "SMA"
+string MA_WMA = "WMA"
+string MA_RMA = "RMA"
+
+// --- Status-Codes eines Zeitrahmens (Vertrag zwischen f_statusCode und TfRow) ---
+// Betrag 2 = Status steht (SMA 50 über bzw. unter SMA 100).
+// Betrag 1 = Vorwarnung "Kreuzung": der Status steht noch auf der Gegenseite, ein Wechsel
+//            in Richtung des Vorzeichens bahnt sich an. Beispiel: STATUS_LONG_CROSS heißt
+//            "noch Short, Long-Kreuzung erwartet". Die Zeile wird dann schon grün gefärbt.
+// Ganze Zahlen statt Text, weil sie verlustfrei durch request.security laufen.
+int STATUS_NEUTRAL     = 0
+int STATUS_LONG_CROSS  = 1
+int STATUS_LONG        = 2
+int STATUS_SHORT_CROSS = -1
+int STATUS_SHORT       = -2
+
+// --- Auswertungsarten der Spalte "SMAs" (Vertrag für f_smaAlignment) ---
+string ALIGN_ORDER = "Reihenfolge der SMAs"
+string ALIGN_PRICE = "Kurs relativ zu den SMAs"
+
+// --- Auswertungsarten der Spalte "EMA 20" (Vertrag für f_emaDirection) ---
+string EMA_MODE_BAND  = "Bandrichtung (EMA 20 gegen EMA 50)"
+string EMA_MODE_PRICE = "Kurs über/unter EMA"
+string EMA_MODE_SLOPE = "Steigung der EMA"
+
+// --- Tabellenpositionen (Vertrag für f_tablePosition) ---
+string POS_BOTTOM_RIGHT = "unten rechts"
+string POS_TOP_RIGHT    = "oben rechts"
+string POS_BOTTOM_LEFT  = "unten links"
+string POS_TOP_LEFT     = "oben links"
+
+// --- Gruppennamen im Einstellungsfenster ---
+string GRP_BAND   = "1 · Trend-Band"
+string GRP_STATUS = "2 · Status in der Tabelle"
+string GRP_PULL   = "3 · Folgesignale LONG / SHORT"
+string GRP_TABLE  = "4 · Tabelle (SMAs und EMA)"
+string GRP_STYLE  = "5 · Darstellung"
+
+// ═══════════════════════════════════════════════════════════════════════════════════════
+// 2 · EINGABEN
+//     Präfix i_ = Eingabe. Jede Annahme aus dem Kopf der Datei ist hier einstellbar.
+// ═══════════════════════════════════════════════════════════════════════════════════════
+
+// --- 2.1 Trend-Band (Annahmen A1, A2) ---
+i_fastType = input.string(MA_EMA, "Schnelle Linie (Art, Länge)", options = [MA_EMA, MA_SMA, MA_WMA, MA_RMA], group = GRP_BAND, inline = "fast", tooltip = "Linie nah am Kurs (im Stream die dicke lila Linie).")
+i_fastLen  = input.int(20, "", minval = 1, group = GRP_BAND, inline = "fast")
+i_slowType = input.string(MA_EMA, "Langsame Linie (Art, Länge)", options = [MA_EMA, MA_SMA, MA_WMA, MA_RMA], group = GRP_BAND, inline = "slow", tooltip = "Äußere Kante des Bandes. Der erste Parameter des Originals ist 50.")
+i_slowLen  = input.int(50, "", minval = 1, group = GRP_BAND, inline = "slow")
+i_flipConfirm = input.int(1, "FLIP-Label: Kerzen nach der Kreuzung", minval = 0, group = GRP_BAND, tooltip = "Im Stream sitzt das FLIP-Label eine Kerze nach der Kreuzungskerze. Dreht das Band in dieser Zeit zurück, gibt es kein Label. 0 = Label direkt auf der Kreuzungskerze.")
+
+// --- 2.2 Status (Regel A3) ---
+i_stFastType    = input.string(MA_SMA, "Status: schnelle Linie (Art, Länge)", options = [MA_EMA, MA_SMA, MA_WMA, MA_RMA], group = GRP_STATUS, inline = "stfast", tooltip = "Liegt diese Linie über der langsamen, ist der Status Long, sonst Short. Bestätigt: SMA 50 gegen SMA 100.")
+i_stFastLen     = input.int(50, "", minval = 1, group = GRP_STATUS, inline = "stfast")
+i_stSlowType    = input.string(MA_SMA, "Status: langsame Linie (Art, Länge)", options = [MA_EMA, MA_SMA, MA_WMA, MA_RMA], group = GRP_STATUS, inline = "stslow")
+i_stSlowLen     = input.int(100, "", minval = 1, group = GRP_STATUS, inline = "stslow")
+i_stLeadType    = input.string(MA_SMA, "Kreuzung: Vorläufer-Linie (Art, Länge)", options = [MA_EMA, MA_SMA, MA_WMA, MA_RMA], group = GRP_STATUS, inline = "stlead", tooltip = "Die Vorwarnung 'Kreuzung' beginnt, wenn diese schnellere Linie die langsame Status-Linie schon gekreuzt hat. Annahme: SMA 20.")
+i_stLeadLen     = input.int(20, "", minval = 1, group = GRP_STATUS, inline = "stlead")
+i_warnConfirm   = input.int(2, "Kreuzung: Bedingung muss so viele Kerzen halten", minval = 1, group = GRP_STATUS, tooltip = "Zählt nur abgeschlossene Kerzen. Im Stream erschien 'Long-Kreuzung' zwei Kerzenschlüsse nach dem Kreuzen der SMA 20.")
+i_warnNeedsBand = input.bool(true, "Kreuzung nur, wenn das Band schon gedreht hat", group = GRP_STATUS, tooltip = "Im Stream blieb H4 trotz gekreuzter SMA 20 auf 'Short', solange das Band dort Short zeigte.")
+i_warnNeedsConverge = input.bool(true, "Kreuzung nur, wenn sich die Status-Linien annähern", group = GRP_STATUS, tooltip = "Im Stream blieb der DAX auf D1 bei 'Short', obwohl SMA 20 und Band schon Long zeigten: dort lief die SMA 50 weiter von der SMA 100 weg.")
+i_convergeLookback  = input.int(3, "Annäherung: Vergleich mit dem Abstand vor so vielen Kerzen", minval = 1, group = GRP_STATUS)
+
+// --- 2.3 Folgesignale (Regel A4) ---
+i_showPullback     = input.bool(true, "Folgesignale LONG / SHORT anzeigen", group = GRP_PULL)
+i_requireBandHold  = input.bool(true, "Band muss halten", group = GRP_PULL, tooltip = "Schließt eine Kerze jenseits der langsamen Linie, gilt der Rücklauf als gescheitert und es gibt kein Folgesignal.")
+i_breakResets      = input.bool(true, "Bandbruch startet die Sperre neu", group = GRP_PULL, tooltip = "Die erste Kerze, die jenseits der langsamen Linie schließt, zählt wie ein Label: danach vergeht wieder der Mindestabstand. Im M5-Standbild erklärt das, warum das SHORT-Label um 07:40 Uhr kam und nicht schon um 07:30 Uhr.")
+i_minBarsAfterFlip = input.int(10, "Frühestens Kerzen nach dem FLIP-Label", minval = 0, group = GRP_PULL)
+i_cooldownBars     = input.int(10, "Mindestabstand zwischen Folgesignalen (Kerzen)", minval = 0, group = GRP_PULL)
+
+// --- 2.4 Tabelle (Annahmen A5, A6) ---
+i_showTable      = input.bool(true, "Tabelle anzeigen", group = GRP_TABLE)
+i_tablePos       = input.string(POS_BOTTOM_RIGHT, "Position", options = [POS_BOTTOM_RIGHT, POS_TOP_RIGHT, POS_BOTTOM_LEFT, POS_TOP_LEFT], group = GRP_TABLE)
+i_sma1Len        = input.int(20, "SMA-Längen 1 bis 4", minval = 1, group = GRP_TABLE, inline = "sma")
+i_sma2Len        = input.int(50, "", minval = 1, group = GRP_TABLE, inline = "sma")
+i_sma3Len        = input.int(100, "", minval = 1, group = GRP_TABLE, inline = "sma")
+i_sma4Len        = input.int(200, "", minval = 1, group = GRP_TABLE, inline = "sma")
+i_alignMode      = input.string(ALIGN_ORDER, "Spalte SMAs bewertet", options = [ALIGN_ORDER, ALIGN_PRICE], group = GRP_TABLE, tooltip = "Reihenfolge: SMA1 über SMA2 über SMA3 über SMA4 (3 Vergleiche). Kurs: Kurs über jeder der vier SMAs (4 Vergleiche). Die echte Formel dieser Spalte ist noch offen: 'Reihenfolge' passt bei Gold fast immer, beim DAX auf D1 aber nicht.")
+i_alignThreshold = input.float(100.0, "Anzeige ab Prozent", minval = 1.0, maxval = 100.0, group = GRP_TABLE, tooltip = "Unterhalb dieses Wertes zeigt die Spalte nur einen Strich. Im Stream waren nur '100%' und '–' zu sehen.")
+i_emaLen         = input.int(20, "EMA (Länge, Bewertung)", minval = 1, group = GRP_TABLE, inline = "ema")
+i_emaMode        = input.string(EMA_MODE_BAND, "", options = [EMA_MODE_BAND, EMA_MODE_PRICE, EMA_MODE_SLOPE], group = GRP_TABLE, inline = "ema")
+
+// --- 2.5 Darstellung ---
+i_colBull    = input.color(#26a69a, "Farben (Long, Short, Neutral)", group = GRP_STYLE, inline = "col")
+i_colBear    = input.color(#ef5350, "", group = GRP_STYLE, inline = "col")
+i_colNeutral = input.color(#9e9e9e, "", group = GRP_STYLE, inline = "col")
+i_colFast    = input.color(#7e57c2, "Schnelle Linie", group = GRP_STYLE)
+i_showLabels = input.bool(true, "Signal-Labels anzeigen", group = GRP_STYLE)
+i_showRefMAs = input.bool(false, "SMA-Linien zum Abgleich einblenden", group = GRP_STYLE, tooltip = "Zeichnet SMA 1 bis 4, damit man die Werte an der Preisskala mit den Standbildern vergleichen kann.")
+
+// ═══════════════════════════════════════════════════════════════════════════════════════
+// 3 · TYPEN
+// ═══════════════════════════════════════════════════════════════════════════════════════
+
+// @type Farbschema der Tabelle. Wird einmal erzeugt und an alle Zeichenbausteine gereicht.
+// @field bull     Farbe für Long / aufwärts
+// @field bear     Farbe für Short / abwärts
+// @field neutral  Farbe für "kein klares Bild"
+// @field textMain Textfarbe auf farbigem Grund
+// @field headerBg Hintergrund der Kopfzeile
+// @field cellBg   Hintergrund neutraler Zellen
+type Theme
+    color bull
+    color bear
+    color neutral
+    color textMain
+    color headerBg
+    color cellBg
+
+// @type Eine Zeile der MTF-Tabelle = Zustand eines Zeitrahmens.
+//       Wird aus dem Ergebnis von f_tfSnapshot gefüllt (gleiche Reihenfolge der Werte).
+// @field name      Anzeigename, z. B. "M5"
+// @field status    einer der STATUS_*-Codes
+// @field alignment SMA-Ausrichtung in Prozent mit Vorzeichen (+100 = voll aufwärts, -100 = voll abwärts, 0 = unklar)
+// @field emaDir    +1 aufwärts, -1 abwärts, 0 unklar
+type TfRow
+    string name
+    int    status
+    float  alignment
+    int    emaDir
+
+// @function Text der Spalte "Status" für diese Zeile.
+// @param this (TfRow) die Zeile
+// @returns (string) z. B. "● Long" oder "⏳ Long-Kreuzung"
+method statusText(TfRow this) =>
+    string result = switch this.status
+        STATUS_LONG        => "● Long"
+        STATUS_SHORT       => "● Short"
+        STATUS_LONG_CROSS  => "⏳ Long-Kreuzung"
+        STATUS_SHORT_CROSS => "⏳ Short-Kreuzung"
+        => "○ Neutral"
+    result
+
+// @function Farbe passend zum Status dieser Zeile.
+// @param this (TfRow) die Zeile
+// @param th   (Theme) Farbschema
+// @returns (color) Long-, Short- oder Neutralfarbe
+method statusColor(TfRow this, Theme th) =>
+    color result = switch
+        this.status > 0 => th.bull
+        this.status < 0 => th.bear
+        => th.neutral
+    result
+
+// @function Schreibt diese Zeile in die Tabelle (vier Zellen).
+//           Abhängig von: statusText, statusColor.
+// @param this           (TfRow) die Zeile
+// @param tbl            (table) Zieltabelle mit mindestens 4 Spalten
+// @param rowIndex       (int)   Zeilennummer in der Tabelle (0 ist die Kopfzeile)
+// @param th             (Theme) Farbschema
+// @param alignThreshold (float) ab diesem Prozentwert wird die SMA-Ausrichtung angezeigt
+// @returns nichts
+method render(TfRow this, table tbl, int rowIndex, Theme th, float alignThreshold) =>
+    color  stCol       = this.statusColor(th)
+    bool   alignStrong = math.abs(this.alignment) >= alignThreshold
+    color  alCol       = this.alignment > 0 ? th.bull : th.bear
+    string alTxt       = alignStrong ? (this.alignment > 0 ? "▲ " : "▼ ") + str.tostring(math.abs(this.alignment), "#") + "%" : "–"
+    color  emCol       = this.emaDir > 0 ? th.bull : th.bear
+    string emTxt       = this.emaDir > 0 ? "▲" : this.emaDir < 0 ? "▼" : "–"
+    table.cell(tbl, 0, rowIndex, this.name, text_color = th.textMain, bgcolor = color.new(stCol, 35), text_size = size.small)
+    table.cell(tbl, 1, rowIndex, this.statusText(), text_color = stCol, bgcolor = th.cellBg, text_size = size.small, text_halign = text.align_left)
+    table.cell(tbl, 2, rowIndex, alTxt, text_color = th.textMain, bgcolor = alignStrong ? color.new(alCol, 35) : th.cellBg, text_size = size.small)
+    table.cell(tbl, 3, rowIndex, emTxt, text_color = th.textMain, bgcolor = this.emaDir != 0 ? color.new(emCol, 35) : th.cellBg, text_size = size.small)
+
+// ═══════════════════════════════════════════════════════════════════════════════════════
+// 4 · RECHENBAUSTEINE
+//     Jede Funktion hat genau eine Aufgabe. Sie laufen sowohl auf dem Chart-Zeitrahmen
+//     als auch (über f_tfSnapshot) in jedem abgerufenen Zeitrahmen.
+// ═══════════════════════════════════════════════════════════════════════════════════════
+
+// @function Gleitender Durchschnitt der gewünschten Art.
+//           Alle vier Arten werden auf jeder Kerze berechnet und erst danach ausgewählt.
+//           Das ist Absicht: Pine verlangt, dass ta.*-Funktionen auf jeder Kerze laufen.
+// @param src  (series float)  Preisquelle, z. B. close
+// @param len  (simple int)    Länge in Kerzen, mindestens 1
+// @param kind (simple string) MA_EMA, MA_SMA, MA_WMA oder MA_RMA; unbekannte Werte ergeben EMA
+// @returns (series float) Wert des Durchschnitts; na, solange zu wenige Kerzen vorliegen
+f_ma(series float src, simple int len, simple string kind) =>
+    float emaValue = ta.ema(src, len)
+    float smaValue = ta.sma(src, len)
+    float wmaValue = ta.wma(src, len)
+    float rmaValue = ta.rma(src, len)
+    kind == MA_SMA ? smaValue : kind == MA_WMA ? wmaValue : kind == MA_RMA ? rmaValue : emaValue
+
+// @function Zustand eines Linien-Paares: Richtung, Kreuzung auf dieser Kerze, Kerzen seit der Kreuzung.
+//           Merkt sich die Richtung über die Kerzen hinweg (eigener Speicher je Aufrufstelle).
+// @param fast (series float) schnelle Linie
+// @param slow (series float) langsame Linie
+// @returns [dir, flipped, barsSinceFlip]
+//          dir           (int)  +1 = schnell über langsam, -1 = darunter, 0 = noch keine Daten
+//          flipped       (bool) true genau auf der Kerze, auf der die Richtung wechselt
+//          barsSinceFlip (int)  0 auf der Kreuzungskerze, danach hochzählend;
+//                               vor der ersten Kreuzung sehr groß (ab 100000), damit
+//                               "genau N Kerzen nach der Kreuzung" dort nie zutrifft
+f_bandState(series float fast, series float slow) =>
+    var int dir           = 0
+    var int barsSinceFlip = 100000
+    int  prevDir = dir
+    bool ready   = not na(fast) and not na(slow)
+    if ready
+        if fast > slow
+            dir := 1
+        else if fast < slow
+            dir := -1
+    // Der allererste gültige Wert (prevDir == 0) ist kein Trendwechsel.
+    bool flipped = ready and prevDir != 0 and dir != prevDir
+    if flipped
+        barsSinceFlip := 0
+    else
+        barsSinceFlip += 1
+    [dir, flipped, barsSinceFlip]
+
+// @function Status eines Zeitrahmens als STATUS_*-Code (Regel A3).
+//           Grundstatus: schnelle Status-Linie über der langsamen = Long, darunter = Short.
+//           Er gilt sofort, auch auf der laufenden Kerze (im Stream sprang H4 mit dem
+//           ersten Kurs der neuen Kerze um).
+//           Vorwarnung "Kreuzung": Der Grundstatus steht noch, aber
+//             1) die Vorläufer-Linie liegt schon auf der anderen Seite der langsamen Linie,
+//             2) das Band zeigt ebenfalls schon in die neue Richtung (abschaltbar),
+//             3) der Abstand der beiden Status-Linien schrumpft (abschaltbar),
+//           und das seit i_warnConfirm abgeschlossenen Kerzen.
+//           Merkt sich die Zahl der erfüllten Kerzen (eigener Speicher je Aufrufstelle).
+//           Nutzt die Eingaben i_warnConfirm, i_warnNeedsBand, i_warnNeedsConverge, i_convergeLookback.
+// @param stFast  (series float) schnelle Status-Linie (Vorgabe SMA 50)
+// @param stSlow  (series float) langsame Status-Linie (Vorgabe SMA 100)
+// @param lead    (series float) Vorläufer-Linie für die Vorwarnung (Vorgabe SMA 20)
+// @param bandDir (int)          Bandrichtung aus f_bandState (+1 / -1 / 0)
+// @returns (int) STATUS_NEUTRAL, solange eine der Linien fehlt; sonst STATUS_LONG, STATUS_SHORT,
+//          STATUS_SHORT_CROSS (noch Long, Wechsel nach Short bahnt sich an) oder
+//          STATUS_LONG_CROSS (noch Short, Wechsel nach Long bahnt sich an)
+f_statusCode(series float stFast, series float stSlow, series float lead, int bandDir) =>
+    var int warnBars = 0
+    // Wert der Vorkerze VOR der Änderung lesen: das ist der Stand nach dem letzten Kerzenschluss.
+    int   closedWarnBars = nz(warnBars[1])
+    float gapNow  = stFast - stSlow
+    float gapThen = gapNow[i_convergeLookback]
+    int   code    = STATUS_NEUTRAL
+    bool  ready   = not na(stFast) and not na(stSlow) and not na(lead)
+    if ready
+        int  base        = stFast > stSlow ? 1 : stFast < stSlow ? -1 : 0
+        bool leadAgainst = base == 1 ? lead < stSlow : base == -1 ? lead > stSlow : false
+        bool bandAgainst = base == 1 ? bandDir == -1 : base == -1 ? bandDir == 1 : false
+        bool converging  = na(gapThen) ? false : math.abs(gapNow) < math.abs(gapThen)
+        bool warn        = leadAgainst and (not i_warnNeedsBand or bandAgainst) and (not i_warnNeedsConverge or converging)
+        warnBars := warn ? warnBars + 1 : 0
+        bool warned = warn and closedWarnBars >= i_warnConfirm
+        if base == 1
+            code := warned ? STATUS_SHORT_CROSS : STATUS_LONG
+        else if base == -1
+            code := warned ? STATUS_LONG_CROSS : STATUS_SHORT
+    else
+        warnBars := 0
+    code
+
+// @function SMA-Ausrichtung in Prozent mit Vorzeichen (Annahme A5).
+//           Nutzt die Eingaben i_sma1Len bis i_sma4Len und i_alignMode.
+// @param src (series float) Preisquelle
+// @returns (float) +100 = alle Vergleiche aufwärts, -100 = alle abwärts,
+//          Zwischenwerte je nach Anteil, 0 = Gleichstand oder noch keine Daten
+f_smaAlignment(series float src) =>
+    float s1 = ta.sma(src, i_sma1Len)
+    float s2 = ta.sma(src, i_sma2Len)
+    float s3 = ta.sma(src, i_sma3Len)
+    float s4 = ta.sma(src, i_sma4Len)
+    bool  ready = not na(s1) and not na(s2) and not na(s3) and not na(s4)
+    int bull  = 0
+    int bear  = 0
+    int total = 0
+    if ready
+        if i_alignMode == ALIGN_ORDER
+            total := 3
+            bull  := (s1 > s2 ? 1 : 0) + (s2 > s3 ? 1 : 0) + (s3 > s4 ? 1 : 0)
+            bear  := (s1 < s2 ? 1 : 0) + (s2 < s3 ? 1 : 0) + (s3 < s4 ? 1 : 0)
+        else
+            total := 4
+            bull  := (src > s1 ? 1 : 0) + (src > s2 ? 1 : 0) + (src > s3 ? 1 : 0) + (src > s4 ? 1 : 0)
+            bear  := (src < s1 ? 1 : 0) + (src < s2 ? 1 : 0) + (src < s3 ? 1 : 0) + (src < s4 ? 1 : 0)
+    float score = 0.0
+    if total > 0
+        if bull > bear
+            score := 100.0 * bull / total
+        else if bear > bull
+            score := -100.0 * bear / total
+    score
+
+// @function Wert der Spalte "EMA 20" (Regel A6). Nutzt i_emaLen und i_emaMode.
+//           EMA_MODE_BAND  = Bandrichtung des Zeitrahmens (bestätigt, Vorgabe)
+//           EMA_MODE_PRICE = Kurs über/unter der EMA, EMA_MODE_SLOPE = EMA steigt/fällt
+//           (beide im Abgleich widerlegt, bleiben nur zum Vergleichen wählbar)
+// @param src     (series float) Preisquelle
+// @param bandDir (int)          Bandrichtung aus f_bandState (+1 / -1 / 0)
+// @returns (int) +1 aufwärts, -1 abwärts, 0 unklar oder noch keine Daten
+f_emaDirection(series float src, int bandDir) =>
+    float emaNow  = ta.ema(src, i_emaLen)
+    float emaPrev = emaNow[1]
+    int direction = 0
+    if i_emaMode == EMA_MODE_BAND
+        direction := bandDir
+    else if not na(emaNow)
+        if i_emaMode == EMA_MODE_PRICE
+            direction := src > emaNow ? 1 : src < emaNow ? -1 : 0
+        else if not na(emaPrev)
+            direction := emaNow > emaPrev ? 1 : emaNow < emaPrev ? -1 : 0
+    direction
+
+// @function Folgesignal im laufenden Trend (Regel A4).
+//           Ablauf: 1) Kurs berührt die schnelle Linie (Rücklauf ins Band), das wird gemerkt,
+//                   2) eine Kerze in Trendrichtung schließt wieder jenseits der schnellen Linie,
+//                   3) seit dem letzten Label (FLIP oder Folgesignal) sind genug Kerzen vergangen.
+//           Bandbruch: Schließt eine Kerze jenseits der langsamen Linie, ist der Rücklauf
+//           gescheitert. Die erste solche Kerze startet die Sperre neu (i_breakResets). Der
+//           Bruch gilt als beendet, sobald wieder eine Kerze auf der Trendseite der schnellen
+//           Linie schließt.
+//           Bis einschließlich der Kerze mit dem FLIP-Label passiert nichts.
+//           Merkt sich Rücklauf, Bruch und Abstand über die Kerzen hinweg (eigener Speicher).
+//           Nutzt die Eingaben i_requireBandHold, i_breakResets, i_minBarsAfterFlip,
+//           i_cooldownBars, i_flipConfirm.
+// @param dir           (int)   Richtung aus f_bandState
+// @param flipped       (bool)  Kreuzung auf dieser Kerze aus f_bandState
+// @param barsSinceFlip (int)   Kerzen seit der Kreuzung aus f_bandState
+// @param fast          (float) schnelle Linie
+// @param slow          (float) langsame Linie
+// @returns [longSignal, shortSignal] (bool, bool) höchstens eines von beiden ist true
+f_pullbackSignal(int dir, bool flipped, int barsSinceFlip, float fast, float slow) =>
+    var bool pulledBack      = false
+    var bool bandBroken      = false
+    var int  barsSinceSignal = 100000
+    bool longSignal  = false
+    bool shortSignal = false
+    barsSinceSignal += 1
+    // Das FLIP-Label sitzt i_flipConfirm Kerzen nach der Kreuzung; ab dort zählt der Abstand.
+    int barsSinceFlipLabel = barsSinceFlip - i_flipConfirm
+    if flipped or dir == 0
+        // Neuer Trend oder keine Daten: ein alter Rücklauf oder Bruch zählt nicht mehr.
+        pulledBack := false
+        bandBroken := false
+    else if barsSinceFlipLabel > 0
+        bool touched     = dir == 1 ? low <= fast : high >= fast
+        bool beyondSlow  = dir == 1 ? close < slow : close > slow
+        bool onTrendSide = dir == 1 ? close > fast : close < fast
+        bool candleOk    = dir == 1 ? close > open : close < open
+        if beyondSlow and i_requireBandHold
+            pulledBack := false
+            if i_breakResets and not bandBroken
+                barsSinceSignal := 0
+            bandBroken := true
+        else
+            if bandBroken and onTrendSide
+                bandBroken := false
+            if touched
+                pulledBack := true
+            bool allowed = barsSinceFlipLabel >= i_minBarsAfterFlip and barsSinceSignal >= i_cooldownBars
+            if pulledBack and onTrendSide and candleOk and allowed
+                longSignal      := dir == 1
+                shortSignal     := dir == -1
+                pulledBack      := false
+                barsSinceSignal := 0
+    [longSignal, shortSignal]
+
+// @function Momentaufnahme EINES Zeitrahmens für die Tabelle.
+//           Wird als Ausdruck an request.security übergeben und läuft dort im jeweiligen
+//           Zeitrahmen. Die Reihenfolge der Rückgabe ist der Vertrag mit TfRow.new(...).
+//           Abhängig von: f_ma, f_bandState, f_statusCode, f_smaAlignment, f_emaDirection.
+//           Hinweis: Fehlen einem Zeitrahmen genug Kerzen für die langen Linien, kommt
+//           STATUS_NEUTRAL bzw. Ausrichtung 0 zurück. Das passiert z. B. für D1, wenn der
+//           Chart auf M1 steht (im Stream genauso: D1 "Neutral" auf dem M1-Chart).
+// @returns [status, alignment, emaDir] (int, float, int) siehe Felder von TfRow
+f_tfSnapshot() =>
+    float tfBandFast  = f_ma(close, i_fastLen, i_fastType)
+    float tfBandSlow  = f_ma(close, i_slowLen, i_slowType)
+    float statusFast  = f_ma(close, i_stFastLen, i_stFastType)
+    float statusSlow  = f_ma(close, i_stSlowLen, i_stSlowType)
+    float statusLead  = f_ma(close, i_stLeadLen, i_stLeadType)
+    [tfBandDir, _, _] = f_bandState(tfBandFast, tfBandSlow)
+    int   status      = f_statusCode(statusFast, statusSlow, statusLead, tfBandDir)
+    float alignment   = f_smaAlignment(close)
+    int   emaDir      = f_emaDirection(close, tfBandDir)
+    [status, alignment, emaDir]
+
+// @function Übersetzt den Auswahltext der Eingabe in eine Tabellenposition.
+// @param choice (string) eine der POS_*-Konstanten
+// @returns (string) passende position.*-Konstante; unbekannte Werte ergeben unten rechts
+f_tablePosition(string choice) =>
+    string result = switch choice
+        POS_TOP_RIGHT   => position.top_right
+        POS_BOTTOM_LEFT => position.bottom_left
+        POS_TOP_LEFT    => position.top_left
+        => position.bottom_right
+    result
+
+// @function Schreibt die Kopfzeile der Tabelle (Zeile 0).
+// @param tbl (table) Zieltabelle mit mindestens 4 Spalten
+// @param th  (Theme) Farbschema
+// @returns nichts
+f_renderHeader(table tbl, Theme th) =>
+    table.cell(tbl, 0, 0, "MTF", text_color = th.textMain, bgcolor = th.headerBg, text_size = size.small)
+    table.cell(tbl, 1, 0, "Status", text_color = th.textMain, bgcolor = th.headerBg, text_size = size.small)
+    table.cell(tbl, 2, 0, "SMAs", text_color = th.textMain, bgcolor = th.headerBg, text_size = size.small)
+    table.cell(tbl, 3, 0, "EMA " + str.tostring(i_emaLen), text_color = th.textMain, bgcolor = th.headerBg, text_size = size.small)
+
+// @function Zeichnet ein Signal-Label an der aktuellen Kerze.
+// @param isLong      (bool)   true = Label unter dem Ankerpreis mit Pfeil nach oben, false = darüber mit Pfeil nach unten
+// @param caption     (string) Beschriftung, z. B. "FLIP LONG"
+// @param anchorPrice (float)  Preis, an dem das Label hängt
+// @param background  (color)  Hintergrundfarbe
+// @returns (label) das erzeugte Label
+f_drawSignalLabel(bool isLong, string caption, float anchorPrice, color background) =>
+    label.new(bar_index, anchorPrice, caption, style = isLong ? label.style_label_up : label.style_label_down, color = background, textcolor = color.white, size = size.small)
+
+// ═══════════════════════════════════════════════════════════════════════════════════════
+// 5 · CHART-LOGIK (Zeitrahmen des Charts)
+// ═══════════════════════════════════════════════════════════════════════════════════════
+
+// --- 5.1 Band berechnen ---
+float bandFast = f_ma(close, i_fastLen, i_fastType)
+float bandSlow = f_ma(close, i_slowLen, i_slowType)
+[bandDir, bandFlipped, barsSinceFlip] = f_bandState(bandFast, bandSlow)
+
+// --- 5.2 Signale ---
+// Signale zählen nur auf geschlossenen Kerzen, damit ein Label nie nachträglich verschwindet.
+// FLIP: Das Label kommt i_flipConfirm Kerzen nach der Kreuzung. Dreht das Band vorher
+// zurück, beginnt barsSinceFlip wieder bei 0 und das erste Label entfällt.
+[pullLong, pullShort] = f_pullbackSignal(bandDir, bandFlipped, barsSinceFlip, bandFast, bandSlow)
+bool barClosed    = barstate.isconfirmed
+bool flipLabelDue = barsSinceFlip == i_flipConfirm
+bool sigFlipLong  = barClosed and flipLabelDue and bandDir == 1
+bool sigFlipShort = barClosed and flipLabelDue and bandDir == -1
+bool sigLong      = barClosed and i_showPullback and pullLong
+bool sigShort     = barClosed and i_showPullback and pullShort
+
+// --- 5.3 Band zeichnen ---
+color bandColor = bandDir == 1 ? i_colBull : bandDir == -1 ? i_colBear : i_colNeutral
+plotFast = plot(bandFast, "Band · schnelle Linie", color = i_colFast, linewidth = 3)
+plotSlow = plot(bandSlow, "Band · langsame Linie", color = bandColor, linewidth = 2)
+fill(plotFast, plotSlow, color = color.new(bandColor, 78), title = "Band · Füllung")
+
+// --- 5.4 Vergleichslinien (nur zum Abgleich mit den Standbildern) ---
+float refSma1 = ta.sma(close, i_sma1Len)
+float refSma2 = ta.sma(close, i_sma2Len)
+float refSma3 = ta.sma(close, i_sma3Len)
+float refSma4 = ta.sma(close, i_sma4Len)
+plot(i_showRefMAs ? refSma1 : na, "Abgleich · SMA 1", color = color.new(color.orange, 0))
+plot(i_showRefMAs ? refSma2 : na, "Abgleich · SMA 2", color = color.new(color.red, 0))
+plot(i_showRefMAs ? refSma3 : na, "Abgleich · SMA 3", color = color.new(color.green, 0))
+plot(i_showRefMAs ? refSma4 : na, "Abgleich · SMA 4", color = color.new(color.blue, 0))
+
+// --- 5.5 Labels ---
+// Wie im Stream: Long-Labels hängen unter dem Tief der Kerze, Short-Labels über dem Hoch.
+if i_showLabels
+    if sigFlipLong
+        f_drawSignalLabel(true, "FLIP LONG", low, i_colBull)
+    if sigFlipShort
+        f_drawSignalLabel(false, "FLIP SHORT", high, i_colBear)
+    if sigLong
+        f_drawSignalLabel(true, "LONG", low, i_colBull)
+    if sigShort
+        f_drawSignalLabel(false, "SHORT", high, i_colBear)
+
+// --- 5.6 Alarme ---
+alertcondition(sigFlipLong, "FLIP LONG", "Trend-Band: FLIP LONG")
+alertcondition(sigFlipShort, "FLIP SHORT", "Trend-Band: FLIP SHORT")
+alertcondition(sigLong, "LONG (Folgesignal)", "Trend-Band: LONG nach Rücklauf")
+alertcondition(sigShort, "SHORT (Folgesignal)", "Trend-Band: SHORT nach Rücklauf")
+
+// --- 5.7 Werte fürs Datenfenster (hilft beim Abgleich, zeichnet nichts in den Chart) ---
+plot(bandDir, "Band-Richtung (+1 / -1)", display = display.data_window)
+plot(barsSinceFlip, "Kerzen seit Kreuzung", display = display.data_window)
+
+// ═══════════════════════════════════════════════════════════════════════════════════════
+// 6 · MTF-TABELLE
+//     Ein Abruf je Zeitrahmen. Jeder Abruf liefert die drei Werte aus f_tfSnapshot.
+//     lookahead_off = keine Daten aus der Zukunft. Die laufende Kerze eines höheren
+//     Zeitrahmens ändert sich bis zu ihrem Schluss noch (wie bei jeder Live-Tabelle).
+// ═══════════════════════════════════════════════════════════════════════════════════════
+
+[st1, al1, em1] = request.security(syminfo.tickerid, "1", f_tfSnapshot(), lookahead = barmerge.lookahead_off)
+[st2, al2, em2] = request.security(syminfo.tickerid, "3", f_tfSnapshot(), lookahead = barmerge.lookahead_off)
+[st3, al3, em3] = request.security(syminfo.tickerid, "5", f_tfSnapshot(), lookahead = barmerge.lookahead_off)
+[st4, al4, em4] = request.security(syminfo.tickerid, "15", f_tfSnapshot(), lookahead = barmerge.lookahead_off)
+[st5, al5, em5] = request.security(syminfo.tickerid, "30", f_tfSnapshot(), lookahead = barmerge.lookahead_off)
+[st6, al6, em6] = request.security(syminfo.tickerid, "60", f_tfSnapshot(), lookahead = barmerge.lookahead_off)
+[st7, al7, em7] = request.security(syminfo.tickerid, "240", f_tfSnapshot(), lookahead = barmerge.lookahead_off)
+[st8, al8, em8] = request.security(syminfo.tickerid, "1D", f_tfSnapshot(), lookahead = barmerge.lookahead_off)
+
+// Tabelle und Farbschema werden einmal angelegt und danach nur noch neu beschriftet.
+var table mtfTable = table.new(f_tablePosition(i_tablePos), 4, 9, bgcolor = #131722, frame_color = #000000, frame_width = 1, border_color = #000000, border_width = 1)
+var Theme theme    = Theme.new(i_colBull, i_colBear, i_colNeutral, color.white, #1e222d, #131722)
+
+// Nur auf der letzten Kerze zeichnen: ältere Kerzen sieht in der Tabelle niemand.
+if barstate.islast and i_showTable
+    array<TfRow> rows = array.new<TfRow>()
+    rows.push(TfRow.new("M1", st1, al1, em1))
+    rows.push(TfRow.new("M3", st2, al2, em2))
+    rows.push(TfRow.new("M5", st3, al3, em3))
+    rows.push(TfRow.new("M15", st4, al4, em4))
+    rows.push(TfRow.new("M30", st5, al5, em5))
+    rows.push(TfRow.new("H1", st6, al6, em6))
+    rows.push(TfRow.new("H4", st7, al7, em7))
+    rows.push(TfRow.new("D1", st8, al8, em8))
+    f_renderHeader(mtfTable, theme)
+    for [index, row] in rows
+        row.render(mtfTable, index + 1, theme, i_alignThreshold)
