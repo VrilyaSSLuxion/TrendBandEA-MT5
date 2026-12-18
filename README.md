@@ -6,7 +6,7 @@ Expert Advisor für Gold und Bitcoin. Er steigt in Trendrichtung ein, wenn der K
 
 **[🔴 Live-Bestenliste mit Kontokurven](https://vrilyassluxion.github.io/tools/trendband/bestenliste.html)**: alle Einstellungen, beide Zeiträume, sortierbar, mit durchschnittlichem Gewinn- und Verlustmonat.
 
-![Gold M5, Nr. 4010](Bilder/gold-kurve.jpg)
+![Trend-Band mit Signalen](Bilder/trend-band.jpg)
 
 ## Was liegt wo?
 
@@ -31,7 +31,7 @@ Die Pfade in Anleitung und Skripten stammen aus dem Original-Projekt (dort liegt
 
 ## Wie getestet wurde
 
-MT5-Strategietester, RoboForex-Kurse, Startkapital 10.000, Zinseszins. **Testmethode „1 Minute OHLC“, keine echten Ticks.** Der Nachtest mit echten Ticks steht noch aus. Die Einstellungen wurden auf demselben Zeitraum ausgesucht, auf dem sie gezeigt werden. Von 562 Tests waren 189 im Plus.
+MT5-Strategietester, RoboForex-Kurse, Startkapital 10.000, Zinseszins. **Testmethode „1 Minute OHLC“, keine echten Ticks.** Nachtest mit echten Ticks („Jeder Tick anhand realer Ticks“) für Nr. 4010: +919 % statt +898 %. Die Einstellungen wurden auf demselben Zeitraum ausgesucht, auf dem sie gezeigt werden. Von 562 Tests waren 189 im Plus.
 
 Eigener Nachbau nach der Idee aus einem Trading-Livestream von „Funded Maik“, kein Originalcode.
 

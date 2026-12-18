@@ -129,7 +129,7 @@ index = head('Trend-Band EA · MT5 · VrilyaSS', f'Trend-Band EA – Expert Advi
       <p>Von 2024 bis 2026 lief er auf <b>Gold im 5-Minuten-Chart</b> am besten. Über beide geprüften Zeiträume (2022–2026) ist <b>Gold M15</b> bisher stabiler, siehe Bestenliste.</p>
       <div class="ov-btns"><a class="ov-btn primary" href="bestenliste.html">🔴 Live-Bestenliste mit Kontokurven<small>alle Einstellungen, beide Zeiträume</small></a><a class="ov-btn" href="liste.html">📈 Alle {N} Backtests<small>sortieren, filtern, Kurven</small></a><a class="ov-btn" href="#sets">Empfohlene Sets<small>Gold und BTC</small></a><a class="ov-btn" href="{REPO}">GitHub<small>Code und Set-Dateien</small></a></div>
     </div>
-    <img src="img/gold-kurve.jpg" alt="Kontokurve der Einstellung Nr. 4010 auf Gold M5" data-big>
+    <img src="img/trend-band.jpg" alt="Trend-Band aus EMA 20 und EMA 50 mit FLIP- und Folgesignalen auf Gold M15" data-big>
   </section>
 
   <section class="ov-sec" id="so"><h2>So funktioniert's</h2><div class="ov-grid">
